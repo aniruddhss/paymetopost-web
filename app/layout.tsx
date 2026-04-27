@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     siteName: "Paymetopost",
     images: [
       {
-        url: "/graph.png",
+        url: `${SITE_URL}/graph.png`,
         width: 1200,
         height: 630,
         alt: "Paymetopost Overview",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     title: "Paymetopost | Paid Social Briefs For Creators",
     description:
       "Join the Paymetopost paid beta to complete TikTok and Instagram briefs, submit proof, and earn from verified engagement.",
-    images: ["/graph.png"],
+    images: [`${SITE_URL}/graph.png`],
   },
 };
 
