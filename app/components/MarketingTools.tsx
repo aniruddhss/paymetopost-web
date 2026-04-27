@@ -222,22 +222,23 @@ export function MarketingTools() {
                   ease: [0.22, 1, 0.36, 1],
                   delay: i * 0.06,
                 }}
-                className="group relative flex flex-col gap-4 rounded-3xl border border-[var(--color-line)] bg-white p-6 transition hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgba(20,12,8,0.18)]"
+                className="group relative flex flex-col gap-5 rounded-[24px] border border-black/[0.04] bg-white p-6 md:p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_32px_60px_-16px_rgba(0,40,255,0.06)] overflow-hidden"
               >
-                <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#fff1e3] to-[#ffd9c0] text-[var(--color-peach-500)]">
-                    <Icon className="h-5 w-5" />
+                <div className="relative z-10 flex items-center gap-3">
+                  <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-[#fff5ec] text-[#ff7a2a]">
+                    <Icon className="h-[22px] w-[22px] stroke-[2.5]" />
                   </span>
-                  <h3 className="text-display text-lg text-ink">{t.title}</h3>
+                  <h3 className="text-[17px] font-semibold text-ink tracking-tight">{t.title}</h3>
                 </div>
 
-                <div className="flex-1 rounded-2xl bg-[#fffaf4] p-3">
+                <div className="relative z-10 flex-1 rounded-[16px] bg-gradient-to-b from-[#fff7f0] to-[#fffbfc] p-6 shadow-[inset_0_2px_6px_rgba(255,255,255,0.8),inset_0_-2px_4px_rgba(255,230,210,0.3)]">
                   <Visual kind={t.visual} />
                 </div>
 
-                <p className="text-sm leading-relaxed text-[var(--color-ink-mute)]">
+                <p className="relative z-10 text-[14px] leading-relaxed text-[#666]">
                   {t.body}
                 </p>
+                <div className="absolute inset-0 bg-gradient-to-b from-[rgba(240,245,255,0)] to-[rgba(235,245,255,0.6)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               </motion.article>
             );
           })}

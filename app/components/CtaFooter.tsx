@@ -56,8 +56,7 @@ export function CtaFooter() {
           <div className="col-span-2 max-w-xs">
             <Logo />
             <p className="mt-3 text-[13px] text-[var(--color-ink-mute)]">
-              Pay creators only when their content actually performs. Verified
-              engagement, transparent payouts.
+              © {new Date().getFullYear()} Paymetopost. All rights reserved.
             </p>
           </div>
           {[
@@ -81,10 +80,15 @@ export function CtaFooter() {
             </div>
           ))}
         </footer>
-        <p className="mt-8 pb-2 text-center text-xs text-[var(--color-ink-faint)]">
-          © {new Date().getFullYear()} paymetopost — Currently in beta. Test briefs
-          still pay.
-        </p>
+      </div>
+
+      <div className="flex w-full items-center justify-center pt-8 pb-4 overflow-hidden pointer-events-none select-none max-w-full">
+        <div className="flex items-center gap-[2vw] text-black/[0.04] w-full max-w-full justify-center whitespace-nowrap">
+          <svg viewBox="0 0 20 20" fill="currentColor" className="h-[clamp(5rem,10vw,11rem)] w-[clamp(5rem,10vw,11rem)]" aria-hidden="true">
+            <path fillRule="evenodd" clipRule="evenodd" d="M0 7.5V15.5H2.77778C3.06959 15.5 3.35856 15.5518 3.6282 15.6523C3.89777 15.7528 4.14279 15.9001 4.34909 16.0858C4.55546 16.2715 4.71917 16.492 4.83087 16.7346C4.94249 16.9773 5 17.2373 5 17.5V20H11.6667L20 12.5V4.5H17.2222C16.9304 4.5 16.6414 4.44827 16.3718 4.34776C16.1022 4.24725 15.8572 4.09993 15.6509 3.91422C15.4446 3.7285 15.2808 3.50801 15.1691 3.26536C15.0575 3.02272 15 2.76265 15 2.5V0H8.33333L0 7.5ZM9.44444 15H5.55556V9.5L10.5556 5H14.4444V10.5L9.44444 15Z"/>
+          </svg>
+          <span className="text-[clamp(5.5rem,14vw,17rem)] font-bold tracking-tighter leading-none pb-2 mix-blend-multiply">Paymetopost</span>
+        </div>
       </div>
     </section>
   );

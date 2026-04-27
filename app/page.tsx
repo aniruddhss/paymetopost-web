@@ -11,7 +11,6 @@ export default function Home() {
     <main className="flex flex-col">
       <Nav />
       <Hero />
-      <LogoMarquee />
       <MarketingTools />
       <SmartPlatform />
       <Testimonials />
