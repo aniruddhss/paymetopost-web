@@ -127,12 +127,12 @@ export default function AdminPayouts() {
 
       {/* Top stats */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-        <div className="rounded-2xl border border-[#ff7a2a]/30 bg-gradient-to-br from-[#ff7a2a]/[0.12] to-[#ff4f7d]/[0.06] p-5">
+        <div className="rounded-2xl border border-[#7B3FE4]/30 bg-gradient-to-br from-[#7B3FE4]/[0.12] to-[#ff4f7d]/[0.06] p-5">
           <div className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#ff7a2a] text-white">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#7B3FE4] text-white">
               <Wallet className="h-4 w-4" />
             </span>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#ff7a2a]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#7B3FE4]">
               Ready to release
             </p>
           </div>
@@ -183,7 +183,7 @@ export default function AdminPayouts() {
               key={b.id}
               className={`relative overflow-hidden rounded-xl border p-4 ${
                 b.status === "ready"
-                  ? "border-[#ff7a2a]/30 bg-[#ff7a2a]/[0.06]"
+                  ? "border-[#7B3FE4]/30 bg-[#7B3FE4]/[0.06]"
                   : "border-black/[0.07] bg-[#f8f6f4]"
               }`}
             >
@@ -262,7 +262,7 @@ export default function AdminPayouts() {
                 className="grid grid-cols-[1.4fr_120px_140px_120px_140px_60px] items-center gap-2 border-b border-black/[0.05] px-5 py-3.5 last:border-b-0 hover:bg-[#f8f6f4]"
               >
                 <div className="flex items-center gap-3">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#ff7a2a] to-[#ff4f7d] text-[11px] font-bold">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#7B3FE4] to-[#ff4f7d] text-[11px] font-bold">
                     {p.avatar}
                   </span>
                   <div className="min-w-0">

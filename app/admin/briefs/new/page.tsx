@@ -190,7 +190,7 @@ export default function NewBriefPage() {
                 onClick={() => setStep(s.id)}
                 className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-[12px] font-semibold transition ${
                   current
-                    ? "bg-[#ff7a2a] text-white"
+                    ? "bg-[#7B3FE4] text-white"
                     : done
                     ? "bg-[#1f9a4d]/15 text-[#1f9a4d]"
                     : "text-black/55 hover:bg-black/[0.06]"
@@ -199,7 +199,7 @@ export default function NewBriefPage() {
                 <span
                   className={`grid h-5 w-5 place-items-center rounded-full text-[10px] font-bold ${
                     current
-                      ? "bg-white text-[#ff7a2a]"
+                      ? "bg-white text-[#7B3FE4]"
                       : done
                       ? "bg-[#1f9a4d]/30"
                       : "bg-black/[0.08]"
@@ -240,7 +240,7 @@ export default function NewBriefPage() {
                             onClick={() => update("type", t)}
                             className={`relative flex items-start gap-3 rounded-2xl border p-4 text-left transition ${
                               active
-                                ? "border-[#ff7a2a] bg-[#ff7a2a]/10"
+                                ? "border-[#7B3FE4] bg-[#7B3FE4]/10"
                                 : "border-black/10 bg-[#f8f6f4] hover:bg-black/[0.06]"
                             }`}
                           >
@@ -304,7 +304,7 @@ export default function NewBriefPage() {
                       value={form.title}
                       onChange={(e) => update("title", e.target.value)}
                       placeholder="e.g. Funny pet voiceover trend"
-                      className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#ff7a2a]/50 focus:ring-2 focus:ring-[#ff7a2a]/20"
+                      className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                     />
                   </Field>
 
@@ -314,7 +314,7 @@ export default function NewBriefPage() {
                         value={form.brand}
                         onChange={(e) => update("brand", e.target.value)}
                         placeholder="e.g. PetParade Co."
-                        className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#ff7a2a]/50 focus:ring-2 focus:ring-[#ff7a2a]/20"
+                        className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                       />
                     </Field>
                     <Field label="Submission window">
@@ -322,7 +322,7 @@ export default function NewBriefPage() {
                         value={form.duration}
                         onChange={(e) => update("duration", e.target.value)}
                         placeholder="e.g. 36h, 48h, Ongoing"
-                        className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#ff7a2a]/50 focus:ring-2 focus:ring-[#ff7a2a]/20"
+                        className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                       />
                     </Field>
                   </div>
@@ -344,7 +344,7 @@ export default function NewBriefPage() {
                             }
                             className={`rounded-full px-3 py-1.5 text-[12px] font-semibold transition ${
                               active
-                                ? "bg-[#ff7a2a] text-white"
+                                ? "bg-[#7B3FE4] text-white"
                                 : "border border-black/10 bg-[#f8f6f4] text-black/65 hover:text-ink"
                             }`}
                           >
@@ -370,9 +370,9 @@ export default function NewBriefPage() {
                       onChange={(e) => update("summary", e.target.value)}
                       rows={4}
                       placeholder="We want short, snappy POV-style videos where you give your pet a funny inner-monologue voiceover…"
-                      className="w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 py-3 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#ff7a2a]/50 focus:ring-2 focus:ring-[#ff7a2a]/20"
+                      className="w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 py-3 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                     />
-                    <button className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#ff7a2a]/30 bg-[#ff7a2a]/[0.06] px-3 py-1 text-[10.5px] font-semibold text-[#ffb076] transition hover:bg-[#ff7a2a]/15">
+                    <button className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#7B3FE4]/30 bg-[#7B3FE4]/[0.06] px-3 py-1 text-[10.5px] font-semibold text-[#ffb076] transition hover:bg-[#7B3FE4]/15">
                       <Wand2 className="h-3 w-3" /> Improve with AI
                     </button>
                   </Field>
@@ -421,7 +421,7 @@ export default function NewBriefPage() {
                     label="Suggested hooks"
                     icon={Lightbulb}
                     iconColor="text-[#ffb076]"
-                    iconBg="bg-[#ff7a2a]/15"
+                    iconBg="bg-[#7B3FE4]/15"
                     placeholder='POV: my dog finally tells me what he really thinks…'
                     values={form.hooks}
                     onChange={(v) => update("hooks", v)}
@@ -432,7 +432,7 @@ export default function NewBriefPage() {
                       value={form.audio}
                       onChange={(e) => update("audio", e.target.value)}
                       placeholder="Original — please use your own voice"
-                      className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#ff7a2a]/50 focus:ring-2 focus:ring-[#ff7a2a]/20"
+                      className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                     />
                   </Field>
                 </div>
@@ -468,7 +468,7 @@ export default function NewBriefPage() {
                             onClick={() => update("payMode", m.id)}
                             className={`rounded-2xl border p-4 text-left transition ${
                               active
-                                ? "border-[#ff7a2a] bg-[#ff7a2a]/10"
+                                ? "border-[#7B3FE4] bg-[#7B3FE4]/10"
                                 : "border-black/10 bg-[#f8f6f4] hover:bg-black/[0.06]"
                             }`}
                           >
@@ -493,7 +493,7 @@ export default function NewBriefPage() {
                           value={form.pay}
                           onChange={(e) => update("pay", e.target.value)}
                           inputMode="decimal"
-                          className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] pl-7 pr-4 text-[13.5px] text-ink outline-none focus:border-[#ff7a2a]/50 focus:ring-2 focus:ring-[#ff7a2a]/20"
+                          className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] pl-7 pr-4 text-[13.5px] text-ink outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                         />
                       </div>
                     </Field>
@@ -507,7 +507,7 @@ export default function NewBriefPage() {
                             value={form.cap}
                             onChange={(e) => update("cap", e.target.value)}
                             inputMode="decimal"
-                            className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] pl-7 pr-4 text-[13.5px] text-ink outline-none focus:border-[#ff7a2a]/50 focus:ring-2 focus:ring-[#ff7a2a]/20"
+                            className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] pl-7 pr-4 text-[13.5px] text-ink outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                           />
                         </div>
                       </Field>
@@ -520,7 +520,7 @@ export default function NewBriefPage() {
                         onChange={(e) =>
                           update("videosNeeded", parseInt(e.target.value, 10) || 0)
                         }
-                        className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink outline-none focus:border-[#ff7a2a]/50 focus:ring-2 focus:ring-[#ff7a2a]/20"
+                        className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                       />
                     </Field>
                   </div>
@@ -530,12 +530,12 @@ export default function NewBriefPage() {
                       value={form.followersMin}
                       onChange={(e) => update("followersMin", e.target.value)}
                       placeholder="e.g. 10k+ on TikTok"
-                      className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#ff7a2a]/50 focus:ring-2 focus:ring-[#ff7a2a]/20"
+                      className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                     />
                   </Field>
 
                   {/* Live cost projection */}
-                  <div className="rounded-2xl border border-[#ff7a2a]/30 bg-gradient-to-br from-[#ff7a2a]/[0.12] to-[#ff4f7d]/[0.06] p-5">
+                  <div className="rounded-2xl border border-[#7B3FE4]/30 bg-gradient-to-br from-[#7B3FE4]/[0.12] to-[#ff4f7d]/[0.06] p-5">
                     <div className="flex items-center gap-2">
                       <Sparkles className="h-4 w-4 text-[#ffb076]" />
                       <p className="text-[11px] font-bold uppercase tracking-wider text-[#ffb076]">
@@ -618,7 +618,7 @@ export default function NewBriefPage() {
                             },
                           ])
                         }
-                        className="grid aspect-[9/14] place-items-center rounded-xl border-2 border-dashed border-black/15 bg-[#f8f6f4] text-black/55 transition hover:border-[#ff7a2a]/40 hover:bg-[#ff7a2a]/[0.04] hover:text-[#ff7a2a]"
+                        className="grid aspect-[9/14] place-items-center rounded-xl border-2 border-dashed border-black/15 bg-[#f8f6f4] text-black/55 transition hover:border-[#7B3FE4]/40 hover:bg-[#7B3FE4]/[0.04] hover:text-[#7B3FE4]"
                       >
                         <div className="text-center">
                           <Plus className="mx-auto h-5 w-5" />
@@ -631,7 +631,7 @@ export default function NewBriefPage() {
                   </Field>
 
                   <Field label="Brief assets" hint="PDFs, brand guides, logo packs.">
-                    <button className="flex w-full items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-black/15 bg-[#f8f6f4] py-8 text-black/65 transition hover:border-[#ff7a2a]/40 hover:bg-[#ff7a2a]/[0.04] hover:text-[#ff7a2a]">
+                    <button className="flex w-full items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-black/15 bg-[#f8f6f4] py-8 text-black/65 transition hover:border-[#7B3FE4]/40 hover:bg-[#7B3FE4]/[0.04] hover:text-[#7B3FE4]">
                       <Upload className="h-5 w-5" />
                       <div className="text-left">
                         <p className="text-[13.5px] font-semibold">
@@ -662,7 +662,7 @@ export default function NewBriefPage() {
             {step < STEPS.length ? (
               <button
                 onClick={next}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#ff7a2a] px-5 py-2 text-[12.5px] font-bold text-white transition hover:bg-[#ff5b00]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#7B3FE4] px-5 py-2 text-[12.5px] font-bold text-white transition hover:bg-[#5e2bbd]"
               >
                 Continue <ArrowRight className="h-3.5 w-3.5" />
               </button>
@@ -727,7 +727,7 @@ function Field({
     <label className="flex flex-col">
       <span className="mb-1.5 inline-flex items-center gap-1 text-[12px] font-semibold text-black/75">
         {label}
-        {required && <span className="text-[#ff7a2a]">*</span>}
+        {required && <span className="text-[#7B3FE4]">*</span>}
       </span>
       {children}
       {hint && <span className="mt-1 text-[11px] text-black/40">{hint}</span>}
@@ -773,7 +773,7 @@ function ListField({
                 onChange(next);
               }}
               placeholder={placeholder}
-              className="h-10 flex-1 rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13px] text-ink placeholder-black/35 outline-none focus:border-[#ff7a2a]/50 focus:ring-2 focus:ring-[#ff7a2a]/20"
+              className="h-10 flex-1 rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
             />
             <button
               onClick={() => onChange(values.filter((_, j) => j !== i))}
@@ -786,7 +786,7 @@ function ListField({
         ))}
         <button
           onClick={() => onChange([...values, ""])}
-          className="inline-flex items-center gap-1.5 self-start rounded-full border border-dashed border-black/15 bg-[#f8f6f4] px-3 py-1.5 text-[11.5px] font-semibold text-black/65 transition hover:border-[#ff7a2a]/40 hover:text-[#ff7a2a]"
+          className="inline-flex items-center gap-1.5 self-start rounded-full border border-dashed border-black/15 bg-[#f8f6f4] px-3 py-1.5 text-[11.5px] font-semibold text-black/65 transition hover:border-[#7B3FE4]/40 hover:text-[#7B3FE4]"
         >
           <Plus className="h-3 w-3" /> Add item
         </button>
@@ -922,7 +922,7 @@ function Row({
       </span>
       <span
         className={`max-w-[60%] text-right text-[12.5px] ${
-          highlight ? "font-extrabold text-[#ff7a2a]" : "text-ink"
+          highlight ? "font-extrabold text-[#7B3FE4]" : "text-ink"
         }`}
       >
         {value}

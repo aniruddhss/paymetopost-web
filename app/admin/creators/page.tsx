@@ -57,7 +57,7 @@ const creators = [
     earned: "$1,920",
     tier: 2,
     flagged: false,
-    accent: "from-[#ffc15c] to-[#ff7a2a]",
+    accent: "from-[#ffc15c] to-[#7B3FE4]",
   },
   {
     name: "Quick Bites",
@@ -114,7 +114,7 @@ const creators = [
 ];
 
 const tierStyles: Record<number, string> = {
-  1: "bg-gradient-to-r from-[#ffd166] to-[#ff7a2a] text-[#0a0716]",
+  1: "bg-gradient-to-r from-[#ffd166] to-[#7B3FE4] text-[#0a0716]",
   2: "bg-[#7B3FE4]/20 text-[#b07bff] ring-1 ring-[#7B3FE4]/30",
   3: "bg-black/[0.06] text-black/65 ring-1 ring-black/10",
 };
@@ -159,7 +159,7 @@ export default function AdminCreators() {
             >
               <div className="flex items-center gap-2">
                 <span className="grid h-7 w-7 place-items-center rounded-md bg-black/[0.06]">
-                  <Icon className="h-3.5 w-3.5 text-[#ff7a2a]" />
+                  <Icon className="h-3.5 w-3.5 text-[#7B3FE4]" />
                 </span>
                 <p className="text-[10.5px] font-bold uppercase tracking-wider text-black/45">
                   {s.label}
@@ -179,7 +179,7 @@ export default function AdminCreators() {
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-black/45" />
           <input
             placeholder="Search by handle, name, or platform…"
-            className="h-11 w-full rounded-full border border-black/10 bg-[#f8f6f4] pl-11 pr-4 text-[13px] text-ink placeholder-black/35 outline-none focus:border-[#ff7a2a]/40 focus:ring-2 focus:ring-[#ff7a2a]/20"
+            className="h-11 w-full rounded-full border border-black/10 bg-[#f8f6f4] pl-11 pr-4 text-[13px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/40 focus:ring-2 focus:ring-[#7B3FE4]/20"
           />
         </div>
         <div className="flex items-center gap-1 rounded-full border border-black/10 bg-[#f8f6f4] p-1">
@@ -267,7 +267,7 @@ export default function AdminCreators() {
                 <button className="flex-1 rounded-full bg-black/[0.06] py-2 text-[11.5px] font-semibold text-ink transition hover:bg-black/[0.1]">
                   Message
                 </button>
-                <button className="flex-1 rounded-full bg-[#ff7a2a] py-2 text-[11.5px] font-bold text-white transition hover:bg-[#ff5b00]">
+                <button className="flex-1 rounded-full bg-[#7B3FE4] py-2 text-[11.5px] font-bold text-white transition hover:bg-[#5e2bbd]">
                   Invite to brief
                 </button>
                 <button

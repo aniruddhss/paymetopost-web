@@ -42,7 +42,7 @@ export function CtaBanner() {
               already love to make. No barriers, no delays — just real earnings, your way.
             </p>
             <a
-              href="/dashboard"
+              href="/signup"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#0e0a1f] px-6 py-3 text-[14px] font-semibold text-white transition hover:bg-black"
             >
               Get Started Now

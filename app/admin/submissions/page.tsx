@@ -221,7 +221,7 @@ export default function AdminSubmissions() {
                 onClick={() => setActive(s)}
                 className={`flex items-center gap-3 rounded-xl border p-3 text-left transition ${
                   isActive
-                    ? "border-[#ff7a2a]/40 bg-[#ff7a2a]/[0.06]"
+                    ? "border-[#7B3FE4]/40 bg-[#7B3FE4]/[0.06]"
                     : "border-black/[0.07] bg-white hover:bg-[#f8f6f4]"
                 }`}
               >
@@ -237,7 +237,7 @@ export default function AdminSubmissions() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="grid h-5 w-5 place-items-center rounded-full bg-gradient-to-br from-[#ff7a2a] to-[#ff4f7d] text-[9px] font-bold">
+                    <span className="grid h-5 w-5 place-items-center rounded-full bg-gradient-to-br from-[#7B3FE4] to-[#ff4f7d] text-[9px] font-bold">
                       {s.avatar}
                     </span>
                     <p className="truncate text-[12.5px] font-semibold">
@@ -306,7 +306,7 @@ function SubmissionDetail({
         {/* Header */}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/[0.07] bg-white p-4">
           <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-[#ff7a2a] to-[#ff4f7d] text-[12px] font-bold">
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-[#7B3FE4] to-[#ff4f7d] text-[12px] font-bold">
               {s.avatar}
             </span>
             <div>

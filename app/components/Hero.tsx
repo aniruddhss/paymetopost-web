@@ -75,10 +75,10 @@ export function Hero() {
             custom={3}
             className="mt-8 flex w-full max-w-[480px] flex-col items-center justify-center gap-4 px-4 sm:flex-row"
           >
-            <a href="/dashboard" className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#7056fe] px-8 py-4 text-[15px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(112,86,254,0.55)] transition hover:scale-[1.02]">
+            <a href="/login" className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#7056fe] px-8 py-4 text-[15px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(112,86,254,0.55)] transition hover:scale-[1.02]">
               Start Earning Now
             </a>
-            <a href="/dashboard" className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border-2 border-transparent bg-white px-8 py-4 text-[15px] font-semibold text-[#0e0a1f] shadow-sm transition hover:bg-[#fafafa] hover:scale-[1.02]">
+            <a href="/dashboard/briefs" className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border-2 border-transparent bg-white px-8 py-4 text-[15px] font-semibold text-[#0e0a1f] shadow-sm transition hover:bg-[#fafafa] hover:scale-[1.02]">
               Explore Tasks
             </a>
           </motion.div>

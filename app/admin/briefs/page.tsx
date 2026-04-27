@@ -158,7 +158,7 @@ export default function AdminBriefs() {
         </div>
         <Link
           href="/admin/briefs/new"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#ff7a2a] px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#ff5b00]"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#7B3FE4] px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#5e2bbd]"
         >
           <Plus className="h-3.5 w-3.5" /> New brief
         </Link>
@@ -170,7 +170,7 @@ export default function AdminBriefs() {
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-black/45" />
           <input
             placeholder="Search briefs by title, brand, niche…"
-            className="h-11 w-full rounded-full border border-black/10 bg-[#f8f6f4] pl-11 pr-4 text-[13px] text-ink placeholder-black/35 outline-none focus:border-[#ff7a2a]/40 focus:ring-2 focus:ring-[#ff7a2a]/20"
+            className="h-11 w-full rounded-full border border-black/10 bg-[#f8f6f4] pl-11 pr-4 text-[13px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/40 focus:ring-2 focus:ring-[#7B3FE4]/20"
           />
         </div>
         <div className="flex items-center gap-1 rounded-full border border-black/10 bg-[#f8f6f4] p-1">
@@ -220,7 +220,7 @@ export default function AdminBriefs() {
                   className="grid grid-cols-[1.5fr_120px_120px_140px_140px_120px_60px] items-center gap-2 border-b border-black/[0.05] px-5 py-3.5 last:border-b-0 hover:bg-[#f8f6f4]"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#ff7a2a] to-[#ff4f7d] text-white">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#7B3FE4] to-[#ff4f7d] text-white">
                       <Flame className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
@@ -255,7 +255,7 @@ export default function AdminBriefs() {
                     </p>
                     <div className="mt-1 h-1.5 w-20 overflow-hidden rounded-full bg-black/[0.08]">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#ffb076] to-[#ff7a2a]"
+                        className="h-full rounded-full bg-gradient-to-r from-[#ffb076] to-[#7B3FE4]"
                         style={{ width: `${pct}%` }}
                       />
                     </div>

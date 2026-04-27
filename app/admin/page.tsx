@@ -45,7 +45,7 @@ const stats = [
     delta: "+12.3%",
     trend: "up",
     sub: "vs. last week",
-    color: "from-[#ff7a2a] to-[#ff4f7d]",
+    color: "from-[#7B3FE4] to-[#ff4f7d]",
   },
   {
     label: "Likes generated",
@@ -151,7 +151,7 @@ const liveBriefs = [
     likes: "98k",
     cpl: "$1.48 / 1k",
     badge: "Hot",
-    badgeColor: "bg-[#ff7a2a]/15 text-[#ff7a2a]",
+    badgeColor: "bg-[#7B3FE4]/15 text-[#7B3FE4]",
   },
 ];
 
@@ -160,12 +160,12 @@ export default function AdminOverview() {
     <div className="flex flex-col gap-6">
       {/* Hero greeting */}
       <section className="admin-hero-card relative overflow-hidden rounded-[28px] border border-black/[0.07] bg-gradient-to-br from-[#fff4ee] via-[#fdf1fa] to-[#f0ecff] p-7 md:p-9">
-        <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#ff7a2a]/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#7B3FE4]/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-12 h-72 w-72 rounded-full bg-[#b07bff]/20 blur-3xl" />
 
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff7a2a]/30 bg-[#ff7a2a]/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#ff7a2a]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7B3FE4]/25 bg-[#7B3FE4]/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#7B3FE4]">
               <Sparkles className="h-3 w-3" /> Admin console
             </span>
             <h1
@@ -174,7 +174,7 @@ export default function AdminOverview() {
             >
               Good morning, Adam.
               <br />
-              <span className="text-[#ff7a2a]">12 submissions</span> are waiting
+              <span className="text-[#7B3FE4]">12 submissions</span> are waiting
               for review.
             </h1>
             <p className="mt-3 max-w-xl text-[13.5px] leading-relaxed text-black/60">
@@ -184,13 +184,13 @@ export default function AdminOverview() {
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <Link
                 href="/admin/briefs/new"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#ff7a2a] px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#ff5b00]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#0e0a1f] px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#2c1d57]"
               >
                 <Plus className="h-3.5 w-3.5" /> Post a new brief
               </Link>
               <Link
                 href="/admin/submissions"
-                className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-black/[0.04] px-5 py-2.5 text-[13px] font-semibold text-ink transition hover:bg-black/[0.08]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-5 py-2.5 text-[13px] font-semibold text-ink transition hover:bg-black/[0.03]"
               >
                 <ClipboardCheck className="h-3.5 w-3.5" /> Review queue
               </Link>
@@ -269,7 +269,7 @@ export default function AdminOverview() {
         {/* Live briefs */}
         <div className="rounded-2xl border border-black/[0.07] bg-white p-5">
           <div className="mb-4 flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#ff7a2a]/15 text-[#ff7a2a]">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#7B3FE4]/10 text-[#7B3FE4]">
               <Megaphone className="h-4 w-4" />
             </span>
             <h2 className="text-[16px] font-bold text-ink">Live briefs</h2>
@@ -312,7 +312,7 @@ export default function AdminOverview() {
                       </p>
                       <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.08]">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#ffb076] to-[#ff7a2a]"
+                          className="h-full rounded-full bg-gradient-to-r from-[#ffb076] to-[#7B3FE4]"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -366,7 +366,7 @@ export default function AdminOverview() {
                   key={q.id}
                   className="flex items-center gap-3 rounded-xl border border-black/[0.07] bg-[#f8f6f4] p-3"
                 >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#ff7a2a] to-[#ff4f7d] text-[11px] font-bold">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#7B3FE4] to-[#ff4f7d] text-[11px] font-bold">
                     {q.avatar}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -454,8 +454,8 @@ export default function AdminOverview() {
             Run payout batch <ArrowUpRight className="h-3 w-3" />
           </span>
         </Link>
-        <div className="rounded-2xl border border-[#ff7a2a]/20 bg-[#ff7a2a]/[0.06] p-5">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#ff7a2a] text-white">
+        <div className="rounded-2xl border border-[#7B3FE4]/20 bg-[#7B3FE4]/[0.06] p-5">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#7B3FE4] text-white">
             <Hourglass className="h-5 w-5" />
           </span>
           <p className="mt-3 text-[14.5px] font-bold text-[#ffb076]">

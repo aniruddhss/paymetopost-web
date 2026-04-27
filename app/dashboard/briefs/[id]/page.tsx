@@ -26,6 +26,10 @@ import {
   Flame,
   ChevronDown,
   Lightbulb,
+  Link2,
+  UploadCloud,
+  Download,
+  Send,
 } from "lucide-react";
 import { getBrief } from "../data";
 
@@ -56,6 +60,9 @@ export default function BriefDetailPage({
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [accepted, setAccepted] = useState(false);
   const [bookmarked, setBookmarked] = useState(false);
+  const [submitUrl, setSubmitUrl] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [checks, setChecks] = useState<Record<number, boolean>>({});
 
   if (!brief) return notFound();
 
@@ -302,23 +309,46 @@ export default function BriefDetailPage({
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#0e0a1f] text-white">
                 <ListChecks className="h-4 w-4" />
               </span>
-              <h2 className="text-[18px] font-bold text-[#0e0a1f]">Requirements</h2>
-              <span className="ml-auto rounded-full bg-[#ff7a2a]/10 px-2.5 py-0.5 text-[10.5px] font-bold text-[#ff7a2a]">
-                Must follow all
+              <h2 className="text-[18px] font-bold text-[#0e0a1f]">Task requirements</h2>
+              <span className="ml-auto rounded-full bg-[#7B3FE4]/10 px-2.5 py-0.5 text-[10.5px] font-bold text-[#7B3FE4]">
+                {Object.values(checks).filter(Boolean).length}/{brief.requirements.length} checked
               </span>
             </div>
+            <p className="mb-3 text-[12.5px] text-[#5b5b62]">
+              Tick each item once your post meets the criteria — every box must be
+              checked for a valid submission.
+            </p>
             <ul className="grid gap-2.5">
-              {brief.requirements.map((r, i) => (
-                <li
-                  key={i}
-                  className="flex items-start gap-3 rounded-xl bg-[#fbf9f7] px-4 py-3 text-[13px] text-[#1a1a1c]"
-                >
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#0e0a1f] text-[10px] font-bold text-white">
-                    {i + 1}
-                  </span>
-                  <span>{r}</span>
-                </li>
-              ))}
+              {brief.requirements.map((r, i) => {
+                const on = !!checks[i];
+                return (
+                  <li key={i}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setChecks((c) => ({ ...c, [i]: !c[i] }))
+                      }
+                      className={`flex w-full items-start gap-3 rounded-xl px-4 py-3 text-left text-[13px] transition ${
+                        on
+                          ? "border border-[#7B3FE4]/30 bg-[#7B3FE4]/[0.06] text-[#0e0a1f]"
+                          : "border border-transparent bg-[#fbf9f7] text-[#1a1a1c] hover:bg-black/[0.03]"
+                      }`}
+                    >
+                      <span
+                        className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border transition ${
+                          on
+                            ? "border-[#7B3FE4] bg-[#7B3FE4] text-white"
+                            : "border-black/20 bg-white text-transparent"
+                        }`}
+                        aria-hidden
+                      >
+                        <CheckCircle2 className="h-3 w-3" strokeWidth={3} />
+                      </span>
+                      <span className={on ? "line-through opacity-70" : ""}>{r}</span>
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -357,6 +387,88 @@ export default function BriefDetailPage({
                   </li>
                 )}
               </ul>
+            </div>
+          </div>
+
+          {/* Assets + Submit work */}
+          <div className="grid gap-4 md:grid-cols-2">
+            {/* Assets */}
+            <div className="rounded-[20px] border border-black/[0.06] bg-white p-5">
+              <div className="mb-3 flex items-center gap-2">
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#7B3FE4]/10 text-[#7B3FE4]">
+                  <Download className="h-4 w-4" />
+                </span>
+                <h3 className="text-[15px] font-bold text-[#0e0a1f]">Assets</h3>
+              </div>
+              <p className="mb-3 text-[12px] text-[#5b5b62]">
+                Logo pack, brand audio and reference materials.
+              </p>
+              <button className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-black/15 bg-[#fbf9f7] px-4 py-3 text-[12.5px] font-semibold text-[#0e0a1f] transition hover:border-[#7B3FE4]/40 hover:bg-[#7B3FE4]/[0.04]">
+                <Download className="h-3.5 w-3.5" /> Download Logo &amp; Audio
+              </button>
+              <ul className="mt-3 grid gap-1.5 text-[11.5px] text-[#5b5b62]">
+                <li>· creative-brief.pdf · 240 KB</li>
+                <li>· logo-pack.zip · 1.4 MB</li>
+                <li>· brand-audio.mp3 · 820 KB</li>
+              </ul>
+            </div>
+
+            {/* Submit work */}
+            <div className="rounded-[20px] border border-black/[0.06] bg-white p-5">
+              <div className="mb-3 flex items-center gap-2">
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[#832BFF] to-[#607CE9] text-white">
+                  <UploadCloud className="h-4 w-4" />
+                </span>
+                <h3 className="text-[15px] font-bold text-[#0e0a1f]">
+                  Submit your work
+                </h3>
+              </div>
+              {!accepted ? (
+                <p className="rounded-xl bg-[#fbf9f7] px-3 py-3 text-[12px] text-[#5b5b62]">
+                  Apply to this brief to unlock the submission form.
+                </p>
+              ) : submitted ? (
+                <div className="flex items-start gap-2 rounded-xl border border-[#1f9a4d]/30 bg-[#1f9a4d]/[0.06] px-3 py-3 text-[12.5px] text-[#1f9a4d]">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>
+                    Submitted for review — you&apos;ll get a notification when it&apos;s
+                    approved (usually within 24h).
+                  </span>
+                </div>
+              ) : (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (!submitUrl) return;
+                    setSubmitted(true);
+                  }}
+                  className="flex flex-col gap-3"
+                >
+                  <label className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#5b5b62]">
+                    Post URL
+                  </label>
+                  <div className="relative">
+                    <Link2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a8a92]" />
+                    <input
+                      type="url"
+                      required
+                      value={submitUrl}
+                      onChange={(e) => setSubmitUrl(e.target.value)}
+                      placeholder="https://www.tiktok.com/@you/video/..."
+                      className="h-11 w-full rounded-xl border border-black/[0.08] bg-white pl-10 pr-3 text-[13px] outline-none transition focus:border-[#7B3FE4]/40 focus:ring-2 focus:ring-[#7B3FE4]/15"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7B3FE4] to-[#5e2bbd] text-[13px] font-bold text-white transition hover:opacity-95"
+                  >
+                    <Send className="h-4 w-4" /> Submit for review
+                  </button>
+                  <p className="text-[10.5px] text-[#8a8a92]">
+                    Make sure every requirement above is checked off before submitting.
+                  </p>
+                </form>
+              )}
             </div>
           </div>
 

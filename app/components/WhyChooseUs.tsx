@@ -40,7 +40,7 @@ export function WhyChooseUs() {
   return (
     <section id="why" className="bg-cream py-24">
       <div className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        {/* Left — creator card with overlay */}
+        {/* Left — creator collage with overlay card */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -48,39 +48,74 @@ export function WhyChooseUs() {
           variants={fadeUp}
           className="relative"
         >
-          <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] shadow-[0_30px_60px_-30px_rgba(20,12,8,0.35)]">
-            <img
-              src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=900&q=70&auto=format&fit=crop"
-              alt="Creator"
-              className="h-full w-full object-cover"
-            />
-            <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-white/95 p-4 shadow-xl backdrop-blur">
-              <div className="flex items-start gap-3">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-[#fd5c8e] to-[#a431b9]">
-                  <InstagramIcon className="h-4 w-4 text-white" />
-                </span>
-                <div className="flex-1">
-                  <p className="text-[13px] font-semibold text-[#0e0a1f]">
-                    Cat Video Challenge
-                  </p>
-                  <p className="text-[11px] text-[#888]">
-                    Create engaging cat content that showcases funny or cute moments
-                  </p>
+          <div className="relative grid grid-cols-2 gap-3">
+            {/* Tall main image — creator filming a social video */}
+            <div className="relative col-span-1 row-span-2 overflow-hidden rounded-[28px] aspect-[3/5] shadow-[0_30px_60px_-30px_rgba(20,12,8,0.35)]">
+              <img
+                src="https://images.unsplash.com/photo-1556745757-8d76bdb6984b?w=900&q=70&auto=format&fit=crop"
+                alt="Creator filming a social video on phone"
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+              <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#7B3FE4] backdrop-blur">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ff4f7d]" />
+                Live shoot
+              </span>
+            </div>
+
+            {/* Top right — ring light / setup */}
+            <div className="relative overflow-hidden rounded-[24px] aspect-square shadow-[0_22px_40px_-26px_rgba(20,12,8,0.3)]">
+              <img
+                src="https://images.unsplash.com/photo-1601933470928-c1d6f3a5c0d6?w=700&q=70&auto=format&fit=crop"
+                alt="Phone, ring light and creator gear"
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
+            </div>
+
+            {/* Bottom right — content review on laptop */}
+            <div className="relative overflow-hidden rounded-[24px] aspect-square shadow-[0_22px_40px_-26px_rgba(20,12,8,0.3)]">
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=70&auto=format&fit=crop"
+                alt="Creators collaborating on content"
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+            </div>
+
+            {/* Floating earnings card — overlaps bottom of collage */}
+            <div className="pointer-events-none absolute -bottom-4 left-3 right-3 sm:left-6 sm:right-6">
+              <div className="pointer-events-auto rounded-2xl bg-white/95 p-4 shadow-xl ring-1 ring-black/5 backdrop-blur">
+                <div className="flex items-start gap-3">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-[#fd5c8e] to-[#a431b9]">
+                    <InstagramIcon className="h-4 w-4 text-white" />
+                  </span>
+                  <div className="flex-1">
+                    <p className="text-[13px] font-semibold text-[#0e0a1f]">
+                      Cat Video Challenge
+                    </p>
+                    <p className="text-[11px] text-[#888]">
+                      Engaging cat content · cute or funny moments
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className="mt-3 flex items-center justify-between border-t border-black/5 pt-2.5 text-[11px]">
-                <div>
-                  <p className="text-[#888]">Pay Rate</p>
-                  <p className="font-semibold text-[#0e0a1f]">$0.05 per like</p>
+                <div className="mt-3 flex items-center justify-between border-t border-black/5 pt-2.5 text-[11px]">
+                  <div>
+                    <p className="text-[#888]">Pay rate</p>
+                    <p className="font-semibold text-[#0e0a1f]">$0.05 / like</p>
+                  </div>
+                  <div>
+                    <p className="text-[#888]">Est. earnings</p>
+                    <p className="font-semibold text-[#0e0a1f]">$50 – $100</p>
+                  </div>
+                  <div className="rounded-xl bg-[#f6f3ff] px-3 py-1.5">
+                    <p className="text-[#888]">Total</p>
+                    <p className="font-bold text-[#7B3FE4]">$500</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[#888]">Est. Earnings</p>
-                  <p className="font-semibold text-[#0e0a1f]">$50 - $100</p>
-                </div>
-              </div>
-              <div className="mt-3 flex items-center justify-between rounded-xl bg-[#f6f3ff] px-3 py-2 text-[11px]">
-                <span className="text-[#888]">Total earnings:</span>
-                <span className="font-bold text-[#7B3FE4]">$500</span>
               </div>
             </div>
           </div>

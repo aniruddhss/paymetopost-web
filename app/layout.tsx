@@ -24,8 +24,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Resolve the canonical site URL — falls back to the live Vercel deployment
+// so OG previews (e.g. graph.png) render correctly when the link is shared.
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null) ||
+  "https://projectx-sorateq.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://paymetopost.com"),
+  metadataBase: new URL(SITE_URL),
   title: "Paymetopost | Paid Social Briefs For Creators",
   description:
     "Join the Paymetopost paid beta to complete TikTok and Instagram briefs, submit proof, and earn from verified engagement.",
@@ -33,7 +40,7 @@ export const metadata: Metadata = {
     title: "Paymetopost | Paid Social Briefs For Creators",
     description:
       "Join the Paymetopost paid beta to complete TikTok and Instagram briefs, submit proof, and earn from verified engagement.",
-    url: "https://paymetopost.com",
+    url: SITE_URL,
     siteName: "Paymetopost",
     images: [
       {

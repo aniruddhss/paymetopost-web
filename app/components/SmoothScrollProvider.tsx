@@ -16,8 +16,14 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   const pathname = usePathname();
 
   useEffect(() => {
-    // Disable Lenis entirely on dashboard routes
-    if (pathname?.startsWith("/dashboard")) return;
+    // Disable Lenis entirely on dashboard, admin and auth routes
+    if (
+      pathname?.startsWith("/dashboard") ||
+      pathname?.startsWith("/admin") ||
+      pathname === "/login" ||
+      pathname === "/signup"
+    )
+      return;
     // Disable Lenis on mobile / touch devices (landing page included)
     if (typeof window === "undefined") return;
     if (window.innerWidth < MOBILE_BREAKPOINT) return;

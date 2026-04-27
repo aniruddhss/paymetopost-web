@@ -68,12 +68,24 @@ export function AboutUs() {
           }}
           className="relative"
         >
-          <div className="relative overflow-hidden rounded-[28px] aspect-[4/5]">
+          <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] shadow-[0_30px_60px_-30px_rgba(20,12,8,0.35)]">
             <img
-              src="https://images.unsplash.com/photo-1611605698335-8b1569810432?w=900&q=70&auto=format&fit=crop"
-              alt="Creator with phone"
+              src="https://images.unsplash.com/photo-1493612276216-ee3925520721?w=900&q=70&auto=format&fit=crop"
+              alt="Creator filming social content with phone and ring light"
               className="h-full w-full object-cover"
+              loading="lazy"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-[#0e0a1f] backdrop-blur">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#ff4f7d]" />
+                Filming a paid brief
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0e0a1f]/85 px-3 py-1.5 text-[11px] font-bold text-white backdrop-blur">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ffb076]" />
+                +$420 today
+              </span>
+            </div>
           </div>
         </motion.div>
       </div>
