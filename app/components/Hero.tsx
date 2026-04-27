@@ -19,17 +19,23 @@ const fadeUp = {
 
 export function Hero() {
   return (
-    <section id="home" className="relative noise bg-hero-bloom pb-12 pt-12 md:pb-20">
+    <section id="home" className="relative pb-16 pt-[180px] md:pb-24">
       {/* Floating ambient blobs */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[680px] overflow-hidden">
-        <div className="pmp-float absolute left-[-10%] top-32 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(255,143,177,0.55),transparent_60%)] blur-2xl" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[950px] overflow-hidden opacity-80">
+        <div className="absolute inset-0 bg-[#fffcfb]" />
+        
+        <div className="pmp-float absolute left-[-5%] top-[10%] h-[700px] w-[700px] rounded-full bg-[radial-gradient(circle,rgba(255,183,212,0.45),transparent_65%)] blur-[80px]" />
+        
         <div
-          className="pmp-float absolute right-[-8%] top-10 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(255,167,100,0.55),transparent_60%)] blur-2xl"
+          className="pmp-float absolute right-[-5%] top-[2%] h-[800px] w-[800px] rounded-full bg-[radial-gradient(circle,rgba(255,220,185,0.4),transparent_65%)] blur-[80px]"
           style={{ animationDelay: "1.5s" }}
         />
+
+        <div className="absolute left-[30%] top-[40%] h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,1),transparent_60%)] blur-[60px]" />
+        <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[var(--color-cream)] to-transparent" />
       </div>
 
-      <div className="container-page relative">
+      <div className="container-page relative z-10">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -37,7 +43,7 @@ export function Hero() {
           custom={0}
           className="mx-auto flex max-w-3xl flex-col items-center text-center"
         >
-          <span className="chip">
+          <span className="chip py-1.5 px-4 font-medium text-ink bg-white/70 backdrop-blur border-line shadow-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-ink" />
             Get Paid To Post Viral Content
           </span>
@@ -45,16 +51,18 @@ export function Hero() {
           <motion.h1
             variants={fadeUp}
             custom={1}
-            className="text-display mt-6 text-[clamp(2.5rem,7vw,5rem)] text-ink"
+            className="text-display mt-8 text-[clamp(2.8rem,7vw,5.5rem)] text-ink leading-[1.08] tracking-tight whitespace-nowrap"
           >
-            Earn From Every <span className="text-italic-serif">Like, View
-            <br /> & Trend</span> You Create
+            Earn From Every <span className="text-italic-serif text-[clamp(3.2rem,8vw,6.5rem)] leading-none italic font-normal tracking-normal pr-1">Like,</span>
+            <br />
+            <span className="text-italic-serif text-[clamp(3.2rem,8vw,6.5rem)] leading-none italic font-normal tracking-normal pr-1">View</span>
+            <br /> & Trend <span className="font-semibold text-ink">You Create</span>
           </motion.h1>
 
           <motion.p
             variants={fadeUp}
             custom={2}
-            className="mt-6 max-w-xl text-base text-[var(--color-ink-mute)] md:text-lg"
+            className="mt-6 max-w-[560px] text-[15px] leading-relaxed text-[#4b4b52] md:text-[17px]"
           >
             Paymetopost connects creators with brands running real briefs on TikTok and
             Instagram. Submit your post, get verified engagement — get paid per like.
@@ -64,17 +72,17 @@ export function Hero() {
             variants={fadeUp}
             custom={3}
             onSubmit={(e) => e.preventDefault()}
-            className="mt-9 flex w-full max-w-[440px] items-center gap-1 rounded-full bg-ink p-1.5 shadow-[0_24px_50px_-20px_rgba(20,12,8,0.55)]"
+            className="mt-10 flex w-full max-w-[480px] items-center gap-1 rounded-[100px] bg-[#111] p-1.5 shadow-[0_24px_50px_-20px_rgba(255,93,139,0.35)]"
           >
             <input
               type="email"
               required
               placeholder="Enter your email"
-              className="min-w-0 flex-1 bg-transparent px-5 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none"
+              className="min-w-0 flex-1 bg-transparent px-6 py-3.5 text-sm text-white placeholder:text-[#888] focus:outline-none"
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-[#ffb7c8] via-[#ff8fb1] to-[#ff5d8b] px-5 py-2.5 text-sm font-semibold text-[#2a0f1a] shadow-[0_10px_24px_-8px_rgba(255,93,139,0.7)] transition hover:scale-[1.02]"
+              className="inline-flex items-center justify-center gap-2 rounded-[100px] bg-gradient-to-r from-[#ff7a9c] to-[#ffb7c8] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(255,93,139,0.7)] transition hover:scale-[1.02]"
             >
               Start Free Trial
               <ArrowRight className="h-4 w-4" />
@@ -84,7 +92,7 @@ export function Hero() {
           <motion.p
             variants={fadeUp}
             custom={4}
-            className="mt-3 text-xs text-[var(--color-ink-faint)]"
+            className="mt-4 text-[12px] font-medium text-[#888]"
           >
             We&apos;re in beta — every test brief still pays.
           </motion.p>

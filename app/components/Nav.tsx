@@ -16,44 +16,44 @@ export function Nav() {
   const [active, setActive] = useState("Home");
 
   return (
-    <header className="sticky top-0 z-50 w-full">
-      <div className="container-page pt-5">
-        <nav className="flex items-center justify-between rounded-full bg-paper/70 px-5 py-2 backdrop-blur-md ring-1 ring-[var(--color-line)] shadow-[0_8px_30px_-12px_rgba(20,12,8,0.12)]">
+    <header className="absolute top-0 z-50 w-full pt-8">
+      <div className="mx-auto flex max-w-[1240px] items-center justify-between px-6">
+        <div className="flex items-center rounded-[100px] bg-white/80 py-2.5 px-5 shadow-sm backdrop-blur-xl ring-1 ring-black/5">
           <Logo />
+        </div>
 
-          <ul className="hidden items-center gap-1 md:flex">
-            {links.map((l) => {
-              const isActive = active === l.label;
-              return (
-                <li key={l.label}>
-                  <button
-                    onClick={() => setActive(l.label)}
-                    className={`relative flex items-center gap-1 rounded-full px-4 py-2 text-sm transition ${
-                      isActive
-                        ? "text-ink"
-                        : "text-[var(--color-ink-mute)] hover:text-ink"
-                    }`}
-                  >
-                    {isActive && (
-                      <span className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-[#ffb7c8] via-[#ff8fb1] to-[#ff7a9c] shadow-[0_8px_20px_-6px_rgba(255,122,156,0.55)]" />
-                    )}
-                    {l.label}
-                    {l.caret && <ChevronDown className="h-3.5 w-3.5 opacity-70" />}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+        <ul className="hidden items-center p-1 rounded-[100px] bg-white/80 shadow-sm backdrop-blur-xl ring-1 ring-black/5 md:flex">
+          {links.map((l) => {
+            const isActive = active === l.label;
+            return (
+              <li key={l.label}>
+                <button
+                  onClick={() => setActive(l.label)}
+                  className={`relative flex items-center gap-1.5 rounded-[100px] px-5 py-2.5 text-[14px] font-medium transition ${
+                    isActive
+                      ? "text-white"
+                      : "text-[#555] hover:text-ink"
+                  }`}
+                >
+                  {isActive && (
+                    <span className="absolute inset-0 -z-10 rounded-[100px] bg-gradient-to-r from-[#ff8fb1] to-[#ff7a9c] shadow-[0_4px_16px_-6px_rgba(255,143,177,0.8)]" />
+                  )}
+                  {l.label}
+                  {l.caret && <ChevronDown className="h-[14px] w-[14px] opacity-70" />}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
 
-          <div className="flex items-center gap-2">
-            <a href="#login" className="btn-ghost px-5 text-sm">
-              Login
-            </a>
-            <a href="#signup" className="btn-dark px-5 text-sm">
-              Sign Up
-            </a>
-          </div>
-        </nav>
+        <div className="flex items-center gap-1 rounded-[100px] bg-white/80 p-1.5 shadow-sm backdrop-blur-xl ring-1 ring-black/5">
+          <a href="#login" className="px-5 text-[14px] font-medium text-[#444] transition hover:text-ink">
+            Login
+          </a>
+          <a href="#signup" className="flex items-center rounded-[100px] bg-[#111] px-7 py-3 text-[14px] font-medium text-white shadow-md transition hover:scale-[1.02] hover:bg-[#222]">
+            Sign Up
+          </a>
+        </div>
       </div>
     </header>
   );

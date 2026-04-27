@@ -1,12 +1,12 @@
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <span className="relative inline-flex h-8 w-8 items-center justify-center">
-        <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden>
+    <span className="inline-flex items-center gap-2">
+      <span className="relative inline-flex h-[26px] w-[26px] items-center justify-center">
+        <svg viewBox="0 0 32 32" className="h-[26px] w-[26px]" aria-hidden>
           <defs>
             <linearGradient id="pmp-logo-grad" x1="0" x2="1" y1="0" y2="1">
-              <stop offset="0%" stopColor="#ff8fb1" />
-              <stop offset="55%" stopColor="#ff7a2a" />
+              <stop offset="0%" stopColor="#ffb7c8" />
+              <stop offset="60%" stopColor="#ff7a2a" />
               <stop offset="100%" stopColor="#b07bff" />
             </linearGradient>
           </defs>
@@ -17,11 +17,11 @@ export function Logo({ className = "" }: { className?: string }) {
           <path
             d="M11.7 12.4c.4-1.6 1.9-2.7 3.5-2.7h2.4c2.5 0 4 2.7 2.7 4.8l-1.7 2.7c-.6 1-1.7 1.6-2.9 1.6h-2.5c-1.4 0-2.4-1.4-2-2.7l.5-3.7Z"
             fill="#fff"
-            fillOpacity="0.9"
+            fillOpacity="0.95"
           />
         </svg>
       </span>
-      <span className="text-display text-[1.35rem] tracking-tight text-ink">paymetopost</span>
+      <span className="text-display text-[19px] tracking-tight text-ink font-semibold">paymetopost</span>
     </span>
   );
 }
