@@ -269,7 +269,7 @@ export function DashShell({ children }: { children: React.ReactNode }) {
       {/* Main column */}
       <div className="flex min-h-screen w-full flex-col lg:pl-[260px]">
         <Topbar onMenu={() => setOpen(true)} />
-        <main className="flex-1 px-4 pb-12 pt-5 sm:px-6 md:px-10 md:pt-6">
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pb-12 pt-5 sm:px-6 md:px-10 md:pt-6">
           {children}
         </main>
       </div>

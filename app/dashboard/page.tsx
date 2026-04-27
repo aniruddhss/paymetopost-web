@@ -459,15 +459,9 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      {/* Earnings + Match Heatmap */}
+      {/* Recent Payouts + Match Heatmap */}
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-        <EarningsBreakdown />
-        <BriefMatchHeatmap />
-      </section>
-
-      {/* Recent payouts + tips */}
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="rounded-[20px] border border-black/[0.06] bg-white p-5 lg:col-span-2">
+        <div className="rounded-[20px] border border-black/[0.06] bg-white p-5 xl:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <h3
               className="text-[16px] font-extrabold tracking-tight text-[#0e0a1f]"
@@ -529,25 +523,7 @@ export default function DashboardPage() {
             ))}
           </ul>
         </div>
-
-        <div className="rounded-[20px] bg-gradient-to-br from-[#fff1e8] to-[#ffd9b8] p-5">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#ff5b00]">
-            <PartyPopper className="h-3 w-3" /> Beta perk
-          </span>
-          <h4
-            className="mt-3 text-[20px] font-extrabold leading-tight text-[#0e0a1f]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Get a 1.5x payout multiplier on your next 5 briefs.
-          </h4>
-          <p className="mt-2 text-[12.5px] text-[#5b5b62]">
-            Submit feedback on the new brief composer and we&apos;ll boost your
-            engagement payouts automatically.
-          </p>
-          <button className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#0e0a1f] px-4 py-2 text-[12px] font-semibold text-white">
-            Send feedback <ChevronRight className="h-3.5 w-3.5" />
-          </button>
-        </div>
+        <BriefMatchHeatmap />
       </section>
     </div>
   );
@@ -924,71 +900,4 @@ function BriefMatchHeatmap() {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Earnings breakdown (chart)
-// ─────────────────────────────────────────────────────────────────────────────
-function EarningsBreakdown() {
-  const months = [
-    { m: "Nov", v: 380 },
-    { m: "Dec", v: 520 },
-    { m: "Jan", v: 480 },
-    { m: "Feb", v: 720 },
-    { m: "Mar", v: 940 },
-    { m: "Apr", v: 1180 },
-  ];
-  const max = Math.max(...months.map((d) => d.v));
 
-  return (
-    <div className="rounded-[24px] border border-black/[0.06] bg-white p-5 xl:col-span-2">
-      <div className="mb-4 flex items-end justify-between">
-        <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a8a92]">
-            Earnings breakdown
-          </p>
-          <h3
-            className="mt-1 text-[18px] font-extrabold tracking-tight text-[#0e0a1f]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Last 6 months · $4,220
-          </h3>
-        </div>
-        <div className="flex items-center gap-3 text-[11px]">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-[#0e0a1f]" /> Posting
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-[#ff7a2a]" /> Account mgmt
-          </span>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-6 items-end gap-3 pt-4 h-[180px]">
-        {months.map((m, i) => {
-          const hPosting = (m.v * 0.65) / max * 160;
-          const hMgmt = (m.v * 0.35) / max * 160;
-          return (
-            <div key={m.m} className="flex flex-col items-center gap-2">
-              <div className="flex w-full flex-col items-center justify-end h-[160px]">
-                <motion.div
-                  initial={{ height: 0 }}
-                  animate={{ height: hMgmt }}
-                  transition={{ duration: 0.7, delay: i * 0.06 }}
-                  className="w-full max-w-[34px] rounded-t-md bg-[#ff7a2a]"
-                />
-                <motion.div
-                  initial={{ height: 0 }}
-                  animate={{ height: hPosting }}
-                  transition={{ duration: 0.7, delay: i * 0.06 + 0.05 }}
-                  className="w-full max-w-[34px] rounded-b-md bg-[#0e0a1f]"
-                />
-              </div>
-              <span className="text-[10.5px] font-medium text-[#8a8a92]">
-                {m.m}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
