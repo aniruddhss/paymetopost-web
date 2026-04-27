@@ -166,7 +166,7 @@ export function DashboardMock() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="mx-auto mt-16 w-full max-w-[1180px] overflow-hidden rounded-[24px] bg-[#fbf9f7] shadow-[0_30px_80px_-24px_rgba(20,12,40,0.22)] ring-1 ring-black/[0.06]"
+      className="mx-auto mt-16 w-full max-w-[1180px] overflow-hidden rounded-[24px] bg-[#fbf9f7] shadow-[0_30px_80px_-24px_rgba(20,12,40,0.22)] ring-1 ring-black/[0.06] pb-[60px]"
     >
       <div className="flex">
         {/* ───── Sidebar ───── */}
@@ -415,9 +415,9 @@ export function DashboardMock() {
                   </div>
 
                   {/* Brief preview deck */}
-                  <div className="relative hidden h-[140px] sm:block">
-                    <div className="absolute right-1 top-3 h-[110px] w-[78px] rotate-[8deg] rounded-xl bg-gradient-to-br from-[#ffc15c] to-[#ff7a2a] shadow-[0_18px_40px_-12px_rgba(255,122,42,0.5)]" />
-                    <div className="absolute right-9 top-6 h-[115px] w-[82px] -rotate-[6deg] overflow-hidden rounded-xl border border-white/10 bg-[#1d1334] shadow-2xl">
+                  <div className="relative hidden h-[180px] sm:block">
+                    <div className="absolute right-1 top-3 h-[130px] w-[98px] rotate-[8deg] rounded-xl bg-gradient-to-br from-[#ffc15c] to-[#ff7a2a] shadow-[0_18px_40px_-12px_rgba(255,122,42,0.5)]" />
+                    <div className="absolute right-9 top-6 h-[145px] w-[102px] -rotate-[6deg] overflow-hidden rounded-xl border border-white/10 bg-[#1d1334] shadow-2xl">
                       <img
                         src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400&q=80&auto=format&fit=crop"
                         alt=""
@@ -433,7 +433,7 @@ export function DashboardMock() {
                         </p>
                       </div>
                     </div>
-                    <div className="absolute right-[72px] top-1 h-[100px] w-[72px] -rotate-[14deg] rounded-xl bg-gradient-to-br from-[#b07bff] to-[#7B3FE4] shadow-[0_18px_40px_-12px_rgba(123,63,228,0.5)]" />
+                    <div className="absolute right-[85px] top-1 h-[120px] w-[86px] -rotate-[14deg] rounded-xl bg-gradient-to-br from-[#b07bff] to-[#7B3FE4] shadow-[0_18px_40px_-12px_rgba(123,63,228,0.5)]" />
                   </div>
                 </div>
               </motion.div>

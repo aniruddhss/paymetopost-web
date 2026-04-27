@@ -25,9 +25,34 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://paymetopost.com"),
   title: "Paymetopost | Paid Social Briefs For Creators",
   description:
     "Join the Paymetopost paid beta to complete TikTok and Instagram briefs, submit proof, and earn from verified engagement.",
+  openGraph: {
+    title: "Paymetopost | Paid Social Briefs For Creators",
+    description:
+      "Join the Paymetopost paid beta to complete TikTok and Instagram briefs, submit proof, and earn from verified engagement.",
+    url: "https://paymetopost.com",
+    siteName: "Paymetopost",
+    images: [
+      {
+        url: "/graph.png",
+        width: 1200,
+        height: 630,
+        alt: "Paymetopost Overview",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Paymetopost | Paid Social Briefs For Creators",
+    description:
+      "Join the Paymetopost paid beta to complete TikTok and Instagram briefs, submit proof, and earn from verified engagement.",
+    images: ["/graph.png"],
+  },
 };
 
 export default function RootLayout({
