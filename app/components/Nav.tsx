@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { motion } from "framer-motion";
 import { Logo } from "./Logo";
 
 const links = [
@@ -16,7 +17,12 @@ export function Nav() {
   const [active, setActive] = useState("Home");
 
   return (
-    <header className="absolute top-0 z-50 w-full pt-8">
+    <motion.header 
+      initial={{ y: "-100%" }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+      className="absolute top-0 z-50 w-full pt-8"
+    >
       <div className="mx-auto flex max-w-[1240px] items-center justify-between px-6">
         <div className="flex items-center rounded-[100px] bg-white/80 py-2.5 px-5 shadow-sm backdrop-blur-xl ring-1 ring-black/5">
           <Logo />
@@ -55,6 +61,6 @@ export function Nav() {
           </a>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }

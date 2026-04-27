@@ -5,14 +5,28 @@ import { ArrowRight } from "lucide-react";
 import { DashboardMock } from "./DashboardMock";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 24, scale: 0.95 },
   visible: (i: number = 0) => ({
     opacity: 1,
     y: 0,
+    scale: 1,
     transition: {
-      duration: 0.9,
-      ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
-      delay: i * 0.08,
+      duration: 1.2,
+      ease: [0.16, 1, 0.3, 1],
+      delay: i * 0.1,
+    },
+  }),
+};
+
+const clipReveal = {
+  hidden: { y: "100%", opacity: 0 },
+  visible: (i: number = 0) => ({
+    y: "0%",
+    opacity: 1,
+    transition: {
+      duration: 1.2,
+      ease: [0.16, 1, 0.3, 1],
+      delay: i * 0.05 + 0.3,
     },
   }),
 };
@@ -48,25 +62,32 @@ export function Hero() {
             Get Paid To Post Viral Content
           </span>
 
-          <motion.h1
-            variants={fadeUp}
-            custom={1}
-            className="text-display mt-8 text-[clamp(2.8rem,7vw,5.5rem)] text-ink leading-[1.08] tracking-tight whitespace-nowrap"
-          >
-            Earn From Every <span className="text-italic-serif text-[clamp(3.2rem,8vw,6.5rem)] leading-none italic font-normal tracking-normal pr-1">Like,</span>
-            <br />
-            <span className="text-italic-serif text-[clamp(3.2rem,8vw,6.5rem)] leading-none italic font-normal tracking-normal pr-1">View</span>
-            <br /> & Trend <span className="font-semibold text-ink">You Create</span>
-          </motion.h1>
+          <h1 className="mt-8 flex flex-col items-center">
+            <span className="flex overflow-hidden pb-2">
+              <motion.span variants={clipReveal} initial="hidden" animate="visible" custom={1} className="text-display text-[clamp(2.8rem,7vw,5.5rem)] text-ink leading-[1.08] tracking-tight whitespace-nowrap">
+                Earn From Every <span className="text-italic-serif text-[clamp(3.2rem,8vw,6.5rem)] leading-none italic font-normal tracking-normal pr-1">Like,</span>
+              </motion.span>
+            </span>
+            <span className="flex overflow-hidden pb-2">
+              <motion.span variants={clipReveal} initial="hidden" animate="visible" custom={3} className="text-display text-[clamp(2.8rem,7vw,5.5rem)] text-ink leading-[1.08] tracking-tight whitespace-nowrap">
+                <span className="text-italic-serif text-[clamp(3.2rem,8vw,6.5rem)] leading-none italic font-normal tracking-normal pr-1">View</span>
+                 & Trend <span className="font-semibold text-ink">You Create</span>
+              </motion.span>
+            </span>
+          </h1>
 
-          <motion.p
-            variants={fadeUp}
-            custom={2}
-            className="mt-6 max-w-[560px] text-[15px] leading-relaxed text-[#4b4b52] md:text-[17px]"
-          >
-            Paymetopost connects creators with brands running real briefs on TikTok and
-            Instagram. Submit your post, get verified engagement — get paid per like.
-          </motion.p>
+          <div className="mt-6 flex flex-col items-center overflow-hidden">
+            <motion.p
+              variants={clipReveal}
+              initial="hidden"
+              animate="visible"
+              custom={5}
+              className="max-w-[560px] text-[15px] leading-relaxed text-[#4b4b52] md:text-[17px]"
+            >
+              Paymetopost connects creators with brands running real briefs on TikTok and
+              Instagram. Submit your post, get verified engagement — get paid per like.
+            </motion.p>
+          </div>
 
           <motion.form
             variants={fadeUp}

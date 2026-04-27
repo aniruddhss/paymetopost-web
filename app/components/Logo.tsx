@@ -1,27 +1,18 @@
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className="inline-flex items-center gap-2">
+    <span className={`inline-flex items-center gap-2 ${className}`}>
       <span className="relative inline-flex h-[26px] w-[26px] items-center justify-center">
-        <svg viewBox="0 0 32 32" className="h-[26px] w-[26px]" aria-hidden>
+        <svg width="26" height="26" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path fillRule="evenodd" clipRule="evenodd" d="M0 7.5V15.5H2.77778C3.06959 15.5 3.35856 15.5518 3.6282 15.6523C3.89777 15.7528 4.14279 15.9001 4.34909 16.0858C4.55546 16.2715 4.71917 16.492 4.83087 16.7346C4.94249 16.9773 5 17.2373 5 17.5V20H11.6667L20 12.5V4.5H17.2222C16.9304 4.5 16.6414 4.44827 16.3718 4.34776C16.1022 4.24725 15.8572 4.09993 15.6509 3.91422C15.4446 3.7285 15.2808 3.50801 15.1691 3.26536C15.0575 3.02272 15 2.76265 15 2.5V0H8.33333L0 7.5ZM9.44444 15H5.55556V9.5L10.5556 5H14.4444V10.5L9.44444 15Z" fill="url(#paint0_linear_972_45)"/>
           <defs>
-            <linearGradient id="pmp-logo-grad" x1="0" x2="1" y1="0" y2="1">
-              <stop offset="0%" stopColor="#ffb7c8" />
-              <stop offset="60%" stopColor="#ff7a2a" />
-              <stop offset="100%" stopColor="#b07bff" />
+            <linearGradient id="paint0_linear_972_45" x1="10" y1="0" x2="10" y2="20" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#F6BFFF"/>
+              <stop offset="1" stopColor="#FFCAAA"/>
             </linearGradient>
           </defs>
-          <path
-            d="M6 9.5a5.5 5.5 0 0 1 5.5-5.5h6.2c5.7 0 9.3 6.2 6.4 11.2l-3.7 6.5a5.5 5.5 0 0 1-4.8 2.8H11.5A5.5 5.5 0 0 1 6 19v-9.5Z"
-            fill="url(#pmp-logo-grad)"
-          />
-          <path
-            d="M11.7 12.4c.4-1.6 1.9-2.7 3.5-2.7h2.4c2.5 0 4 2.7 2.7 4.8l-1.7 2.7c-.6 1-1.7 1.6-2.9 1.6h-2.5c-1.4 0-2.4-1.4-2-2.7l.5-3.7Z"
-            fill="#fff"
-            fillOpacity="0.95"
-          />
         </svg>
       </span>
-      <span className="text-display text-[19px] tracking-tight text-ink font-semibold">paymetopost</span>
+      <span className="text-italic-serif text-[24px] tracking-normal text-ink font-normal italic pr-1">Paymetopost</span>
     </span>
   );
 }
