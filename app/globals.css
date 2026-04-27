@@ -296,3 +296,144 @@ html.lenis body {
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* ----- Admin light theme ----- */
+[data-admin-light="true"] {
+  background:
+    radial-gradient(42% 32% at 0% 0%, rgba(255, 122, 42, 0.14), transparent 58%),
+    radial-gradient(34% 26% at 100% 0%, rgba(176, 123, 255, 0.12), transparent 54%),
+    linear-gradient(180deg, #fffdf9 0%, #fbf7f2 100%);
+  color: var(--color-ink);
+}
+
+[data-admin-light="true"] .admin-sidebar,
+[data-admin-light="true"] .admin-topbar,
+[data-admin-light="true"] .admin-dropdown-surface,
+[data-admin-light="true"] .admin-preview-card {
+  background: rgba(255, 255, 255, 0.84);
+  border-color: rgba(12, 12, 13, 0.08);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-soft);
+}
+
+[data-admin-light="true"] .admin-sidebar,
+[data-admin-light="true"] .admin-topbar {
+  backdrop-filter: blur(18px);
+}
+
+[data-admin-light="true"] .admin-hero-card {
+  background:
+    radial-gradient(50% 62% at 10% 18%, rgba(255, 176, 118, 0.28), transparent 62%),
+    radial-gradient(52% 58% at 86% 0%, rgba(176, 123, 255, 0.2), transparent 60%),
+    linear-gradient(135deg, #fff5eb 0%, #fffdfa 56%, #ffecef 100%);
+  border-color: rgba(12, 12, 13, 0.08);
+  box-shadow: var(--shadow-card);
+}
+
+[data-admin-light="true"] .admin-preview-card {
+  background: linear-gradient(180deg, #fffefc 0%, #fff7f1 100%);
+}
+
+[data-admin-light="true"] .admin-preview-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(255, 250, 245, 0.96),
+    rgba(255, 250, 245, 0.56),
+    transparent
+  );
+}
+
+[data-admin-light="true"] .border-white\/10,
+[data-admin-light="true"] .border-white\/15,
+[data-admin-light="true"] .border-white\/\[0\.04\],
+[data-admin-light="true"] .border-white\/\[0\.05\],
+[data-admin-light="true"] .border-white\/\[0\.06\],
+[data-admin-light="true"] .border-white\/\[0\.08\] {
+  border-color: rgba(12, 12, 13, 0.08);
+}
+
+[data-admin-light="true"] .bg-white\/\[0\.02\],
+[data-admin-light="true"] .bg-white\/\[0\.03\],
+[data-admin-light="true"] .bg-white\/\[0\.04\],
+[data-admin-light="true"] .bg-white\/\[0\.05\],
+[data-admin-light="true"] .bg-white\/\[0\.06\],
+[data-admin-light="true"] .bg-white\/\[0\.08\] {
+  background-color: rgba(255, 255, 255, 0.82);
+}
+
+[data-admin-light="true"] .bg-white\/15,
+[data-admin-light="true"] .bg-white\/35 {
+  background-color: rgba(12, 12, 13, 0.16);
+}
+
+[data-admin-light="true"] .text-white\/75 {
+  color: rgba(12, 12, 13, 0.75);
+}
+
+[data-admin-light="true"] .text-white\/70 {
+  color: rgba(12, 12, 13, 0.68);
+}
+
+[data-admin-light="true"] .text-white\/65 {
+  color: rgba(12, 12, 13, 0.62);
+}
+
+[data-admin-light="true"] .text-white\/55 {
+  color: rgba(12, 12, 13, 0.56);
+}
+
+[data-admin-light="true"] .text-white\/45 {
+  color: rgba(12, 12, 13, 0.44);
+}
+
+[data-admin-light="true"] .text-white\/40 {
+  color: rgba(12, 12, 13, 0.4);
+}
+
+[data-admin-light="true"] .text-white\/35 {
+  color: rgba(12, 12, 13, 0.35);
+}
+
+[data-admin-light="true"] .bg-white.text-\[\#0e0a1f\] {
+  background-color: rgba(12, 12, 13, 0.06);
+}
+
+[data-admin-light="true"] .bg-white\/\[0\.02\].text-white,
+[data-admin-light="true"] .bg-white\/\[0\.04\].text-white,
+[data-admin-light="true"] .bg-white\/\[0\.06\].text-white,
+[data-admin-light="true"] .bg-transparent.text-white,
+[data-admin-light="true"] .bg-black\/55.text-white,
+[data-admin-light="true"] .bg-black\/60.text-white {
+  color: var(--color-ink);
+}
+
+[data-admin-light="true"] .bg-black\/55,
+[data-admin-light="true"] .bg-black\/60 {
+  background-color: rgba(255, 255, 255, 0.84);
+  border-color: rgba(12, 12, 13, 0.08);
+}
+
+[data-admin-light="true"] .placeholder-white\/35::placeholder,
+[data-admin-light="true"] .placeholder-white\/40::placeholder {
+  color: rgba(12, 12, 13, 0.35);
+}
+
+[data-admin-light="true"] .hover\:bg-white\/\[0\.04\]:hover,
+[data-admin-light="true"] .hover\:bg-white\/\[0\.05\]:hover,
+[data-admin-light="true"] .hover\:bg-white\/\[0\.06\]:hover,
+[data-admin-light="true"] .hover\:bg-white\/\[0\.08\]:hover,
+[data-admin-light="true"] .hover\:bg-white\/\[0\.1\]:hover {
+  background-color: rgba(12, 12, 13, 0.05);
+}
+
+[data-admin-light="true"] .hover\:text-white:hover,
+[data-admin-light="true"] .group:hover .group-hover\:text-white {
+  color: var(--color-ink);
+}
+
+[data-admin-light="true"] .focus\:ring-\[\#ff7a2a\]\/20:focus,
+[data-admin-light="true"] .focus\:ring-\[\#ff7a2a\]\/50:focus,
+[data-admin-light="true"] .focus\:border-\[\#ff7a2a\]\/40:focus,
+[data-admin-light="true"] .focus\:border-\[\#ff7a2a\]\/50:focus {
+  box-shadow: 0 0 0 3px rgba(255, 122, 42, 0.16);
+}

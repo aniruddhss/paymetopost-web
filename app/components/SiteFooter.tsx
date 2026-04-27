@@ -179,9 +179,16 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-black/10 py-5">
-        <p className="container-page text-center text-[12px] text-[#888]">
-          Copyright Paymetopost. All Rights Reserved.
-        </p>
+        <div className="container-page flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-[12px] text-[#888]">
+          <p>Copyright Paymetopost. All Rights Reserved.</p>
+          <span className="hidden h-3 w-px bg-black/15 sm:inline-block" />
+          <a
+            href="/admin"
+            className="inline-flex items-center gap-1 font-semibold text-[#888] transition hover:text-[#ff5b00]"
+          >
+            Admin console
+          </a>
+        </div>
       </div>
     </footer>
   );

@@ -1,20 +1,22 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import {
   Search,
   SlidersHorizontal,
-  ArrowUpRight,
   Sparkles,
   Music2,
-  Heart,
   Hourglass,
   Flame,
   Zap,
   RefreshCw,
   Star,
+  Eye,
+  ArrowUpRight,
 } from "lucide-react";
 import { useState } from "react";
+import { briefs } from "./data";
 
 const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
@@ -25,121 +27,6 @@ const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 const TABS = ["All", "Posting", "Account mgmt", "Recurring", "Saved"] as const;
-
-const briefs = [
-  {
-    id: 1,
-    title: "Funny pet voiceover trend",
-    type: "Posting",
-    platform: "TikTok",
-    pay: "$0.04",
-    payNote: "per like",
-    cap: "$650 cap",
-    match: 92,
-    duration: "36h",
-    cover: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600&q=80&auto=format&fit=crop",
-    accent: "from-[#ff7a9c] to-[#ff4f7d]",
-    badge: { label: "Trending", color: "text-[#ff4f7d] bg-[#ff4f7d]/10" },
-  },
-  {
-    id: 2,
-    title: "EDM clip channel — fresh account",
-    type: "Account mgmt",
-    platform: "TikTok",
-    pay: "$240",
-    payNote: "per month",
-    cap: "Recurring",
-    match: 78,
-    duration: "Ongoing",
-    cover: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80&auto=format&fit=crop",
-    accent: "from-[#b07bff] to-[#7B3FE4]",
-    badge: { label: "Recurring", color: "text-[#7B3FE4] bg-[#7B3FE4]/10" },
-  },
-  {
-    id: 3,
-    title: "Aesthetic GRWM short",
-    type: "Posting",
-    platform: "Instagram",
-    pay: "$0.05",
-    payNote: "per like",
-    cap: "$1.2k cap",
-    match: 95,
-    duration: "48h",
-    cover: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600&q=80&auto=format&fit=crop",
-    accent: "from-[#ffc15c] to-[#ff7a2a]",
-    badge: { label: "Best match", color: "text-[#1f9a4d] bg-[#1f9a4d]/10" },
-  },
-  {
-    id: 4,
-    title: "POV reaction to viral clip",
-    type: "Posting",
-    platform: "TikTok",
-    pay: "$0.03",
-    payNote: "per like",
-    cap: "$420 cap",
-    match: 70,
-    duration: "24h",
-    cover: "https://images.unsplash.com/photo-1496449903678-68ddcb189a24?w=600&q=80&auto=format&fit=crop",
-    accent: "from-[#6cc6ff] to-[#41abff]",
-    badge: { label: "New", color: "text-[#41abff] bg-[#41abff]/10" },
-  },
-  {
-    id: 5,
-    title: "Cooking dupe in 60 seconds",
-    type: "Posting",
-    platform: "Instagram",
-    pay: "$0.06",
-    payNote: "per like",
-    cap: "$900 cap",
-    match: 81,
-    duration: "72h",
-    cover: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&q=80&auto=format&fit=crop",
-    accent: "from-[#9bdc63] to-[#1f9a4d]",
-    badge: { label: "Hot", color: "text-[#ff7a2a] bg-[#ff7a2a]/10" },
-  },
-  {
-    id: 6,
-    title: "Skincare routine reel",
-    type: "Posting",
-    platform: "Instagram",
-    pay: "$0.04",
-    payNote: "per like",
-    cap: "$560 cap",
-    match: 88,
-    duration: "36h",
-    cover: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&q=80&auto=format&fit=crop",
-    accent: "from-[#ff9bb3] to-[#ff4f7d]",
-    badge: { label: "Trending", color: "text-[#ff4f7d] bg-[#ff4f7d]/10" },
-  },
-  {
-    id: 7,
-    title: "Indie music page — growth",
-    type: "Account mgmt",
-    platform: "TikTok",
-    pay: "$320",
-    payNote: "per month",
-    cap: "Recurring",
-    match: 65,
-    duration: "Ongoing",
-    cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80&auto=format&fit=crop",
-    accent: "from-[#7e8cff] to-[#3a4dff]",
-    badge: { label: "Recurring", color: "text-[#7B3FE4] bg-[#7B3FE4]/10" },
-  },
-  {
-    id: 8,
-    title: "Reaction to indie game launch",
-    type: "Posting",
-    platform: "TikTok",
-    pay: "$0.05",
-    payNote: "per like",
-    cap: "$800 cap",
-    match: 74,
-    duration: "48h",
-    cover: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80&auto=format&fit=crop",
-    accent: "from-[#ffd166] to-[#ff7a2a]",
-    badge: { label: "Best match", color: "text-[#1f9a4d] bg-[#1f9a4d]/10" },
-  },
-];
 
 const categoryChips = [
   { label: "Pets", count: 12, color: "bg-[#ff7a2a]/10 text-[#ff7a2a]" },
@@ -338,9 +225,12 @@ export default function BriefsPage() {
                     </div>
                   </div>
 
-                  <button className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0e0a1f] py-2 text-[12px] font-semibold text-white transition hover:bg-[#2c1d57]">
-                    Accept brief <ArrowUpRight className="h-3.5 w-3.5" />
-                  </button>
+                  <Link
+                    href={`/dashboard/briefs/${b.id}`}
+                    className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0e0a1f] py-2 text-[12px] font-semibold text-white transition hover:bg-[#2c1d57]"
+                  >
+                    <Eye className="h-3.5 w-3.5" /> View brief
+                  </Link>
                 </div>
               </motion.div>
             );
@@ -384,9 +274,12 @@ export default function BriefsPage() {
                   </div>
                 </div>
                 <div className="flex justify-end">
-                  <button className="inline-flex items-center gap-1 rounded-full bg-[#0e0a1f] px-4 py-1.5 text-[11.5px] font-semibold text-white hover:bg-[#2c1d57]">
-                    Accept <ArrowUpRight className="h-3 w-3" />
-                  </button>
+                  <Link
+                    href={`/dashboard/briefs/${b.id}`}
+                    className="inline-flex items-center gap-1 rounded-full bg-[#0e0a1f] px-4 py-1.5 text-[11.5px] font-semibold text-white hover:bg-[#2c1d57]"
+                  >
+                    <Eye className="h-3 w-3" /> View
+                  </Link>
                 </div>
               </div>
             );
@@ -397,7 +290,7 @@ export default function BriefsPage() {
       {/* Pay-per-like primer card */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {[
-          { icon: Heart, color: "from-[#ff7a9c] to-[#ff4f7d]", title: "Posting briefs", body: "You post original content for a brand. Earn a fixed price per like, capped per brief." },
+          { icon: Star, color: "from-[#ff7a9c] to-[#ff4f7d]", title: "Posting briefs", body: "You post original content for a brand. Earn a fixed price per like, capped per brief." },
           { icon: RefreshCw, color: "from-[#b07bff] to-[#7B3FE4]", title: "Account mgmt", body: "Run a brand's social account end-to-end. Monthly retainer with engagement bonuses." },
           { icon: Sparkles, color: "from-[#ffc15c] to-[#ff7a2a]", title: "Beta perks", body: "Top 10 testers each week unlock a 1.5x payout multiplier on their next 5 briefs." },
         ].map((c) => {
