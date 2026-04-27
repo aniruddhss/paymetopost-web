@@ -36,7 +36,7 @@ export function Hero() {
         <motion.div
           initial="hidden"
           animate="visible"
-          className="mx-auto flex max-w-3xl flex-col items-center text-center"
+          className="mx-auto flex max-w-4xl flex-col items-center text-center"
         >
           <motion.span
             initial={{ opacity: 0, y: 12 }}
@@ -52,7 +52,7 @@ export function Hero() {
 
           <ClipReveal
             as="h1"
-            text={"Turn Your Creativity Into\nIncome Instantly"}
+            text={"Turn Your Creativity\nInto Income Instantly"}
             delay={0.25}
             stagger={0.14}
             duration={1}
