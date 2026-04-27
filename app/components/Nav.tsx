@@ -6,8 +6,8 @@ import { Logo } from "./Logo";
 
 const links = [
   { label: "Home", href: "#home", active: true },
-  { label: "Briefs", href: "#features", caret: true },
-  { label: "Creators", href: "#solutions" },
+  { label: "How it works", href: "#howitworks", caret: true },
+  { label: "Experiences", href: "#experiences" },
   { label: "Analytics", href: "#analytics" },
   { label: "Pricing", href: "#pricing" },
 ];
@@ -47,10 +47,10 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-1 rounded-[100px] bg-white/80 p-1.5 shadow-sm backdrop-blur-xl ring-1 ring-black/5">
-          <a href="#login" className="px-5 text-[14px] font-medium text-[#444] transition hover:text-ink">
+          <a href="#login" className="px-5 py-2 text-[14px] font-medium text-[#444] transition hover:text-ink">
             Login
           </a>
-          <a href="#signup" className="flex items-center rounded-[100px] bg-[#111] px-7 py-3 text-[14px] font-medium text-white shadow-md transition hover:scale-[1.02] hover:bg-[#222]">
+          <a href="#signup" className="flex items-center rounded-[100px] bg-[#111] px-6 py-2 text-[14px] font-medium text-white shadow-[#111/20] shadow-md transition hover:scale-[1.02] hover:bg-[#222]">
             Sign Up
           </a>
         </div>

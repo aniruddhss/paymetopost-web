@@ -103,10 +103,14 @@ export function Hero() {
           initial={{ opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.45 }}
-          className="relative mx-auto mt-16 max-w-[1120px]"
+          className="relative mx-auto mt-24 max-w-[1140px]"
         >
-          <div className="absolute -inset-x-10 -bottom-10 -top-6 -z-10 rounded-[40px] bg-[radial-gradient(60%_60%_at_50%_30%,rgba(255,150,80,0.35),transparent_70%)] blur-2xl" />
-          <DashboardMock />
+          <div className="pointer-events-none absolute -inset-x-20 -bottom-20 -top-6 -z-10 rounded-[60px] bg-[radial-gradient(50%_40%_at_50%_30%,rgba(255,183,212,0.1),transparent_70%)] blur-3xl" />
+          <div className="relative overflow-hidden rounded-[24px] shadow-[0_24px_60px_-24px_rgba(20,12,8,0.1)] ring-1 ring-black/5 bg-[#fbf9f9]">
+            <DashboardMock />
+            {/* Soft fade at bottom to blend into the main background */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-44 bg-gradient-to-t from-[var(--color-cream)] via-[var(--color-cream)]/70 to-transparent" />
+          </div>
         </motion.div>
       </div>
     </section>

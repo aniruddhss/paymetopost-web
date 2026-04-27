@@ -87,11 +87,11 @@ const insightBars = [
 
 export function DashboardMock() {
   return (
-    <div className="surface-card overflow-hidden">
+    <div className="bg-[#fdfaf8]">
       <div className="flex">
         {/* ---- Sidebar ---- */}
-        <aside className="hidden w-[210px] shrink-0 border-r border-[var(--color-line)] bg-[#fffaf4] p-4 md:flex md:flex-col">
-          <div className="px-1 pb-4">
+        <aside className="hidden w-[220px] shrink-0 border-r border-[#f1ece6] p-5 md:flex md:flex-col !pt-8">
+          <div className="px-1 pb-6">
             <Logo />
           </div>
 
@@ -104,16 +104,16 @@ export function DashboardMock() {
               return (
                 <li key={s.label}>
                   <button
-                    className={`relative flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] transition ${
+                    className={`relative flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition ${
                       s.active
                         ? "text-ink"
-                        : "text-[var(--color-ink-mute)] hover:bg-white"
+                        : "text-[#777] hover:bg-white"
                     }`}
                   >
                     {s.active && (
                       <>
-                        <span className="absolute -left-4 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-full bg-[var(--color-peach-500)]" />
-                        <span className="absolute inset-0 -z-10 rounded-lg bg-gradient-to-r from-[#ffe6d3] via-[#ffd0d8] to-transparent" />
+                        <span className="absolute -left-5 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r-full bg-[var(--color-peach-500)]" />
+                        <span className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-white via-white to-transparent shadow-[0_2px_8px_-2px_rgba(20,12,8,0.03)] border-l-[1px] border-white" />
                       </>
                     )}
                     <Icon className="h-4 w-4" />
@@ -132,7 +132,7 @@ export function DashboardMock() {
               const Icon = s.icon;
               return (
                 <li key={s.label}>
-                  <button className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] text-[var(--color-ink-mute)] transition hover:bg-white">
+                  <button className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium text-[#777] transition hover:bg-white hover:text-ink">
                     <Icon className="h-4 w-4" />
                     {s.label}
                   </button>
@@ -143,11 +143,11 @@ export function DashboardMock() {
         </aside>
 
         {/* ---- Main ---- */}
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 bg-[#fffcfb]">
           {/* Top bar */}
-          <div className="flex items-center justify-between gap-3 border-b border-[var(--color-line)] px-4 py-3 md:px-6">
-            <div className="flex max-w-md flex-1 items-center gap-2 rounded-xl bg-[#f6f4f1] px-3 py-2 text-[13px] text-[var(--color-ink-faint)]">
-              <Search className="h-4 w-4" />
+          <div className="flex items-center justify-between gap-3 border-b border-[#f1ece6] px-6 py-4 lg:px-10">
+            <div className="flex max-w-md flex-1 items-center gap-2.5 rounded-[12px] bg-[#f4f2f0] px-3.5 py-2.5 text-[14px] text-[#888] ring-1 ring-black/5 hover:ring-black/10 transition-shadow">
+              <Search className="h-4 w-4 text-[#888]" />
               <span>Search briefs, creators, payouts…</span>
               <span className="ml-auto rounded-md border border-[var(--color-line)] bg-white px-1.5 py-0.5 text-[10px] text-[var(--color-ink-mute)]">
                 ⌘ F
@@ -182,51 +182,51 @@ export function DashboardMock() {
           </div>
 
           {/* Body */}
-          <div className="p-4 md:p-6">
-            <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="p-6 pb-20 lg:px-10 lg:py-8 lg:pb-32 bg-[#fffcfb]">
+            <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h3 className="text-display text-2xl text-ink">Campaign Analytics</h3>
-                <p className="text-[13px] text-[var(--color-ink-mute)]">
+                <h3 className="text-display text-[26px] text-ink font-semibold">Campaign Analytics</h3>
+                <p className="text-[14px] text-[#777] mt-1">
                   Track creator performance, payouts, and viral lift across every brief.
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <button className="btn-ghost px-3 py-2 text-xs">
-                  <Upload className="h-3.5 w-3.5" />
+                <button className="btn-ghost px-4 py-2.5 text-sm font-medium text-[#555]">
+                  <Upload className="h-4 w-4" />
                   Export CSV
                 </button>
-                <button className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-[#ff8a3d] to-[#ff5b00] px-4 py-2 text-xs font-semibold text-white shadow-[0_8px_20px_-6px_rgba(255,91,0,0.6)]">
-                  <Share2 className="h-3.5 w-3.5" />
+                <button className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-[#ff8a3d] to-[#ff5b00] px-[18px] py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(255,91,0,0.6)]">
+                  <Share2 className="h-4 w-4" />
                   Share
                 </button>
               </div>
             </div>
 
             {/* KPI cards */}
-            <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
               {kpis.map((k) => {
                 const Icon = k.icon;
                 return (
                   <div
                     key={k.label}
-                    className="rounded-2xl border border-[var(--color-line)] bg-white p-4"
+                    className="rounded-[20px] bg-white p-5 shadow-[0_8px_30px_-12px_rgba(20,12,8,0.06)] ring-1 ring-black/[0.04]"
                   >
                     <div className="flex items-start justify-between">
-                      <p className="text-[12px] text-[var(--color-ink-mute)]">{k.label}</p>
+                      <p className="text-[13px] font-medium text-[#777]">{k.label}</p>
                       <span
-                        className={`grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br ${k.grad} text-white shadow-[0_6px_14px_-6px_rgba(0,0,0,0.4)]`}
+                        className={`grid h-[34px] w-[34px] place-items-center rounded-full bg-gradient-to-br ${k.grad} text-white shadow-[0_6px_16px_-6px_rgba(0,0,0,0.3)]`}
                       >
-                        <Icon className="h-3.5 w-3.5" />
+                        <Icon className="h-4 w-4" />
                       </span>
                     </div>
-                    <div className="mt-3 flex items-baseline gap-2">
-                      <span className="text-display text-[22px] text-ink">{k.value}</span>
-                      <span className="inline-flex items-center gap-0.5 rounded-md bg-[#e9f8ee] px-1.5 py-0.5 text-[10px] font-semibold text-[#1f9a4d]">
-                        <ArrowUpRight className="h-2.5 w-2.5" />
+                    <div className="mt-4 flex items-baseline gap-2.5">
+                      <span className="text-display text-[26px] tracking-tight font-semibold text-ink">{k.value}</span>
+                      <span className="inline-flex items-center gap-0.5 rounded-md bg-[#e9f8ee] px-1.5 py-0.5 text-[11px] font-semibold text-[#1f9a4d]">
+                        <ArrowUpRight className="h-3 w-3" />
                         {k.delta}
                       </span>
                     </div>
-                    <p className="mt-1 text-[11px] text-[var(--color-ink-faint)]">
+                    <p className="mt-1 text-[12px] text-[#999]">
                       from last month
                     </p>
                   </div>
@@ -235,12 +235,12 @@ export function DashboardMock() {
             </div>
 
             {/* Charts row */}
-            <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
               {/* Audience Growth Trend */}
-              <div className="rounded-2xl border border-[var(--color-line)] bg-white p-4">
+              <div className="rounded-[20px] bg-white p-5 shadow-[0_8px_30px_-12px_rgba(20,12,8,0.06)] ring-1 ring-black/[0.04]">
                 <div className="flex items-center justify-between">
-                  <p className="text-[13px] font-semibold text-ink">Creator Growth Trend</p>
-                  <button className="inline-flex items-center gap-1 rounded-md border border-[var(--color-line)] px-2 py-1 text-[11px] text-[var(--color-ink-mute)]">
+                  <p className="text-[14px] font-semibold text-ink">Creator Growth Trend</p>
+                  <button className="inline-flex items-center gap-1 rounded-md border border-[var(--color-line)] px-2.5 py-1.5 text-[12px] font-medium text-[#777]">
                     6 Month
                   </button>
                 </div>
@@ -256,20 +256,20 @@ export function DashboardMock() {
                       <div key={b.m} className="flex flex-1 flex-col items-center gap-1.5">
                         <div className="relative flex h-full w-full items-end justify-center">
                           {b.hi && (
-                            <div className="absolute -top-2 right-0 z-10 translate-x-1/2 rounded-md border border-[var(--color-line)] bg-white px-2 py-1 text-[9px] shadow-md">
+                            <div className="absolute -top-2 right-0 z-10 translate-x-1/2 rounded-lg border border-[#f1ece6] bg-white px-3 py-2 text-[10px] shadow-lg">
                               <p className="font-semibold text-ink">March</p>
-                              <p className="text-[var(--color-ink-mute)]">
-                                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#ff7a2a]" />{" "}
+                              <p className="text-[#888] flex items-center gap-1">
+                                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#ff7a9c]" />{" "}
                                 Earned 5,100
                               </p>
-                              <p className="text-[var(--color-ink-mute)]">
-                                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#ffd0a8]" />{" "}
+                              <p className="text-[#888] flex items-center gap-1">
+                                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#ffc15c]" />{" "}
                                 Pending 920
                               </p>
                             </div>
                           )}
                           <div
-                            className="pmp-bar w-3.5 rounded-full bg-gradient-to-t from-[#ff5b00] to-[#ffc59a]"
+                            className="pmp-bar w-4 rounded-md bg-gradient-to-t from-[#ff8fb1] to-[#ffb7c8]"
                             style={{
                               height: `${b.v * 100}%`,
                               animationDelay: `${i * 80}ms`,
@@ -290,10 +290,10 @@ export function DashboardMock() {
               </div>
 
               {/* Audience Insights */}
-              <div className="rounded-2xl border border-[var(--color-line)] bg-white p-4">
+              <div className="rounded-[20px] bg-white p-5 shadow-[0_8px_30px_-12px_rgba(20,12,8,0.06)] ring-1 ring-black/[0.04]">
                 <div className="flex items-center justify-between">
-                  <p className="text-[13px] font-semibold text-ink">Audience Insights</p>
-                  <button className="inline-flex items-center gap-1 rounded-md border border-[var(--color-line)] px-2 py-1 text-[11px] text-[var(--color-ink-mute)]">
+                  <p className="text-[14px] font-semibold text-ink">Audience Insights</p>
+                  <button className="inline-flex items-center gap-1 rounded-md border border-[var(--color-line)] px-2.5 py-1.5 text-[12px] font-medium text-[#777]">
                     Week
                   </button>
                 </div>
@@ -334,10 +334,10 @@ export function DashboardMock() {
               </div>
 
               {/* Sentiment donut */}
-              <div className="rounded-2xl border border-[var(--color-line)] bg-white p-4">
+              <div className="rounded-[20px] bg-white p-5 shadow-[0_8px_30px_-12px_rgba(20,12,8,0.06)] ring-1 ring-black/[0.04]">
                 <div className="flex items-center justify-between">
-                  <p className="text-[13px] font-semibold text-ink">Audience Sentiment</p>
-                  <button className="rounded-md border border-[var(--color-line)] px-1.5 py-1 text-[11px] text-[var(--color-ink-mute)]">
+                  <p className="text-[14px] font-semibold text-ink">Audience Sentiment</p>
+                  <button className="rounded-md border border-[var(--color-line)] px-2.5 py-1.5 text-[12px] font-medium text-[#777]">
                     •••
                   </button>
                 </div>
@@ -346,19 +346,19 @@ export function DashboardMock() {
                     <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
                       <defs>
                         <linearGradient id="seg-pos" x1="0" x2="1">
-                          <stop offset="0%" stopColor="#ff7a2a" />
-                          <stop offset="100%" stopColor="#ff5d8b" />
+                          <stop offset="0%" stopColor="#ffb7c8" />
+                          <stop offset="100%" stopColor="#b07bff" />
                         </linearGradient>
                         <linearGradient id="seg-neu" x1="0" x2="1">
                           <stop offset="0%" stopColor="#ffc15c" />
                           <stop offset="100%" stopColor="#ff8a3d" />
                         </linearGradient>
                         <linearGradient id="seg-neg" x1="0" x2="1">
-                          <stop offset="0%" stopColor="#6cc6ff" />
-                          <stop offset="100%" stopColor="#b07bff" />
+                          <stop offset="0%" stopColor="#6fe3b6" />
+                          <stop offset="100%" stopColor="#6cc6ff" />
                         </linearGradient>
                       </defs>
-                      <circle cx="60" cy="60" r="48" fill="none" stroke="#f1ece6" strokeWidth="14" />
+                      <circle cx="60" cy="60" r="48" fill="none" stroke="#f4f4f4" strokeWidth="14" />
                       <circle
                         cx="60"
                         cy="60"
@@ -394,23 +394,23 @@ export function DashboardMock() {
                     </svg>
                     <div className="absolute inset-0 grid place-items-center text-center">
                       <div>
-                        <p className="text-display text-[22px] text-ink">100%</p>
-                        <p className="text-[10px] text-[var(--color-ink-faint)]">Total</p>
+                        <p className="text-display text-[26px] text-ink font-semibold">100%</p>
+                        <p className="text-[12px] text-[#777]">Total</p>
                       </div>
                     </div>
                   </div>
-                  <ul className="space-y-2 text-[12px]">
+                  <ul className="space-y-3 text-[13px]">
                     <li>
-                      <p className="text-[var(--color-ink-mute)]">Positive Comments</p>
-                      <p className="text-display text-[16px] text-ink">72%</p>
+                      <p className="text-[#888] flex items-center gap-1.5"><span className="inline-block w-2.5 h-2.5 rounded bg-gradient-to-r from-[#ffb7c8] to-[#b07bff]"></span> Positive Comments</p>
+                      <p className="text-display text-[18px] text-ink mt-0.5">72%</p>
                     </li>
                     <li>
-                      <p className="text-[var(--color-ink-mute)]">Neutral Comments</p>
-                      <p className="text-display text-[16px] text-ink">20%</p>
+                      <p className="text-[#888] flex items-center gap-1.5"><span className="inline-block w-2.5 h-2.5 rounded bg-gradient-to-r from-[#ffc15c] to-[#ff8a3d]"></span> Neutral Comments</p>
+                      <p className="text-display text-[18px] text-ink mt-0.5">20%</p>
                     </li>
                     <li>
-                      <p className="text-[var(--color-ink-mute)]">Negative Comments</p>
-                      <p className="text-display text-[16px] text-ink">8%</p>
+                      <p className="text-[#888] flex items-center gap-1.5"><span className="inline-block w-2.5 h-2.5 rounded bg-gradient-to-r from-[#6fe3b6] to-[#6cc6ff]"></span> Negative Comments</p>
+                      <p className="text-display text-[18px] text-ink mt-0.5">8%</p>
                     </li>
                   </ul>
                 </div>
