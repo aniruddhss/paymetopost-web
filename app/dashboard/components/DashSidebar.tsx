@@ -30,7 +30,7 @@ export function DashSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="sticky top-0 hidden h-screen w-[260px] shrink-0 flex-col border-r border-black/[0.06] bg-white/80 px-5 py-6 backdrop-blur-xl lg:flex">
+    <aside className="fixed left-0 top-0 z-50 hidden h-screen w-[260px] flex-col overflow-y-auto border-r border-black/[0.06] bg-white/95 px-5 py-6 backdrop-blur-xl lg:flex">
       {/* Brand */}
       <Link href="/" className="flex items-center gap-2.5 px-2">
         <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-gradient-to-br from-[#832BFF] to-[#607CE9] shadow-sm">

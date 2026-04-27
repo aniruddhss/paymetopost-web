@@ -15,14 +15,12 @@ export default function DashboardLayout({
 }) {
   return (
     <div className="min-h-screen bg-[#fbf9f7] text-[#0c0c0d]">
-      <div className="flex min-h-screen w-full">
-        <DashSidebar />
-        <div className="flex min-w-0 flex-1 flex-col">
-          <DashTopbar />
-          <main className="flex-1 overflow-x-hidden px-6 pb-12 pt-6 md:px-10">
-            {children}
-          </main>
-        </div>
+      <DashSidebar />
+      <div className="flex min-h-screen w-full flex-col lg:pl-[260px]">
+        <DashTopbar />
+        <main className="flex-1 overflow-x-hidden px-6 pb-12 pt-6 md:px-10">
+          {children}
+        </main>
       </div>
     </div>
   );
