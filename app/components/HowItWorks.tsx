@@ -3,6 +3,7 @@
 import { motion, type Variants, AnimatePresence } from "framer-motion";
 import { Clock } from "lucide-react";
 import { useState, useEffect } from "react";
+import { ClipReveal } from "./AnimatedText";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 30 },
@@ -81,14 +82,13 @@ export function HowItWorks() {
           <span className="inline-flex items-center rounded-full bg-[#41abff] px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-sm">
             HOW IT WORKS
           </span>
-          <h2
+          <ClipReveal
+            as="h2"
+            inView
+            text={"Earn Faster With a System\nThat Works For You"}
             className="mt-6 text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold leading-[1] tracking-tighter text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
-          >
-            Earn Faster With a System
-            <br />
-            That Works For You
-          </h2>
+          />
         </motion.div>
 
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">

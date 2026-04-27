@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from "framer-motion";
 import { useState } from "react";
+import { ClipReveal } from "./AnimatedText";
 
 const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
@@ -132,12 +133,13 @@ export function WhyChooseUs() {
           <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7B3FE4] ring-1 ring-[#7B3FE4]/20 shadow-sm">
             Why Choose Us
           </span>
-          <h2
+          <ClipReveal
+            as="h2"
+            inView
+            text={"What Makes Us Better"}
             className="mt-6 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
-          >
-            What Makes Us Better
-          </h2>
+          />
 
           <ul className="mt-8 flex flex-col">
             {features.map((f, i) => {

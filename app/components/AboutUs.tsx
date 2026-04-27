@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { ClipReveal } from "./AnimatedText";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 30 },
@@ -29,16 +30,13 @@ export function AboutUs() {
           <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7B3FE4] ring-1 ring-[#7B3FE4]/20 shadow-sm">
             About Us
           </span>
-          <h2
+          <ClipReveal
+            as="h2"
+            inView
+            text={"Discover the Vision\nBehind Our Modern Social\nMedia Platform"}
             className="mt-6 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
-          >
-            Discover the Vision
-            <br />
-            Behind Our Modern Social
-            <br />
-            Media Platform
-          </h2>
+          />
           <p className="mt-6 max-w-[520px] text-[15px] leading-relaxed text-[#5b5b62]">
             We&rsquo;re building more than just another social network. Our platform is
             designed to empower people to share their stories, build communities, and

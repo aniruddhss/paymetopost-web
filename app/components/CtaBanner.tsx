@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ClipReveal } from "./AnimatedText";
 
 const collageImages = [
   "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&q=70&auto=format&fit=crop",
@@ -29,31 +30,48 @@ export function CtaBanner() {
           <div className="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-[#ffd0a8]/15 blur-3xl" />
 
           <div className="relative z-10">
-            <h2
+            <ClipReveal
+              as="h2"
+              inView
+              text={"Start Earning From Your\nCreativity Today"}
               className="text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-white"
               style={{ fontFamily: "var(--font-display)" }}
+            />
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+              className="mt-5 max-w-md text-[14px] leading-relaxed text-white/85"
             >
-              Start Earning From Your
-              <br />
-              Creativity Today
-            </h2>
-            <p className="mt-5 max-w-md text-[14px] leading-relaxed text-white/85">
               Join thousands of creators getting paid instantly for the content they
               already love to make. No barriers, no delays — just real earnings, your way.
-            </p>
-            <a
+            </motion.p>
+            <motion.a
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.55 }}
               href="/signup"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#0e0a1f] px-6 py-3 text-[14px] font-semibold text-white transition hover:bg-black"
             >
               Get Started Now
-            </a>
+            </motion.a>
           </div>
 
           {/* Image collage */}
           <div className="relative z-10 grid grid-cols-3 gap-3">
             {collageImages.map((src, i) => (
-              <div
+              <motion.div
                 key={i}
+                initial={{ opacity: 0, y: 30, scale: 0.92 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{
+                  duration: 0.7,
+                  ease: [0.16, 1, 0.3, 1],
+                  delay: 0.2 + i * 0.08,
+                }}
                 className={`relative overflow-hidden rounded-2xl ring-2 ring-white/30 ${
                   i % 3 === 1 ? "translate-y-6" : ""
                 }`}
@@ -65,7 +83,7 @@ export function CtaBanner() {
                   className="h-full w-full object-cover"
                   loading="lazy"
                 />
-              </div>
+              </motion.div>
             ))}
           </div>
         </motion.div>

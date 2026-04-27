@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from "framer-motion";
 import { Star } from "lucide-react";
+import { ClipReveal } from "./AnimatedText";
 
 const testimonials = Array.from({ length: 6 }).map((_, i) => ({
   id: i,
@@ -37,12 +38,13 @@ export function Testimonials() {
           <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7B3FE4] ring-1 ring-[#7B3FE4]/20 shadow-sm">
             Testimonials
           </span>
-          <h2
+          <ClipReveal
+            as="h2"
+            inView
+            text={"What our Customers think"}
             className="mt-6 text-[clamp(2rem,4.5vw,3.5rem)] font-extrabold leading-[1.1] tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
-          >
-            What our Customers think
-          </h2>
+          />
         </motion.div>
       </div>
 
