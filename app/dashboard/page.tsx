@@ -632,11 +632,6 @@ function EarningsVelocity() {
             </p>
           </div>
 
-          {/* Pulsing dot at progress tip */}
-          <span className="absolute right-3 top-1/2 grid h-3 w-3 -translate-y-1/2 place-items-center">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ff4f7d] opacity-70" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#ff4f7d]" />
-          </span>
         </div>
 
         {/* Live likes ticker */}

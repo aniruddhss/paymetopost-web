@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
 declare global {
@@ -9,8 +10,19 @@ declare global {
   }
 }
 
+const MOBILE_BREAKPOINT = 1024;
+
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+
   useEffect(() => {
+    // Disable Lenis entirely on dashboard routes
+    if (pathname?.startsWith("/dashboard")) return;
+    // Disable Lenis on mobile / touch devices (landing page included)
+    if (typeof window === "undefined") return;
+    if (window.innerWidth < MOBILE_BREAKPOINT) return;
+    if (window.matchMedia?.("(pointer: coarse)").matches) return;
+
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -48,7 +60,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       lenis.destroy();
       window.__lenis = undefined;
     };
-  }, []);
+  }, [pathname]);
 
   return <>{children}</>;
 }

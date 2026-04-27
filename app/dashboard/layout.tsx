@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { DashSidebar } from "./components/DashSidebar";
-import { DashTopbar } from "./components/DashTopbar";
+import { DashShell } from "./components/DashShell";
 
 export const metadata: Metadata = {
   title: "Dashboard | Paymetopost",
@@ -13,15 +12,5 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <div className="min-h-screen bg-[#fbf9f7] text-[#0c0c0d]">
-      <DashSidebar />
-      <div className="flex min-h-screen w-full flex-col lg:pl-[260px]">
-        <DashTopbar />
-        <main className="flex-1 overflow-x-hidden px-6 pb-12 pt-6 md:px-10">
-          {children}
-        </main>
-      </div>
-    </div>
-  );
+  return <DashShell>{children}</DashShell>;
 }
