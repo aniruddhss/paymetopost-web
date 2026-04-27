@@ -1,110 +1,95 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Star } from "lucide-react";
-import { useState } from "react";
+import { motion, type Variants } from "framer-motion";
+import { Star } from "lucide-react";
 
-const reviews = [
-  {
-    name: "Clarissa",
-    role: "TikTok Creator · 480K followers",
-    body:
-      "I used to chase brand deals for weeks. Now I just open a brief, post, and the payout drops the moment my likes hit the threshold. It feels broken in the best way.",
-    accent: "from-[#ffd0a8] to-[#ff7a2a]",
+const testimonials = Array.from({ length: 6 }).map((_, i) => ({
+  id: i,
+  name: "Niko V.",
+  role: "Marketing Manager",
+  body: "Lorem ipsum dolor sit amet, adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea incididunt ut labore commodo consequat.",
+  avatar: `https://randomuser.me/api/portraits/${i % 2 === 0 ? "men" : "women"}/${20 + i}.jpg`,
+}));
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.9,
+      ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
+    },
   },
-  {
-    name: "Rodger Strack",
-    role: "DTC Brand · Founder",
-    body:
-      "We ran 200 creator posts in two weeks without negotiating a single contract. Pay-per-like means our cost-per-view is finally lower than paid ads.",
-    accent: "from-[#ffb7c8] to-[#ec2f63]",
-  },
-  {
-    name: "Lassy Chester",
-    role: "Instagram Creator · 1.2M followers",
-    body:
-      "The brief studio tells me exactly what to film. I shoot it the way I would for my own page, post it, and get paid for performance. Way more honest than fixed fees.",
-    accent: "from-[#ece4ff] to-[#b07bff]",
-  },
-];
+};
 
 export function Testimonials() {
-  const [active, setActive] = useState(0);
-
   return (
-    <section id="analytics" className="bg-soft-bloom py-24">
+    <section id="testimonials" className="bg-[#f7f4ef] py-24 overflow-hidden">
       <div className="container-page">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-xl">
-            <span className="chip">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-peach-500)]" />
-              Loved By Creators &amp; Brands
-            </span>
-            <h2 className="text-display mt-5 text-[clamp(2rem,4.5vw,3rem)] text-ink">
-              What Our <span className="text-italic-serif">Customers</span> Say
-            </h2>
-            <p className="mt-3 max-w-md text-sm text-[var(--color-ink-mute)]">
-              Honest pricing leads to honest results. Here&apos;s what people building on
-              paymetopost are seeing in week one.
-            </p>
-          </div>
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={fadeUp}
+          className="mx-auto flex max-w-2xl flex-col items-center text-center"
+        >
+          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7B3FE4] ring-1 ring-[#7B3FE4]/20 shadow-sm">
+            Testimonials
+          </span>
+          <h2
+            className="mt-6 text-[clamp(2rem,4.5vw,3.5rem)] font-extrabold leading-[1.1] tracking-tight text-[#0e0a1f]"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            What our Customers think
+          </h2>
+        </motion.div>
+      </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setActive((a) => (a - 1 + reviews.length) % reviews.length)}
-              className="grid h-10 w-10 place-items-center rounded-full border border-[var(--color-line)] bg-white text-ink transition hover:bg-cream-2"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </button>
-            <button
-              onClick={() => setActive((a) => (a + 1) % reviews.length)}
-              className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-[#ff8fb1] to-[#ff5d8b] text-white shadow-[0_8px_20px_-8px_rgba(255,93,139,0.6)] transition hover:scale-105"
-            >
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
+      {/* Marquee row */}
+      <div className="relative mt-14">
+        <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-24 bg-gradient-to-r from-[#f7f4ef] to-transparent" />
+        <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-24 bg-gradient-to-l from-[#f7f4ef] to-transparent" />
 
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {reviews.map((r, i) => {
-            const isActive = i === active;
-            return (
-              <motion.div
-                key={r.name}
-                animate={{
-                  scale: isActive ? 1.02 : 1,
-                  rotate: isActive ? 0 : i % 2 === 0 ? -1.5 : 1.5,
-                }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className={`surface-card relative flex flex-col gap-5 p-6 ${
-                  isActive ? "ring-2 ring-[var(--color-peach-300)]" : ""
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className={`h-12 w-12 overflow-hidden rounded-full bg-gradient-to-br ${r.accent} ring-2 ring-white`}
-                  >
-                    <svg viewBox="0 0 48 48" className="h-full w-full">
-                      <circle cx="24" cy="18" r="9" fill="rgba(0,0,0,0.55)" />
-                      <ellipse cx="24" cy="42" rx="18" ry="12" fill="rgba(0,0,0,0.55)" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="text-display text-base text-ink">{r.name}</p>
-                    <p className="text-[12px] text-[var(--color-ink-mute)]">{r.role}</p>
-                  </div>
+        <div className="flex w-max gap-6 pmp-marquee">
+          {[...testimonials, ...testimonials].map((t, i) => (
+            <article
+              key={i}
+              className="w-[340px] shrink-0 rounded-3xl bg-white p-7 shadow-[0_18px_40px_-24px_rgba(20,12,8,0.18)] ring-1 ring-black/5"
+            >
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-[#7B3FE4] text-white">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-4 w-4"
+                  aria-hidden
+                >
+                  <path d="M7.17 6C4.87 6 3 7.87 3 10.17V18h7v-7.83H6.5c0-1.47 1.2-2.67 2.67-2.67H10V6H7.17zm10 0c-2.3 0-4.17 1.87-4.17 4.17V18h7v-7.83H16.5c0-1.47 1.2-2.67 2.67-2.67H20V6h-2.83z" />
+                </svg>
+              </span>
+              <p className="mt-5 text-[14px] leading-relaxed text-[#3a3a3f]">
+                {t.body}
+              </p>
+              <div className="mt-5 flex items-center gap-1 text-[#ffb000]">
+                {Array.from({ length: 5 }).map((_, k) => (
+                  <Star key={k} className="h-4 w-4 fill-current" />
+                ))}
+              </div>
+              <div className="mt-5 flex items-center gap-3 border-t border-black/5 pt-4">
+                <img
+                  src={t.avatar}
+                  alt={t.name}
+                  className="h-10 w-10 rounded-full object-cover"
+                />
+                <div>
+                  <p className="text-[13px] font-bold text-[#0e0a1f]">
+                    {t.name}
+                  </p>
+                  <p className="text-[11px] text-[#888]">{t.role}</p>
                 </div>
-                <div className="flex items-center gap-0.5 text-[var(--color-peach-500)]">
-                  {Array.from({ length: 5 }).map((_, k) => (
-                    <Star key={k} className="h-3.5 w-3.5 fill-current" />
-                  ))}
-                </div>
-                <p className="text-sm leading-relaxed text-[var(--color-ink-soft)]">
-                  &ldquo;{r.body}&rdquo;
-                </p>
-              </motion.div>
-            );
-          })}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -1,20 +1,23 @@
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
-import { LogoMarquee } from "./components/LogoMarquee";
-import { MarketingTools } from "./components/MarketingTools";
-import { SmartPlatform } from "./components/SmartPlatform";
+import { HowItWorks } from "./components/HowItWorks";
+import { AboutUs } from "./components/AboutUs";
+import { WhyChooseUs } from "./components/WhyChooseUs";
 import { Testimonials } from "./components/Testimonials";
-import { CtaFooter } from "./components/CtaFooter";
+import { CtaBanner } from "./components/CtaBanner";
+import { SiteFooter } from "./components/SiteFooter";
 
 export default function Home() {
   return (
     <main className="flex flex-col">
       <Nav />
       <Hero />
-      <MarketingTools />
-      <SmartPlatform />
+      <HowItWorks />
+      <AboutUs />
+      <WhyChooseUs />
       <Testimonials />
-      <CtaFooter />
+      <CtaBanner />
+      <SiteFooter />
     </main>
   );
 }

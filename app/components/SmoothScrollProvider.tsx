@@ -3,6 +3,12 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 
+declare global {
+  interface Window {
+    __lenis?: Lenis;
+  }
+}
+
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const lenis = new Lenis({
@@ -13,6 +19,8 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       touchMultiplier: 1.6,
     });
 
+    window.__lenis = lenis;
+
     let frame = 0;
     const raf = (time: number) => {
       lenis.raf(time);
@@ -20,9 +28,25 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     };
     frame = requestAnimationFrame(raf);
 
+    // Intercept all anchor link clicks for smooth scroll
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      const link = target.closest("a");
+      if (!link) return;
+      const href = link.getAttribute("href");
+      if (!href || !href.startsWith("#") || href === "#") return;
+      const el = document.querySelector(href);
+      if (!el) return;
+      e.preventDefault();
+      lenis.scrollTo(el as HTMLElement, { offset: -80, duration: 1.4 });
+    };
+    document.addEventListener("click", handleAnchorClick);
+
     return () => {
       cancelAnimationFrame(frame);
+      document.removeEventListener("click", handleAnchorClick);
       lenis.destroy();
+      window.__lenis = undefined;
     };
   }, []);
 

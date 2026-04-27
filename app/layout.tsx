@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Instrument_Sans, Space_Grotesk } from "next/font/google";
+import { Geist_Mono, Instrument_Sans, Space_Grotesk, Oswald } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "./components/SmoothScrollProvider";
+
+const oswald = Oswald({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["700"],
+});
 
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
@@ -32,9 +38,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSans.variable} ${spaceGrotesk.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${instrumentSans.variable} ${spaceGrotesk.variable} ${geistMono.variable} ${oswald.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col overflow-x-hidden">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>

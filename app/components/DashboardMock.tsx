@@ -1,424 +1,293 @@
 "use client";
 
-import {
-  Search,
-  Mail,
-  Bell,
-  LayoutDashboard,
-  Sparkles,
-  BarChart3,
-  Wallet,
-  Rocket,
-  CalendarDays,
-  Settings,
-  HelpCircle,
-  MessageSquareHeart,
-  Upload,
-  Share2,
-  TrendingUp,
-  Heart,
-  Eye,
-  Zap,
-  ArrowUpRight,
-} from "lucide-react";
-import { Logo } from "./Logo";
+import { motion } from "framer-motion";
+import { Bell, Search, Info, Settings, HelpCircle, LogOut, ChevronDown, ListFilter, MessageCircle, Music, Clock } from "lucide-react";
+import { useState } from "react";
 
-const sidebar = [
-  { label: "Dashboard", icon: LayoutDashboard },
-  { label: "Brief Studio", icon: Sparkles },
-  { label: "Analytics", icon: BarChart3, active: true },
-  { label: "Earnings", icon: Wallet },
-  { label: "Autopilot", icon: Rocket },
-  { label: "Calendar", icon: CalendarDays },
-];
+const InstagramIcon = ({ className, style }: any) => (
+  <svg className={className} style={style} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+);
 
-const general = [
-  { label: "Settings", icon: Settings },
-  { label: "Help", icon: HelpCircle },
-  { label: "Feedback", icon: MessageSquareHeart },
-];
+const TwitterIcon = ({ className, style }: any) => (
+  <svg className={className} style={style} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+);
 
-const kpis = [
+const tasks = [
   {
-    label: "Total Creators",
-    value: "12,540",
-    delta: "+8%",
-    icon: Heart,
-    grad: "from-[#ff8fb1] to-[#ff5d8b]",
+    id: 1,
+    platform: "Instagram",
+    color: "#E1306C",
+    title: "Cat Video Challenge",
+    time: "2 days",
+    desc: "Create engaging cat content that showcases funny or cute moments",
+    payRate: "$0.05 per like",
+    estEarnings: "$50 - $500",
+    recommended: true,
   },
   {
-    label: "Total Engagement",
-    value: "48,920",
-    delta: "+12%",
-    icon: Zap,
-    grad: "from-[#b07bff] to-[#7b4dff]",
+    id: 2,
+    platform: "Tiktok",
+    color: "#000000",
+    title: "Cat Video Challenge",
+    time: "2 days",
+    desc: "Create engaging cat content that showcases funny or cute moments",
+    payRate: "$0.05 per like",
+    estEarnings: "$50 - $500",
   },
   {
-    label: "Total Reach",
-    value: "1.8M",
-    delta: "+10%",
-    icon: Eye,
-    grad: "from-[#ffc15c] to-[#ff7a2a]",
+    id: 3,
+    platform: "Twitter",
+    color: "#1DA1F2",
+    title: "Cat Video Challenge",
+    time: "2 days",
+    desc: "Create engaging cat content that showcases funny or cute moments",
+    payRate: "$0.05 per like",
+    estEarnings: "$50 - $500",
   },
   {
-    label: "Total Impressions",
-    value: "3.2M",
-    delta: "+6%",
-    icon: TrendingUp,
-    grad: "from-[#ff8fb1] to-[#ec2f63]",
+    id: 4,
+    platform: "Comments",
+    color: "#FF8C00",
+    title: "Cat Video Challenge",
+    time: "2 days",
+    desc: "Create engaging cat content that showcases funny or cute moments",
+    payRate: "$0.05 per like",
+    estEarnings: "$50 - $500",
   },
-];
-
-const growthBars = [
-  { m: "Jan", v: 0.32 },
-  { m: "Feb", v: 0.55 },
-  { m: "Mar", v: 0.92, hi: true },
-  { m: "Apr", v: 0.42 },
-  { m: "May", v: 0.18 },
-  { m: "Jun", v: 0.28 },
-];
-
-const insightBars = [
-  { label: "18-25", v: 0.6, color: "bg-gradient-to-t from-[#b07bff] to-[#ff7a9c]", pct: "35%" },
-  { label: "25-34", v: 0.85, color: "bg-gradient-to-t from-[#ff5d8b] to-[#ff7a2a]", pct: "50%" },
-  { label: "35-44", v: 0.32, color: "bg-gradient-to-t from-[#6fe3b6] to-[#6cc6ff]", pct: "16%" },
-  { label: "45+", v: 0.18, color: "bg-gradient-to-t from-[#ffc15c] to-[#ff7a2a]", pct: "7%" },
+  {
+    id: 5,
+    platform: "SoundCloud",
+    color: "#FF5500",
+    title: "Cat Video Challenge",
+    time: "2 days",
+    desc: "Create engaging cat content that showcases funny or cute moments",
+    payRate: "$0.05 per like",
+    estEarnings: "$50 - $500",
+  },
+  {
+    id: 6,
+    platform: "Instagram",
+    color: "#E1306C",
+    title: "Cat Video Challenge",
+    time: "2 days",
+    desc: "Create engaging cat content that showcases funny or cute moments",
+    payRate: "$0.05 per like",
+    estEarnings: "$50 - $500",
+  },
 ];
 
 export function DashboardMock() {
+  const [showFilters, setShowFilters] = useState(false);
+
   return (
-    <div className="bg-[#fdfaf8]">
-      <div className="flex">
-        {/* ---- Sidebar ---- */}
-        <aside className="hidden w-[220px] shrink-0 border-r border-[#f1ece6] p-5 md:flex md:flex-col !pt-8">
-          <div className="px-1 pb-6">
-            <Logo />
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className="mx-auto mt-16 max-w-[1100px] overflow-hidden rounded-[24px] bg-[#F6F7FB] shadow-[0_20px_80px_-20px_rgba(20,12,40,0.15)] ring-1 ring-gray-200 relative"
+    >
+        {/* Top Header */}
+        <div className="bg-[#111224] px-6 py-4 text-white">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <span className="text-[17px] font-bold">Dashboard</span>
+            <span className="rounded-full bg-[#202138] px-3 py-1.5 text-[12px] font-medium text-white/80">
+              👋 Welcome Back Adrian
+            </span>
           </div>
 
-          <p className="px-2 pb-2 pt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-ink-faint)]">
-            Main Menu
-          </p>
-          <ul className="space-y-0.5">
-            {sidebar.map((s) => {
-              const Icon = s.icon;
-              return (
-                <li key={s.label}>
-                  <button
-                    className={`relative flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition ${
-                      s.active
-                        ? "text-ink"
-                        : "text-[#777] hover:bg-white"
-                    }`}
-                  >
-                    {s.active && (
-                      <>
-                        <span className="absolute -left-5 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r-full bg-[var(--color-peach-500)]" />
-                        <span className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-white via-white to-transparent shadow-[0_2px_8px_-2px_rgba(20,12,8,0.03)] border-l-[1px] border-white" />
-                      </>
-                    )}
-                    <Icon className="h-4 w-4" />
-                    {s.label}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-
-          <p className="px-2 pb-2 pt-5 text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-ink-faint)]">
-            General
-          </p>
-          <ul className="space-y-0.5">
-            {general.map((s) => {
-              const Icon = s.icon;
-              return (
-                <li key={s.label}>
-                  <button className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium text-[#777] transition hover:bg-white hover:text-ink">
-                    <Icon className="h-4 w-4" />
-                    {s.label}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </aside>
-
-        {/* ---- Main ---- */}
-        <div className="min-w-0 flex-1 bg-[#fffcfb]">
-          {/* Top bar */}
-          <div className="flex items-center justify-between gap-3 border-b border-[#f1ece6] px-6 py-4 lg:px-10">
-            <div className="flex max-w-md flex-1 items-center gap-2.5 rounded-[12px] bg-[#f4f2f0] px-3.5 py-2.5 text-[14px] text-[#888] ring-1 ring-black/5 hover:ring-black/10 transition-shadow">
-              <Search className="h-4 w-4 text-[#888]" />
-              <span>Search briefs, creators, payouts…</span>
-              <span className="ml-auto rounded-md border border-[var(--color-line)] bg-white px-1.5 py-0.5 text-[10px] text-[var(--color-ink-mute)]">
-                ⌘ F
-              </span>
-            </div>
-            <div className="flex items-center gap-3">
-              <button className="grid h-9 w-9 place-items-center rounded-full bg-[#f6f4f1] text-[var(--color-ink-mute)]">
-                <Mail className="h-4 w-4" />
-              </button>
-              <button className="grid h-9 w-9 place-items-center rounded-full bg-[#f6f4f1] text-[var(--color-ink-mute)]">
-                <Bell className="h-4 w-4" />
-              </button>
-              <div className="hidden items-center gap-1.5 rounded-full bg-[#f6f4f1] px-2 py-1.5 text-[12px] sm:flex">
-                <span className="grid h-5 w-5 place-items-center overflow-hidden rounded-full bg-[#3c5cb4] text-[8px] font-bold text-white">
-                  US
-                </span>
-                EN
-              </div>
-              <div className="hidden items-center gap-2 sm:flex">
-                <div className="h-9 w-9 overflow-hidden rounded-full bg-gradient-to-br from-[#ffd0a8] to-[#b07bff] ring-2 ring-white">
-                  <svg viewBox="0 0 36 36" className="h-full w-full">
-                    <circle cx="18" cy="13" r="6" fill="#3a2515" />
-                    <ellipse cx="18" cy="32" rx="13" ry="9" fill="#3a2515" />
-                  </svg>
-                </div>
-                <div className="leading-tight">
-                  <p className="text-[13px] font-semibold text-ink">Dwayne Tatum</p>
-                  <p className="text-[11px] text-[var(--color-ink-faint)]">Brand Lead</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Body */}
-          <div className="p-6 pb-20 lg:px-10 lg:py-8 lg:pb-32 bg-[#fffcfb]">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <h3 className="text-display text-[26px] text-ink font-semibold">Campaign Analytics</h3>
-                <p className="text-[14px] text-[#777] mt-1">
-                  Track creator performance, payouts, and viral lift across every brief.
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <button className="btn-ghost px-4 py-2.5 text-sm font-medium text-[#555]">
-                  <Upload className="h-4 w-4" />
-                  Export CSV
-                </button>
-                <button className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-[#ff8a3d] to-[#ff5b00] px-[18px] py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(255,91,0,0.6)]">
-                  <Share2 className="h-4 w-4" />
-                  Share
-                </button>
-              </div>
-            </div>
-
-            {/* KPI cards */}
-            <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-              {kpis.map((k) => {
-                const Icon = k.icon;
-                return (
-                  <div
-                    key={k.label}
-                    className="rounded-[20px] bg-white p-5 shadow-[0_8px_30px_-12px_rgba(20,12,8,0.06)] ring-1 ring-black/[0.04]"
-                  >
-                    <div className="flex items-start justify-between">
-                      <p className="text-[13px] font-medium text-[#777]">{k.label}</p>
-                      <span
-                        className={`grid h-[34px] w-[34px] place-items-center rounded-full bg-gradient-to-br ${k.grad} text-white shadow-[0_6px_16px_-6px_rgba(0,0,0,0.3)]`}
-                      >
-                        <Icon className="h-4 w-4" />
-                      </span>
-                    </div>
-                    <div className="mt-4 flex items-baseline gap-2.5">
-                      <span className="text-display text-[26px] tracking-tight font-semibold text-ink">{k.value}</span>
-                      <span className="inline-flex items-center gap-0.5 rounded-md bg-[#e9f8ee] px-1.5 py-0.5 text-[11px] font-semibold text-[#1f9a4d]">
-                        <ArrowUpRight className="h-3 w-3" />
-                        {k.delta}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-[12px] text-[#999]">
-                      from last month
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Charts row */}
-            <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
-              {/* Audience Growth Trend */}
-              <div className="rounded-[20px] bg-white p-5 shadow-[0_8px_30px_-12px_rgba(20,12,8,0.06)] ring-1 ring-black/[0.04]">
-                <div className="flex items-center justify-between">
-                  <p className="text-[14px] font-semibold text-ink">Creator Growth Trend</p>
-                  <button className="inline-flex items-center gap-1 rounded-md border border-[var(--color-line)] px-2.5 py-1.5 text-[12px] font-medium text-[#777]">
-                    6 Month
-                  </button>
-                </div>
-                <div className="relative mt-4 h-[150px]">
-                  <div className="absolute inset-0 flex flex-col justify-between text-[10px] text-[var(--color-ink-faint)]">
-                    <span>6000</span>
-                    <span>3000</span>
-                    <span>1500</span>
-                    <span>0</span>
-                  </div>
-                  <div className="absolute inset-0 ml-7 flex items-end justify-between gap-2 pb-5">
-                    {growthBars.map((b, i) => (
-                      <div key={b.m} className="flex flex-1 flex-col items-center gap-1.5">
-                        <div className="relative flex h-full w-full items-end justify-center">
-                          {b.hi && (
-                            <div className="absolute -top-2 right-0 z-10 translate-x-1/2 rounded-lg border border-[#f1ece6] bg-white px-3 py-2 text-[10px] shadow-lg">
-                              <p className="font-semibold text-ink">March</p>
-                              <p className="text-[#888] flex items-center gap-1">
-                                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#ff7a9c]" />{" "}
-                                Earned 5,100
-                              </p>
-                              <p className="text-[#888] flex items-center gap-1">
-                                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#ffc15c]" />{" "}
-                                Pending 920
-                              </p>
-                            </div>
-                          )}
-                          <div
-                            className="pmp-bar w-4 rounded-md bg-gradient-to-t from-[#ff8fb1] to-[#ffb7c8]"
-                            style={{
-                              height: `${b.v * 100}%`,
-                              animationDelay: `${i * 80}ms`,
-                            }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="absolute bottom-0 left-7 right-0 flex justify-between text-[10px] text-[var(--color-ink-faint)]">
-                    {growthBars.map((b) => (
-                      <span key={b.m} className="flex-1 text-center">
-                        {b.m}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Audience Insights */}
-              <div className="rounded-[20px] bg-white p-5 shadow-[0_8px_30px_-12px_rgba(20,12,8,0.06)] ring-1 ring-black/[0.04]">
-                <div className="flex items-center justify-between">
-                  <p className="text-[14px] font-semibold text-ink">Audience Insights</p>
-                  <button className="inline-flex items-center gap-1 rounded-md border border-[var(--color-line)] px-2.5 py-1.5 text-[12px] font-medium text-[#777]">
-                    Week
-                  </button>
-                </div>
-                <div className="relative mt-4 h-[150px]">
-                  <div className="absolute inset-0 flex flex-col justify-between text-[10px] text-[var(--color-ink-faint)]">
-                    <span>60</span>
-                    <span>45</span>
-                    <span>30</span>
-                    <span>15</span>
-                    <span>0</span>
-                  </div>
-                  <div className="absolute inset-0 ml-6 flex items-end justify-around gap-3 pb-5">
-                    {insightBars.map((b, i) => (
-                      <div key={b.label} className="flex flex-1 flex-col items-center gap-1.5">
-                        <div className="relative flex h-full w-full items-end justify-center">
-                          <span className="absolute -top-1 z-10 -translate-y-full rounded-md bg-white px-1.5 py-0.5 text-[9px] font-semibold text-ink shadow">
-                            {b.pct}
-                          </span>
-                          <div
-                            className={`pmp-bar w-7 rounded-md ${b.color}`}
-                            style={{
-                              height: `${b.v * 100}%`,
-                              animationDelay: `${i * 90 + 200}ms`,
-                            }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="absolute bottom-0 left-6 right-0 flex justify-around text-[10px] text-[var(--color-ink-faint)]">
-                    {insightBars.map((b) => (
-                      <span key={b.label} className="flex-1 text-center">
-                        {b.label}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Sentiment donut */}
-              <div className="rounded-[20px] bg-white p-5 shadow-[0_8px_30px_-12px_rgba(20,12,8,0.06)] ring-1 ring-black/[0.04]">
-                <div className="flex items-center justify-between">
-                  <p className="text-[14px] font-semibold text-ink">Audience Sentiment</p>
-                  <button className="rounded-md border border-[var(--color-line)] px-2.5 py-1.5 text-[12px] font-medium text-[#777]">
-                    •••
-                  </button>
-                </div>
-                <div className="mt-3 grid grid-cols-[1fr_1.1fr] items-center gap-3">
-                  <div className="relative mx-auto aspect-square w-[120px]">
-                    <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
-                      <defs>
-                        <linearGradient id="seg-pos" x1="0" x2="1">
-                          <stop offset="0%" stopColor="#ffb7c8" />
-                          <stop offset="100%" stopColor="#b07bff" />
-                        </linearGradient>
-                        <linearGradient id="seg-neu" x1="0" x2="1">
-                          <stop offset="0%" stopColor="#ffc15c" />
-                          <stop offset="100%" stopColor="#ff8a3d" />
-                        </linearGradient>
-                        <linearGradient id="seg-neg" x1="0" x2="1">
-                          <stop offset="0%" stopColor="#6fe3b6" />
-                          <stop offset="100%" stopColor="#6cc6ff" />
-                        </linearGradient>
-                      </defs>
-                      <circle cx="60" cy="60" r="48" fill="none" stroke="#f4f4f4" strokeWidth="14" />
-                      <circle
-                        cx="60"
-                        cy="60"
-                        r="48"
-                        fill="none"
-                        stroke="url(#seg-pos)"
-                        strokeWidth="14"
-                        strokeDasharray={`${0.72 * 2 * Math.PI * 48} ${2 * Math.PI * 48}`}
-                        strokeLinecap="round"
-                      />
-                      <circle
-                        cx="60"
-                        cy="60"
-                        r="48"
-                        fill="none"
-                        stroke="url(#seg-neu)"
-                        strokeWidth="14"
-                        strokeDasharray={`${0.2 * 2 * Math.PI * 48} ${2 * Math.PI * 48}`}
-                        strokeDashoffset={`${-0.72 * 2 * Math.PI * 48}`}
-                        strokeLinecap="round"
-                      />
-                      <circle
-                        cx="60"
-                        cy="60"
-                        r="48"
-                        fill="none"
-                        stroke="url(#seg-neg)"
-                        strokeWidth="14"
-                        strokeDasharray={`${0.08 * 2 * Math.PI * 48} ${2 * Math.PI * 48}`}
-                        strokeDashoffset={`${-0.92 * 2 * Math.PI * 48}`}
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                    <div className="absolute inset-0 grid place-items-center text-center">
-                      <div>
-                        <p className="text-display text-[26px] text-ink font-semibold">100%</p>
-                        <p className="text-[12px] text-[#777]">Total</p>
-                      </div>
-                    </div>
-                  </div>
-                  <ul className="space-y-3 text-[13px]">
-                    <li>
-                      <p className="text-[#888] flex items-center gap-1.5"><span className="inline-block w-2.5 h-2.5 rounded bg-gradient-to-r from-[#ffb7c8] to-[#b07bff]"></span> Positive Comments</p>
-                      <p className="text-display text-[18px] text-ink mt-0.5">72%</p>
-                    </li>
-                    <li>
-                      <p className="text-[#888] flex items-center gap-1.5"><span className="inline-block w-2.5 h-2.5 rounded bg-gradient-to-r from-[#ffc15c] to-[#ff8a3d]"></span> Neutral Comments</p>
-                      <p className="text-display text-[18px] text-ink mt-0.5">20%</p>
-                    </li>
-                    <li>
-                      <p className="text-[#888] flex items-center gap-1.5"><span className="inline-block w-2.5 h-2.5 rounded bg-gradient-to-r from-[#6fe3b6] to-[#6cc6ff]"></span> Negative Comments</p>
-                      <p className="text-display text-[18px] text-ink mt-0.5">8%</p>
-                    </li>
-                  </ul>
-                </div>
-              </div>
+          <div className="flex items-center gap-4 text-[13px] text-white/70">
+            <span>Mon, Oct 23, 2024</span>
+            <button className="grid h-9 w-9 place-items-center rounded-full bg-[#1b1c31] hover:bg-[#252640] transition">
+              <Bell className="h-4 w-4" />
+            </button>
+            <div className="flex items-center gap-2 rounded-full bg-[#1b1c31] px-2 py-1.5 hover:bg-[#252640] transition cursor-pointer">
+              <img
+                src="https://i.pravatar.cc/100?img=5"
+                alt="Profile"
+                className="h-6 w-6 rounded-full"
+              />
+              <span className="pl-1 pr-2 font-medium">Maria Wilson</span>
+              <ChevronDown className="h-3 w-3" />
             </div>
           </div>
         </div>
+
+        {/* Header Tabs */}
+        <div className="mt-6 flex items-center gap-6 text-[14px] font-medium text-white/60">
+          <button className="flex flex-col gap-3 text-white">
+            <span>Available Tasks</span>
+            <span className="h-[2px] w-full rounded-t-sm bg-[#7056fe]" />
+          </button>
+          <button className="flex flex-col gap-3 hover:text-white transition">
+            <span>My Active Tasks</span>
+            <span className="h-[2px] w-full rounded-t-sm bg-transparent" />
+          </button>
+        </div>
       </div>
-    </div>
+
+      {/* Filter Row */}
+      <div className="flex items-center justify-between bg-[#1f2038] px-6 py-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <button className="inline-flex items-center gap-1.5 rounded-full bg-[#7056fe] px-4 py-1.5 text-[13px] font-medium text-white transition hover:bg-[#6049e6]">
+            <ListFilter className="h-3.5 w-3.5" /> All
+          </button>
+          <button className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-transparent px-4 py-1.5 text-[13px] font-medium text-white/70 transition hover:bg-white/5">
+            <InstagramIcon className="h-3.5 w-3.5" /> Instagram
+          </button>
+          <button className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-transparent px-4 py-1.5 text-[13px] font-medium text-white/70 transition hover:bg-white/5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg> Tiktok
+          </button>
+          <button className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-transparent px-4 py-1.5 text-[13px] font-medium text-white/70 transition hover:bg-white/5">
+            <TwitterIcon className="h-3.5 w-3.5" /> Twitter
+          </button>
+          <button className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-transparent px-4 py-1.5 text-[13px] font-medium text-white/70 transition hover:bg-white/5">
+            <MessageCircle className="h-3.5 w-3.5" /> Comments
+          </button>
+          <button className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-transparent px-4 py-1.5 text-[13px] font-medium text-white/70 transition hover:bg-white/5">
+            <Music className="h-3.5 w-3.5" /> SoundCloud
+          </button>
+        </div>
+
+        <div className="relative">
+          <button 
+            onClick={() => setShowFilters(!showFilters)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-transparent px-4 py-1.5 text-[13px] font-medium text-white/70 transition hover:bg-white/5"
+          >
+            <ListFilter className="h-3.5 w-3.5" /> Filters <ChevronDown className="h-3 w-3" />
+          </button>
+
+          {/* Filtering Dropdown Box */}
+          {showFilters && (
+            <motion.div 
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="absolute right-0 top-[calc(100%+8px)] z-20 w-[280px] rounded-[16px] bg-white p-5 shadow-2xl ring-1 ring-black/5"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[14px] font-bold text-black">Filters</span>
+                <span className="cursor-pointer text-[12px] text-gray-500 underline">Clear Filters</span>
+              </div>
+              
+              <div className="mt-4">
+                <span className="text-[12px] font-semibold text-gray-700">Est. Earnings</span>
+                <div className="mt-2 h-1.5 w-full rounded-full bg-gray-200">
+                  <div className="ml-[10%] h-full w-[60%] rounded-full bg-[#7056fe] relative">
+                    <div className="absolute -left-2 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full border-[3px] border-white bg-[#7056fe] shadow" />
+                    <div className="absolute -right-2 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full border-[3px] border-white bg-[#7056fe] shadow" />
+                  </div>
+                </div>
+                <div className="mt-2 flex justify-between text-[12px] text-gray-500">
+                  <span>$50</span>
+                  <span>$500</span>
+                </div>
+              </div>
+
+              <div className="mt-4">
+                <span className="text-[12px] font-semibold text-gray-700">Task Type</span>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <span className="rounded-full border border-[#7056fe] bg-[#7056fe]/10 px-3 py-1 text-[11px] font-medium text-[#7056fe]">Video</span>
+                  <span className="rounded-full border border-gray-200 px-3 py-1 text-[11px] text-gray-600">Repost</span>
+                  <span className="rounded-full border border-gray-200 px-3 py-1 text-[11px] text-gray-600">Comment</span>
+                  <span className="rounded-full border border-gray-200 px-3 py-1 text-[11px] text-gray-600">Image</span>
+                  <span className="rounded-full border border-gray-200 px-3 py-1 text-[11px] text-gray-600">Story</span>
+                  <span className="rounded-full border border-gray-200 px-3 py-1 text-[11px] text-gray-600">Show All</span>
+                </div>
+              </div>
+
+              <div className="mt-4">
+                <span className="text-[12px] font-semibold text-gray-700">Duration</span>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <span className="rounded-full border border-[#7056fe] bg-[#7056fe]/10 px-3 py-1 text-[11px] font-medium text-[#7056fe]">&lt; 24 hours</span>
+                  <span className="rounded-full border border-gray-200 px-3 py-1 text-[11px] text-gray-600">1-2 days</span>
+                  <span className="rounded-full border border-gray-200 px-3 py-1 text-[11px] text-gray-600">3-5 days</span>
+                  <span className="rounded-full border border-gray-200 px-3 py-1 text-[11px] text-gray-600">7+ days</span>
+                  <span className="rounded-full border border-gray-200 px-3 py-1 text-[11px] text-gray-600">Show All</span>
+                </div>
+              </div>
+
+              <button className="mt-5 w-full rounded-full bg-[#7056fe] py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#6049e6]">
+                Apply Filters
+              </button>
+            </motion.div>
+          )}
+        </div>
+      </div>
+
+      {/* Tasks Grid */}
+      <div className="grid grid-cols-1 gap-4 p-6 sm:grid-cols-2">
+        {tasks.map((t, i) => (
+          <motion.div
+            key={t.id}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.1, duration: 0.5 }}
+            className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] bg-white p-5 shadow-sm ring-1 ring-gray-100 transition-all hover:shadow-md hover:ring-[#7056fe]/30"
+          >
+            {t.recommended && (
+              <span className="absolute right-5 top-5 rounded-md bg-[#ffb37b] px-2 py-0.5 text-[10px] font-bold text-[#8a4200]">
+                Recommended for you
+              </span>
+            )}
+            
+            <div className="flex items-start gap-4">
+              <div 
+                className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-xl"
+                style={{ backgroundColor: t.platform === "Tiktok" || t.platform === "Twitter" ? "#000" : (t.color + "15") }}
+              >
+                {t.platform === "Instagram" && <InstagramIcon className="h-6 w-6" style={{ color: t.color }} />}
+                {t.platform === "Tiktok" && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>}
+                {t.platform === "Twitter" && <TwitterIcon className="h-5 w-5 text-white fill-white" />}
+                {t.platform === "Comments" && <MessageCircle className="h-6 w-6" style={{ color: t.color }} />}
+                {t.platform === "SoundCloud" && <Music className="h-6 w-6" style={{ color: t.color }} />}
+              </div>
+              
+              <div>
+                <div className="flex items-center gap-2">
+                  <h3 className="text-[15px] font-bold text-gray-900">{t.title}</h3>
+                  {!t.recommended && (
+                    <span className="flex items-center gap-1 rounded-full border border-gray-200 px-2 py-0.5 text-[10px] font-medium text-gray-500">
+                      <Clock className="h-3 w-3" /> {t.time}
+                    </span>
+                  )}
+                  {t.recommended && (
+                    <span className="mt-1 flex items-center gap-1 text-[11px] font-medium text-gray-500">
+                      <Clock className="h-3 w-3" /> {t.time}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1 text-[13px] text-gray-500">
+                  {t.desc}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4">
+              <div className="flex items-center gap-6">
+                <div>
+                  <p className="text-[10px] text-gray-400">Pay Rate</p>
+                  <p className="text-[13px] font-bold text-gray-900">{t.payRate}</p>
+                </div>
+                <div>
+                  <p className="text-[10px] text-gray-400">Est. Earnings</p>
+                  <p className="text-[13px] font-bold text-gray-900">{t.estEarnings}</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button className="rounded-full bg-[#7056fe]/10 px-5 py-2 text-[13px] font-bold text-[#7056fe] transition hover:bg-[#7056fe] hover:text-white">
+                  Accept Task
+                </button>
+                <button className="grid h-9 w-9 place-items-center rounded-full border border-gray-200 text-gray-400 transition hover:bg-gray-50">
+                  <ChevronDown className="h-4 w-4 -rotate-90" />
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </motion.div>
   );
 }

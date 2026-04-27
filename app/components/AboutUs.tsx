@@ -1,0 +1,82 @@
+"use client";
+
+import { motion, type Variants } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.9,
+      ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
+    },
+  },
+};
+
+export function AboutUs() {
+  return (
+    <section id="about" className="bg-cream py-24">
+      <div className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={fadeUp}
+          className="flex flex-col"
+        >
+          <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7B3FE4] ring-1 ring-[#7B3FE4]/20 shadow-sm">
+            About Us
+          </span>
+          <h2
+            className="mt-6 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-[#0e0a1f]"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Discover the Vision
+            <br />
+            Behind Our Modern Social
+            <br />
+            Media Platform
+          </h2>
+          <p className="mt-6 max-w-[520px] text-[15px] leading-relaxed text-[#5b5b62]">
+            We&rsquo;re building more than just another social network. Our platform is
+            designed to empower people to share their stories, build communities, and
+            discover content that truly matters to them.
+          </p>
+          <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-[#5b5b62]">
+            With cutting-edge technology, strong privacy practices, and a user-first
+            approach, we aim to create a welcoming digital environment where everyone
+            feels seen, heard, and valued.
+          </p>
+          <a
+            href="#story"
+            className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[#7B3FE4] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(123,63,228,0.6)] transition hover:bg-[#6a30d1]"
+          >
+            Read Our Story
+            <ArrowRight className="h-4 w-4" />
+          </a>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{
+            duration: 1,
+            ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
+          }}
+          className="relative"
+        >
+          <div className="relative overflow-hidden rounded-[28px] aspect-[4/5]">
+            <img
+              src="https://images.unsplash.com/photo-1611605698335-8b1569810432?w=900&q=70&auto=format&fit=crop"
+              alt="Creator with phone"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
