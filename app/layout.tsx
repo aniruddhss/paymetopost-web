@@ -31,36 +31,74 @@ const SITE_URL =
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null) ||
   "https://projectx-sorateq.vercel.app";
 
+const SITE_NAME = "Paymetopost";
+const SITE_TITLE = "Paymetopost - Get Paid to Post";
+const SITE_DESCRIPTION =
+  "Post on Social Media Platforms. Get paid for real views. Simple tasks, fast payouts.";
+const OG_IMAGE = `${SITE_URL}/graph.jpg`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Paymetopost | Paid Social Briefs For Creators",
-  description:
-    "Join the Paymetopost paid beta to complete TikTok and Instagram briefs, submit proof, and earn from verified engagement.",
+  title: {
+    default: SITE_TITLE,
+    template: "%s | Paymetopost",
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "get paid to post",
+    "creator payouts",
+    "TikTok tasks",
+    "Instagram tasks",
+    "social media earnings",
+    "paid content",
+    "creator economy",
+    "Paymetopost",
+  ],
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Paymetopost | Paid Social Briefs For Creators",
-    description:
-      "Join the Paymetopost paid beta to complete TikTok and Instagram briefs, submit proof, and earn from verified engagement.",
+    type: "website",
+    locale: "en_US",
     url: SITE_URL,
-    siteName: "Paymetopost",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: [
       {
-        url: `${SITE_URL}/graph.jpg`,
+        url: OG_IMAGE,
         width: 1200,
-        height: 764,
-        alt: "Paymetopost Overview",
+        height: 779,
+        alt: "Paymetopost — Get paid to post on TikTok and Instagram",
         type: "image/jpeg",
       },
     ],
-    locale: "en_US",
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Paymetopost | Paid Social Briefs For Creators",
-    description:
-      "Join the Paymetopost paid beta to complete TikTok and Instagram briefs, submit proof, and earn from verified engagement.",
-    images: [`${SITE_URL}/graph.jpg`],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
+  icons: {
+    icon: "/favicon.ico",
+  },
+  category: "technology",
 };
 
 export default function RootLayout({
