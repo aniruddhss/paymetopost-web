@@ -18,6 +18,7 @@ import {
 import { useState } from "react";
 import { briefs } from "./data";
 import { useUser } from "../components/UserTypeContext";
+import { canAccess, getRank } from "../../lib/ranks";
 
 const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
@@ -184,19 +185,25 @@ export default function BriefsPage() {
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {filtered.map((b, i) => {
             const Icon = b.platform === "TikTok" ? Music2 : InstagramIcon;
+            const minRank = getRank(b.minRank ?? "bronze");
+            const unlocked = canAccess(user.rank, b.minRank ?? "bronze");
             return (
               <motion.div
                 key={b.id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.04, duration: 0.45 }}
-                className="group relative overflow-hidden rounded-[20px] border border-black/[0.06] bg-white p-3 transition hover:-translate-y-1 hover:shadow-lg"
+                className={`group relative overflow-hidden rounded-[20px] border bg-white p-3 transition hover:-translate-y-1 hover:shadow-lg ${
+                  unlocked ? "border-black/[0.06]" : "border-dashed border-black/[0.12]"
+                }`}
               >
                 <div className="relative h-[160px] overflow-hidden rounded-[14px]">
                   <img
                     src={b.cover}
                     alt={b.title}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    className={`h-full w-full object-cover transition duration-500 group-hover:scale-105 ${
+                      unlocked ? "" : "grayscale-[0.4]"
+                    }`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                   <span
@@ -204,10 +211,20 @@ export default function BriefsPage() {
                   >
                     <Sparkles className="h-3 w-3" /> {b.badge.label}
                   </span>
-                  <span className="absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full bg-black/40 text-white backdrop-blur">
+                  {/* Min-rank pill */}
+                  <span
+                    className={`absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-1.5 py-1 text-[10px] font-bold ${minRank.chip}`}
+                    title={`Requires ${minRank.label} rank or higher`}
+                  >
+                    <span className={`grid h-4 w-4 place-items-center rounded-full text-[8px] font-extrabold ${minRank.swatch}`}>
+                      {minRank.level}
+                    </span>
+                    {minRank.label}+
+                  </span>
+                  <span className="absolute left-3 bottom-3 grid h-7 w-7 place-items-center rounded-full bg-black/40 text-white backdrop-blur">
                     <Icon className="h-3.5 w-3.5" />
                   </span>
-                  <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-1 text-[10px] font-semibold text-white backdrop-blur">
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-1 text-[10px] font-semibold text-white backdrop-blur">
                     <Hourglass className="h-3 w-3" /> {b.duration}
                   </span>
                 </div>
@@ -249,9 +266,22 @@ export default function BriefsPage() {
 
                   <Link
                     href={`/dashboard/briefs/${b.id}`}
-                    className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0e0a1f] py-2 text-[12px] font-semibold text-white transition hover:bg-[#2c1d57]"
+                    className={`mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full py-2 text-[12px] font-semibold transition ${
+                      unlocked
+                        ? "bg-[#0e0a1f] text-white hover:bg-[#2c1d57]"
+                        : "bg-black/[0.06] text-black/55 hover:bg-black/[0.1]"
+                    }`}
+                    aria-disabled={!unlocked}
                   >
-                    <Eye className="h-3.5 w-3.5" /> View task
+                    {unlocked ? (
+                      <>
+                        <Eye className="h-3.5 w-3.5" /> View task
+                      </>
+                    ) : (
+                      <>
+                        <Lock className="h-3.5 w-3.5" /> Reach {minRank.label} to unlock
+                      </>
+                    )}
                   </Link>
                 </div>
               </motion.div>
@@ -271,6 +301,8 @@ export default function BriefsPage() {
           </div>
           {filtered.map((b) => {
             const Icon = b.platform === "TikTok" ? Music2 : InstagramIcon;
+            const minRank = getRank(b.minRank ?? "bronze");
+            const unlocked = canAccess(user.rank, b.minRank ?? "bronze");
             return (
               <div
                 key={b.id}
@@ -278,10 +310,21 @@ export default function BriefsPage() {
               >
                 <div className="flex items-center gap-3">
                   <div className="relative h-12 w-12 overflow-hidden rounded-xl">
-                    <img src={b.cover} alt="" className="h-full w-full object-cover" />
+                    <img src={b.cover} alt="" className={`h-full w-full object-cover ${unlocked ? "" : "grayscale-[0.4]"}`} />
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-bold text-[#0e0a1f]">{b.title}</p>
+                    <div className="flex items-center gap-1.5">
+                      <p className="truncate text-[13px] font-bold text-[#0e0a1f]">{b.title}</p>
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9.5px] font-bold ${minRank.chip}`}
+                        title={`Requires ${minRank.label}+`}
+                      >
+                        <span className={`grid h-3.5 w-3.5 place-items-center rounded-full text-[8px] font-extrabold ${minRank.swatch}`}>
+                          {minRank.level}
+                        </span>
+                        {minRank.label}+
+                      </span>
+                    </div>
                     <p className="inline-flex items-center gap-1.5 text-[11px] text-[#8a8a92]">
                       <Icon className="h-3 w-3" /> {b.platform} · {b.duration}
                     </p>
@@ -300,9 +343,13 @@ export default function BriefsPage() {
                 <div className="flex justify-end">
                   <Link
                     href={`/dashboard/briefs/${b.id}`}
-                    className="inline-flex items-center gap-1 rounded-full bg-[#0e0a1f] px-4 py-1.5 text-[11.5px] font-semibold text-white hover:bg-[#2c1d57]"
+                    className={`inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-[11.5px] font-semibold transition ${
+                      unlocked
+                        ? "bg-[#0e0a1f] text-white hover:bg-[#2c1d57]"
+                        : "bg-black/[0.06] text-black/55 hover:bg-black/[0.1]"
+                    }`}
                   >
-                    <Eye className="h-3 w-3" /> View
+                    {unlocked ? <><Eye className="h-3 w-3" /> View</> : <><Lock className="h-3 w-3" /> Locked</>}
                   </Link>
                 </div>
               </div>

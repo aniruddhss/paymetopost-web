@@ -23,6 +23,7 @@ import {
   Lock,
 } from "lucide-react";
 import { useUser, type UserType } from "./UserTypeContext";
+import { getRank } from "../../lib/ranks";
 
 type NavLink = {
   label: string;
@@ -173,6 +174,7 @@ function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
 
 function Topbar({ onMenu }: { onMenu: () => void }) {
   const { user, setUserType } = useUser();
+  const rank = getRank(user.rank);
   return (
     <header className="sticky top-0 z-40 flex items-center gap-2 border-b border-black/[0.06] bg-[#fbf9f7]/90 px-4 py-3 backdrop-blur-xl md:gap-3 md:px-8 md:py-4 lg:px-10">
       {/* Mobile menu button */}
@@ -245,15 +247,23 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
       </button>
 
       <button className="flex shrink-0 items-center gap-2 rounded-full border border-black/[0.06] bg-white py-1 pl-1 pr-2 transition hover:bg-black/[0.03] xl:pr-3">
-        <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-[#ff7a2a] to-[#ff4f7d] text-[12px] font-bold text-white">
-          LC
+        <span className="relative grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-[#ff7a2a] to-[#ff4f7d] text-[12px] font-bold text-white">
+          {user.initials}
+          {/* Rank ring */}
+          <span
+            className={`pointer-events-none absolute -bottom-0.5 -right-0.5 grid h-3.5 w-3.5 place-items-center rounded-full text-[8px] font-extrabold ring-2 ring-white ${rank.swatch}`}
+            aria-label={`${rank.label} rank`}
+            title={`${rank.label} creator`}
+          >
+            {rank.level}
+          </span>
         </span>
         <span className="hidden flex-col items-start whitespace-nowrap leading-tight xl:flex">
           <span className="text-[12.5px] font-semibold text-[#0e0a1f]">
             {user.name}
           </span>
           <span className="text-[10.5px] text-[#8a8a92]">
-            {user.userType === "invited" ? "Invited creator" : `Creator · Tier ${user.tier}`}
+            {user.userType === "invited" ? "Invited creator" : `${rank.label} creator`}
           </span>
         </span>
         <ChevronDown className="hidden h-3.5 w-3.5 text-[#8a8a92] xl:block" />

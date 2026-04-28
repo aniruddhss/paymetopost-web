@@ -17,9 +17,9 @@ import {
   useMemo,
   useState,
 } from "react";
+import type { Rank } from "../../lib/ranks";
 
 export type UserType = "existing" | "invited";
-export type CreatorTier = 1 | 2 | 3 | 4 | 5;
 export type CreatorCategory =
   | "Tech Creator"
   | "Fitness"
@@ -36,8 +36,10 @@ export type User = {
   name: string;
   initials: string;
   userType: UserType;
-  tier: CreatorTier;
-  tierProgress: number; // 0..100 toward next tier
+  /** Cumulative trust score (0–100). Drives the creator's rank. */
+  trustScore: number;
+  /** Convenience copy of the rank. Always derived from `trustScore` server-side. */
+  rank: Rank;
   category: CreatorCategory;
   platform: "Instagram" | "TikTok" | "Both";
 };
@@ -46,8 +48,8 @@ const DEFAULT_USER: User = {
   name: "Lassy Chester",
   initials: "LC",
   userType: "existing",
-  tier: 2,
-  tierProgress: 64,
+  trustScore: 58,
+  rank: "silver",
   category: "Pets",
   platform: "Both",
 };

@@ -3,6 +3,8 @@
 // In production this would come from an API.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import type { Rank } from "../../lib/ranks";
+
 export type BriefType = "Post a video";
 export type BriefPlatform = "TikTok" | "Instagram";
 
@@ -28,6 +30,9 @@ export type Brief = {
   cover: string;
   accent: string;
   badge: { label: string; color: string };
+
+  /** Minimum creator rank required to take this task. Defaults to "bronze". */
+  minRank?: Rank;
 
   // Detail fields
   brand: string;
@@ -74,6 +79,7 @@ export const briefs: Brief[] = [
       "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=1400&q=80&auto=format&fit=crop",
     accent: "from-[#ff7a9c] to-[#ff4f7d]",
     badge: { label: "Popular", color: "text-[#ff4f7d] bg-[#ff4f7d]/10" },
+    minRank: "bronze",
     brand: "Pet Comedy Task",
     brandTagline: "Posted by the admin team · great for pet creators",
     postedAt: "Posted 4 hours ago",
@@ -170,6 +176,7 @@ export const briefs: Brief[] = [
       "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=1400&q=80&auto=format&fit=crop",
     accent: "from-[#ffc15c] to-[#ff7a2a]",
     badge: { label: "Best for you", color: "text-[#1f9a4d] bg-[#1f9a4d]/10" },
+    minRank: "silver",
     brand: "Soft Beauty Task",
     brandTagline: "Posted by the admin team · clean, calm beauty look",
     postedAt: "Posted 2 hours ago",
@@ -239,6 +246,7 @@ export const briefs: Brief[] = [
       "https://images.unsplash.com/photo-1496449903678-68ddcb189a24?w=1400&q=80&auto=format&fit=crop",
     accent: "from-[#6cc6ff] to-[#41abff]",
     badge: { label: "New", color: "text-[#41abff] bg-[#41abff]/10" },
+    minRank: "bronze",
     brand: "Daily Reaction Task",
     brandTagline: "Posted by the admin team · react to a popular clip",
     postedAt: "Posted 30 minutes ago",
@@ -285,6 +293,7 @@ export const briefs: Brief[] = [
       "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1400&q=80&auto=format&fit=crop",
     accent: "from-[#9bdc63] to-[#1f9a4d]",
     badge: { label: "Hot", color: "text-[#ff7a2a] bg-[#ff7a2a]/10" },
+    minRank: "silver",
     brand: "Quick Recipe Task",
     brandTagline: "Posted by the admin team · fast home cooking",
     postedAt: "Posted 6 hours ago",
@@ -331,6 +340,7 @@ export const briefs: Brief[] = [
       "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=1400&q=80&auto=format&fit=crop",
     accent: "from-[#ff9bb3] to-[#ff4f7d]",
     badge: { label: "Popular", color: "text-[#ff4f7d] bg-[#ff4f7d]/10" },
+    minRank: "gold",
     brand: "Skincare Routine Task",
     brandTagline: "Posted by the admin team · sensitive skin routine",
     postedAt: "Posted 8 hours ago",
@@ -364,6 +374,7 @@ export const briefs: Brief[] = [
       "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400&q=80&auto=format&fit=crop",
     accent: "from-[#ffd166] to-[#ff7a2a]",
     badge: { label: "Best for you", color: "text-[#1f9a4d] bg-[#1f9a4d]/10" },
+    minRank: "gold",
     brand: "Indie Game Reaction",
     brandTagline: "Posted by the admin team · first look at a new game",
     postedAt: "Posted 5 hours ago",

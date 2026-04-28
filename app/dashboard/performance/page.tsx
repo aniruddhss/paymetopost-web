@@ -1,16 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { TrendingUp, Heart, Eye, Award, Zap, Target, Flame, Crown, Sparkles, ChevronRight } from "lucide-react";
+import { TrendingUp, Heart, Eye, Award, Zap, Target, Flame, Crown, Sparkles, ChevronRight, Lock } from "lucide-react";
 import { useUser } from "../components/UserTypeContext";
-
-const tierLabels: Record<number, string> = {
-  1: "Starter",
-  2: "Rising",
-  3: "Pro",
-  4: "Elite",
-  5: "Top creator",
-};
+import { RANKS, progressToNext, type RankInfo } from "../../lib/ranks";
 
 const reachData = [
   { d: "Mon", v: 18 },
@@ -95,8 +88,8 @@ export default function PerformancePage() {
         </div>
       </section>
 
-      {/* Tier Meter — synced from past performance */}
-      <TierMeter tier={user.tier} progress={user.tierProgress} category={user.category} />
+      {/* Rank Meter — synced from cumulative trust score */}
+      <RankMeter score={user.trustScore} category={user.category} />
 
       {/* KPIs */}
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -365,43 +358,40 @@ export default function PerformancePage() {
   );
 }
 
-function TierMeter({
-  tier,
-  progress,
+function RankMeter({
+  score,
   category,
 }: {
-  tier: number;
-  progress: number;
+  score: number;
   category: string;
 }) {
-  const nextTier = Math.min(tier + 1, 5);
-  const currentLabel = tierLabels[tier] ?? "Creator";
-  const nextLabel = tierLabels[nextTier] ?? "Top creator";
-  const atTop = tier >= 5;
+  const { current, next, pct, pointsToNext } = progressToNext(score);
+  const atTop = next === null;
 
   return (
     <section className="overflow-hidden rounded-[24px] border border-black/[0.06] bg-white p-6 shadow-[0_2px_24px_-12px_rgba(13,9,32,0.18)]">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7B3FE4]/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#5e2bbd]">
-            <Crown className="h-3 w-3" /> Your tier
+          <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.16em] ${current.chip}`}>
+            <Crown className="h-3 w-3" /> Your rank
           </span>
           <p
-            className="mt-3 text-[24px] font-extrabold tracking-tight text-ink"
+            className="mt-3 flex flex-wrap items-center gap-2 text-[24px] font-extrabold tracking-tight text-ink"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Tier {tier} ·{" "}
-            <span className="bg-gradient-to-r from-[#7B3FE4] to-[#ff4f7d] bg-clip-text text-transparent">
-              {currentLabel}
+            <RankBadge rank={current} size="lg" />
+            <span className={`bg-gradient-to-r ${current.gradient} bg-clip-text text-transparent`}>
+              {current.label}
             </span>
+            <span className="text-[14px] font-semibold text-black/45">· Trust score {score}/100</span>
           </p>
           <p className="mt-1 text-[12.5px] text-black/60">
             {atTop ? (
-              <>You&apos;re at the top tier in <b>{category}</b>. Keep posting to stay there.</>
+              <>You&apos;re at the top rank in <b>{category}</b>. Strategic campaigns are unlocked.</>
             ) : (
               <>
-                You&apos;re <b className="text-[#5e2bbd]">{Math.max(0, 100 - progress)}%</b>{" "}
-                away from <b>Tier {nextTier} · {nextLabel}</b> in {category}.
+                You&apos;re <b className="text-[#5e2bbd]">{pointsToNext} points</b>{" "}
+                away from <b>{next!.label}</b> in {category}.
               </>
             )}
           </p>
@@ -417,46 +407,46 @@ function TierMeter({
         </div>
       </div>
 
-      {/* 5-segment ladder */}
-      <div className="mt-5 grid grid-cols-5 gap-2">
-        {[1, 2, 3, 4, 5].map((t) => {
-          const reached = t <= tier;
-          const isCurrent = t === tier;
+      {/* 4-rank ladder */}
+      <div className="mt-5 grid grid-cols-4 gap-3">
+        {RANKS.map((r) => {
+          const reached = r.level <= current.level;
+          const isCurrent = r.level === current.level;
           return (
-            <div
-              key={t}
-              className={`relative h-2.5 overflow-hidden rounded-full ${
-                reached ? "" : "bg-black/[0.07]"
-              }`}
-            >
-              {reached && (
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: isCurrent && !atTop ? `${progress}%` : "100%" }}
-                  transition={{ duration: 0.9, delay: 0.05 * t, ease: [0.16, 1, 0.3, 1] }}
-                  className="h-full rounded-full bg-gradient-to-r from-[#7B3FE4] to-[#ff4f7d]"
-                />
-              )}
+            <div key={r.id} className="flex flex-col gap-1.5">
+              <div
+                className={`relative h-2.5 overflow-hidden rounded-full ${
+                  reached ? "" : "bg-black/[0.07]"
+                }`}
+              >
+                {reached && (
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: isCurrent && !atTop ? `${pct}%` : "100%" }}
+                    transition={{ duration: 0.9, delay: 0.05 * r.level, ease: [0.16, 1, 0.3, 1] }}
+                    className={`h-full rounded-full bg-gradient-to-r ${r.gradient}`}
+                  />
+                )}
+              </div>
+              <div className="flex items-center justify-between text-[10.5px] font-semibold text-black/55">
+                <span className={`inline-flex items-center gap-1 ${isCurrent ? "text-ink" : ""}`}>
+                  <span className={`grid h-4 w-4 place-items-center rounded-full text-[8px] font-extrabold ${r.swatch}`}>
+                    {r.level}
+                  </span>
+                  {r.label}
+                </span>
+                {!reached && <Lock className="h-3 w-3 text-black/30" />}
+              </div>
             </div>
           );
         })}
       </div>
-      <div className="mt-2 grid grid-cols-5 text-center text-[10.5px] font-semibold text-black/55">
-        {[1, 2, 3, 4, 5].map((t) => (
-          <span
-            key={t}
-            className={t === tier ? "text-[#5e2bbd]" : ""}
-          >
-            T{t}
-          </span>
-        ))}
-      </div>
 
-      {/* Path-to-next-tier checklist */}
+      {/* Path-to-next-rank checklist */}
       {!atTop && (
         <div className="mt-5 grid gap-2 rounded-2xl bg-[#f8f6f4] p-4 sm:grid-cols-3">
           {[
-            { icon: Heart, label: "Post 4 more tasks", value: "3 of 7" },
+            { icon: Heart, label: "Post 4 more approved tasks", value: "3 of 7" },
             { icon: Eye, label: "Hit 500k total views", value: "412k / 500k" },
             { icon: Zap, label: "Maintain 90% on-time", value: "94%" },
           ].map((step) => {
@@ -479,6 +469,50 @@ function TierMeter({
           })}
         </div>
       )}
+
+      {/* Perks at current rank + preview of next-rank perks */}
+      <div className="mt-5 grid gap-3 md:grid-cols-2">
+        <div className="rounded-2xl border border-black/[0.06] p-4">
+          <p className="text-[10.5px] font-bold uppercase tracking-wider text-black/45">
+            What you have at {current.label}
+          </p>
+          <ul className="mt-2 space-y-1.5 text-[12.5px] text-black/75">
+            {current.perks.map((p) => (
+              <li key={p} className="flex items-start gap-2">
+                <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br ${current.gradient}`} />
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {next && (
+          <div className={`rounded-2xl border p-4 ${next.chip}`}>
+            <p className="text-[10.5px] font-bold uppercase tracking-wider opacity-75">
+              Unlock at {next.label}
+            </p>
+            <ul className="mt-2 space-y-1.5 text-[12.5px]">
+              {next.perks.map((p) => (
+                <li key={p} className="flex items-start gap-2">
+                  <Lock className="mt-0.5 h-3 w-3 shrink-0" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
     </section>
+  );
+}
+
+function RankBadge({ rank, size = "md" }: { rank: RankInfo; size?: "sm" | "md" | "lg" }) {
+  const dim = size === "lg" ? "h-9 w-9 text-[12px]" : size === "md" ? "h-7 w-7 text-[10.5px]" : "h-5 w-5 text-[9px]";
+  return (
+    <span
+      className={`inline-grid ${dim} place-items-center rounded-full font-extrabold shadow-[0_2px_8px_-2px_rgba(13,9,32,0.25)] ${rank.swatch}`}
+      aria-label={`${rank.label} rank`}
+    >
+      {rank.level}
+    </span>
   );
 }

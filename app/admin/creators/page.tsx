@@ -19,6 +19,7 @@ import {
   Clock,
   XCircle,
 } from "lucide-react";
+import { getRank, type Rank } from "../../lib/ranks";
 
 const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -51,7 +52,8 @@ type Creator = {
   completed: number;
   assigned: number;
   earned: string;
-  tier: 1 | 2 | 3;
+  rank: Rank;
+  trustScore: number;
   flagged: boolean;
   type: UserType;
   status: InviteStatus;
@@ -75,7 +77,8 @@ const creators: Creator[] = [
     completed: 32,
     assigned: 0,
     earned: "$2,840",
-    tier: 2,
+    rank: "silver",
+    trustScore: 58,
     flagged: false,
     type: "existing",
     status: "active",
@@ -93,7 +96,8 @@ const creators: Creator[] = [
     completed: 21,
     assigned: 0,
     earned: "$1,920",
-    tier: 2,
+    rank: "silver",
+    trustScore: 52,
     flagged: false,
     type: "existing",
     status: "active",
@@ -111,7 +115,8 @@ const creators: Creator[] = [
     completed: 48,
     assigned: 2,
     earned: "$5,210",
-    tier: 1,
+    rank: "platinum",
+    trustScore: 94,
     flagged: false,
     type: "invited",
     status: "active",
@@ -130,7 +135,8 @@ const creators: Creator[] = [
     completed: 14,
     assigned: 0,
     earned: "$1,120",
-    tier: 3,
+    rank: "bronze",
+    trustScore: 28,
     flagged: false,
     type: "existing",
     status: "active",
@@ -148,7 +154,8 @@ const creators: Creator[] = [
     completed: 7,
     assigned: 0,
     earned: "$840",
-    tier: 1,
+    rank: "gold",
+    trustScore: 74,
     flagged: true,
     type: "existing",
     status: "active",
@@ -166,7 +173,8 @@ const creators: Creator[] = [
     completed: 90,
     assigned: 4,
     earned: "$960",
-    tier: 3,
+    rank: "bronze",
+    trustScore: 22,
     flagged: false,
     type: "invited",
     status: "active",
@@ -185,7 +193,8 @@ const creators: Creator[] = [
     completed: 0,
     assigned: 1,
     earned: "$0",
-    tier: 3,
+    rank: "bronze",
+    trustScore: 12,
     flagged: false,
     type: "invited",
     status: "pending",
@@ -204,7 +213,8 @@ const creators: Creator[] = [
     completed: 0,
     assigned: 2,
     earned: "$0",
-    tier: 2,
+    rank: "silver",
+    trustScore: 46,
     flagged: false,
     type: "invited",
     status: "pending",
@@ -223,7 +233,8 @@ const creators: Creator[] = [
     completed: 0,
     assigned: 0,
     earned: "$0",
-    tier: 3,
+    rank: "bronze",
+    trustScore: 8,
     flagged: false,
     type: "invited",
     status: "declined",
@@ -232,12 +243,6 @@ const creators: Creator[] = [
     accent: "from-[#6cc6ff] to-[#7e8cff]",
   },
 ];
-
-const tierStyles: Record<number, string> = {
-  1: "bg-gradient-to-r from-[#ffd166] to-[#7B3FE4] text-[#0a0716]",
-  2: "bg-[#7B3FE4]/15 text-[#5e2bbd] ring-1 ring-[#7B3FE4]/25",
-  3: "bg-black/[0.06] text-black/65 ring-1 ring-black/10",
-};
 
 const typeStyles: Record<UserType, { dot: string; chip: string; label: string }> = {
   existing: {
@@ -457,7 +462,7 @@ export default function AdminCreators() {
                 <th className="px-4 py-3">Type</th>
                 <th className="px-4 py-3">Platform</th>
                 <th className="px-4 py-3">Followers</th>
-                <th className="px-4 py-3">Tier</th>
+                <th className="px-4 py-3">Rank</th>
                 <th className="px-4 py-3">Tasks</th>
                 <th className="px-4 py-3">Earned</th>
                 <th className="px-4 py-3">Status</th>
@@ -471,6 +476,7 @@ export default function AdminCreators() {
                 const t = typeStyles[c.type];
                 const s = statusStyles[c.status];
                 const SIcon = s.icon;
+                const cRank = getRank(c.rank);
                 return (
                   <tr
                     key={c.id}
@@ -492,8 +498,8 @@ export default function AdminCreators() {
                             <p className="truncate font-semibold text-ink">
                               {c.name}
                             </p>
-                            {c.tier === 1 && (
-                              <Crown className="h-3 w-3 text-[#b86a18]" />
+                            {c.rank === "platinum" && (
+                              <Crown className="h-3 w-3 text-[#7B3FE4]" />
                             )}
                             {c.flagged ? (
                               <ShieldAlert className="h-3.5 w-3.5 text-[#ff4f7d]" />
@@ -528,12 +534,21 @@ export default function AdminCreators() {
                     </td>
                     <td className="px-4 py-3.5 font-semibold">{c.followers}</td>
                     <td className="px-4 py-3.5">
-                      <span
-                        className={`inline-grid h-7 w-7 place-items-center rounded-full text-[12px] font-extrabold ${tierStyles[c.tier]}`}
-                        aria-label={`Tier ${c.tier}`}
-                      >
-                        {c.tier}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[11px] font-extrabold ${cRank.swatch}`}
+                          aria-label={`${cRank.label} rank`}
+                          title={`${cRank.label} · trust ${c.trustScore}/100`}
+                        >
+                          {cRank.level}
+                        </span>
+                        <div className="min-w-0 leading-tight">
+                          <p className={`text-[11.5px] font-bold`} style={{ color: cRank.solid }}>
+                            {cRank.label}
+                          </p>
+                          <p className="text-[10px] text-black/45">{c.trustScore}/100</p>
+                        </div>
+                      </div>
                     </td>
                     <td className="px-4 py-3.5">
                       <div className="flex items-baseline gap-1.5 whitespace-nowrap">

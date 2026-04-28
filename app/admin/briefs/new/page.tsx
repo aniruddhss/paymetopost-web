@@ -25,7 +25,9 @@ import {
   Wand2,
   Upload,
   Eye,
+  Crown,
 } from "lucide-react";
+import { RANKS, getRank, type Rank } from "../../../lib/ranks";
 
 const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -68,6 +70,8 @@ type Form = {
   perViewRate: string; // optional extra: pay per view
   cap: string;
   videosNeeded: number;
+  /** Minimum creator rank required to take this task. */
+  minRank: Rank;
   followersMin: string;
   duration: string;
   audio: string;
@@ -96,6 +100,7 @@ const initial: Form = {
   perViewRate: "0.005",
   cap: "650",
   videosNeeded: 24,
+  minRank: "bronze",
   followersMin: "10k+ on TikTok",
   duration: "36h",
   audio: "Original audio",
@@ -468,6 +473,61 @@ export default function NewBriefPage() {
                       className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                     />
                   </Field>
+
+                  {/* Rank gate — restrict who can see and take this task */}
+                  <div className="rounded-2xl border border-[#7B3FE4]/20 bg-[#7B3FE4]/[0.04] p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#0e0a1f]">
+                          <Crown className="h-3.5 w-3.5 text-[#7B3FE4]" />
+                          Minimum creator rank
+                        </p>
+                        <p className="mt-0.5 text-[11.5px] text-black/55">
+                          Only creators at this rank or higher will see this task. Use higher ranks for premium / strategic campaigns.
+                        </p>
+                      </div>
+                      <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${getRank(form.minRank).chip}`}>
+                        {getRank(form.minRank).label}+ unlocks
+                      </span>
+                    </div>
+                    <div className="mt-4 grid gap-2 sm:grid-cols-4">
+                      {RANKS.map((r) => {
+                        const active = form.minRank === r.id;
+                        return (
+                          <button
+                            key={r.id}
+                            type="button"
+                            onClick={() => update("minRank", r.id)}
+                            className={`flex items-center gap-2.5 rounded-xl border p-3 text-left transition ${
+                              active
+                                ? "border-[#7B3FE4] bg-white shadow-sm"
+                                : "border-black/10 bg-white/60 hover:bg-white"
+                            }`}
+                            aria-pressed={active}
+                          >
+                            <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-extrabold ${r.swatch}`}>
+                              {r.level}
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block text-[12.5px] font-bold text-ink">{r.label}</span>
+                              <span className="block text-[10.5px] text-black/55">
+                                Score {r.minScore}+
+                              </span>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="mt-3 rounded-xl bg-white px-3 py-2 text-[11.5px] text-black/65">
+                      Preview: visible to{" "}
+                      <b className="text-ink">
+                        {RANKS.filter((r) => r.level >= getRank(form.minRank).level)
+                          .map((r) => r.label)
+                          .join(", ")}
+                      </b>{" "}
+                      creators.
+                    </p>
+                  </div>
 
                   {/* Bonus rule builder */}
                   <div className="rounded-2xl border border-[#ff7a2a]/25 bg-[#ff7a2a]/[0.05] p-5">
@@ -909,6 +969,7 @@ function ReviewSummary({
         )}
         <Row label="Max" value={`$${form.cap} per video`} />
         <Row label="Videos needed" value={String(form.videosNeeded)} />
+        <Row label="Min rank" value={`${getRank(form.minRank).label}+`} />
         <Row
           label="Most you might spend"
           value={`$${estimate.max.toLocaleString()}`}

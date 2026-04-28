@@ -18,7 +18,10 @@ import {
   ChevronRight,
   Flame,
   Coins,
+  Crown,
 } from "lucide-react";
+import { useUser } from "./components/UserTypeContext";
+import { getRank, progressToNext } from "../lib/ranks";
 
 const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
@@ -213,6 +216,9 @@ function Sparkline({ data, color }: { data: number[]; color: string }) {
 // Page
 // ─────────────────────────────────────────────────────────────────────────────
 export default function DashboardPage() {
+  const { user } = useUser();
+  const rank = getRank(user.rank);
+  const { next, pct, pointsToNext } = progressToNext(user.trustScore);
   return (
     <div className="flex flex-col gap-8">
       {/* Greeting + filters */}
@@ -225,11 +231,38 @@ export default function DashboardPage() {
             Home
           </h1>
           <p className="mt-1.5 text-[14px] text-[#5b5b62]">
-            Hi Lassy. You have <b className="text-[#0e0a1f]">3 active tasks</b> earning right now.
+            Hi {user.name.split(" ")[0]}. You have <b className="text-[#0e0a1f]">3 active tasks</b> earning right now.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {/* Rank chip — visible at the top of every visit */}
+          <div
+            className={`group inline-flex items-center gap-2.5 rounded-full border border-black/[0.06] bg-white py-1 pl-1.5 pr-3.5 transition hover:-translate-y-0.5 hover:shadow-sm`}
+            title={`Trust score ${user.trustScore}/100`}
+          >
+            <span
+              className={`grid h-7 w-7 place-items-center rounded-full text-[11px] font-extrabold shadow-[0_2px_6px_-2px_rgba(13,9,32,0.3)] ${rank.swatch}`}
+              aria-label={`${rank.label} rank`}
+            >
+              {rank.level}
+            </span>
+            <span className="flex flex-col leading-tight">
+              <span className="inline-flex items-center gap-1 text-[11.5px] font-extrabold text-[#0e0a1f]">
+                <Crown className="h-3 w-3 text-[#e0a020]" /> {rank.label} creator
+              </span>
+              <span className="text-[10px] text-[#8a8a92]">
+                {next ? `${pointsToNext} pts to ${next.label}` : "Top rank · all tasks unlocked"}
+              </span>
+            </span>
+            <span className="hidden h-6 w-px bg-black/[0.07] sm:block" />
+            <span className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-black/[0.06] sm:block">
+              <span
+                className={`block h-full rounded-full bg-gradient-to-r ${rank.gradient}`}
+                style={{ width: `${pct}%` }}
+              />
+            </span>
+          </div>
           <button className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#0e0a1f] transition hover:bg-black/[0.03]">
             <Filter className="h-3.5 w-3.5" /> Last 30 days
           </button>
