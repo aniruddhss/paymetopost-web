@@ -53,7 +53,7 @@ const STEPS = [
 ];
 
 type Form = {
-  type: "Post a video" | "Run an account";
+  type: "Post a video";
   platform: "TikTok" | "Instagram" | "Both";
   title: string;
   brand: string;
@@ -64,14 +64,20 @@ type Form = {
   dontList: string[];
   hashtags: string[];
   hooks: string[];
-  payMode: "per-like" | "monthly" | "flat";
-  pay: string;
+  pay: string; // pay per like
+  perViewRate: string; // optional extra: pay per view
   cap: string;
   videosNeeded: number;
   followersMin: string;
   duration: string;
   audio: string;
   examples: { id: string; src: string; creator: string; likes: string }[];
+  // Bonus economics
+  bonusEnabled: boolean;
+  bonusMetric: "likes" | "views";
+  bonusThreshold: string;
+  bonusWithinHours: string;
+  bonusAmount: string;
 };
 
 const initial: Form = {
@@ -86,14 +92,19 @@ const initial: Form = {
   dontList: [""],
   hashtags: [],
   hooks: [""],
-  payMode: "per-like",
   pay: "0.04",
+  perViewRate: "0.005",
   cap: "650",
   videosNeeded: 24,
   followersMin: "10k+ on TikTok",
   duration: "36h",
   audio: "Original audio",
   examples: [],
+  bonusEnabled: true,
+  bonusMetric: "likes",
+  bonusThreshold: "50000",
+  bonusWithinHours: "10",
+  bonusAmount: "50",
 };
 
 const NICHE_OPTIONS = [
@@ -121,25 +132,13 @@ export default function NewBriefPage() {
   const prev = () => setStep((s) => Math.max(s - 1, 1));
 
   const estimate = useMemo(() => {
-    if (form.payMode === "per-like") {
-      const cap = parseFloat(form.cap || "0");
-      return {
-        max: cap * form.videosNeeded,
-        cpl:
-          parseFloat(form.pay || "0") > 0
-            ? `$${(parseFloat(form.pay) * 1000).toFixed(2)} / 1k likes`
-            : "—",
-      };
-    }
-    if (form.payMode === "monthly") {
-      return {
-        max: parseFloat(form.pay || "0") * form.videosNeeded,
-        cpl: "Retainer",
-      };
-    }
+    const cap = parseFloat(form.cap || "0");
     return {
-      max: parseFloat(form.pay || "0") * form.videosNeeded,
-      cpl: "Flat fee",
+      max: cap * form.videosNeeded,
+      cpl:
+        parseFloat(form.pay || "0") > 0
+          ? `$${(parseFloat(form.pay) * 1000).toFixed(2)} / 1k likes`
+          : "—",
     };
   }, [form]);
 
@@ -229,50 +228,6 @@ export default function NewBriefPage() {
             >
               {step === 1 && (
                 <div className="flex flex-col gap-5">
-                  <Field label="Task type" required>
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {(["Post a video", "Run an account"] as const).map((t) => {
-                        const active = form.type === t;
-                        return (
-                          <button
-                            key={t}
-                            onClick={() => update("type", t)}
-                            className={`relative flex items-start gap-3 rounded-2xl border p-4 text-left transition ${
-                              active
-                                ? "border-[#7B3FE4] bg-[#7B3FE4]/10"
-                                : "border-black/10 bg-[#f8f6f4] hover:bg-black/[0.06]"
-                            }`}
-                          >
-                            <span
-                              className={`grid h-8 w-8 place-items-center rounded-lg ${
-                                t === "Post a video"
-                                  ? "bg-[#ff4f7d]/20 text-[#ff7a9c]"
-                                  : "bg-[#7B3FE4]/20 text-[#b07bff]"
-                              }`}
-                            >
-                              {t === "Post a video" ? (
-                                <Heart className="h-4 w-4" />
-                              ) : (
-                                <Users className="h-4 w-4" />
-                              )}
-                            </span>
-                            <div>
-                              <p className="text-[13.5px] font-bold">{t}</p>
-                              <p className="mt-0.5 text-[11.5px] text-black/55">
-                                {t === "Post a video"
-                                  ? "Creators post on their own page. Pay per like."
-                                  : "Anyone runs a fresh account for monthly pay."}
-                              </p>
-                            </div>
-                            {active && (
-                              <Check className="absolute right-3 top-3 h-4 w-4 text-[#ffb076]" />
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </Field>
-
                   <Field label="Platform" required>
                     <div className="flex gap-2">
                       {(["TikTok", "Instagram", "Both"] as const).map((p) => (
@@ -439,51 +394,18 @@ export default function NewBriefPage() {
 
               {step === 3 && (
                 <div className="flex flex-col gap-5">
-                  <Field label="How to pay" required>
-                    <div className="grid gap-2 sm:grid-cols-3">
-                      {(
-                        [
-                          {
-                            id: "per-like",
-                            label: "Per like",
-                            desc: "Best for post-a-video tasks",
-                          },
-                          {
-                            id: "monthly",
-                            label: "Monthly pay",
-                            desc: "Best for run-an-account tasks",
-                          },
-                          {
-                            id: "flat",
-                            label: "Fixed pay",
-                            desc: "For test or one-off tasks",
-                          },
-                        ] as const
-                      ).map((m) => {
-                        const active = form.payMode === m.id;
-                        return (
-                          <button
-                            key={m.id}
-                            onClick={() => update("payMode", m.id)}
-                            className={`rounded-2xl border p-4 text-left transition ${
-                              active
-                                ? "border-[#7B3FE4] bg-[#7B3FE4]/10"
-                                : "border-black/10 bg-[#f8f6f4] hover:bg-black/[0.06]"
-                            }`}
-                          >
-                            <p className="text-[13px] font-bold">{m.label}</p>
-                            <p className="mt-0.5 text-[11px] text-black/55">{m.desc}</p>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </Field>
+                  <div className="rounded-2xl border border-[#1f9a4d]/25 bg-[#1f9a4d]/[0.06] p-4">
+                    <p className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#0e0a1f]">
+                      <Heart className="h-3.5 w-3.5 text-[#ff4f7d]" />
+                      Performance pay only
+                    </p>
+                    <p className="mt-0.5 text-[11.5px] text-black/60">
+                      Set a per-like rate and a per-view rate. Add a speed bonus to reward creators who hit targets fast. Creators only get paid when their post performs.
+                    </p>
+                  </div>
 
-                  <div className="grid gap-4 md:grid-cols-3">
-                    <Field
-                      label={form.payMode === "per-like" ? "Pay per like" : "Pay amount"}
-                      required
-                    >
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <Field label="Pay per like" required>
                       <div className="relative">
                         <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[13px] text-black/45">
                           $
@@ -496,21 +418,35 @@ export default function NewBriefPage() {
                         />
                       </div>
                     </Field>
-                    {form.payMode === "per-like" && (
-                      <Field label="Max per video" required>
-                        <div className="relative">
-                          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[13px] text-black/45">
-                            $
-                          </span>
-                          <input
-                            value={form.cap}
-                            onChange={(e) => update("cap", e.target.value)}
-                            inputMode="decimal"
-                            className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] pl-7 pr-4 text-[13.5px] text-ink outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
-                          />
-                        </div>
-                      </Field>
-                    )}
+                    <Field label="Pay per view" required>
+                      <div className="relative">
+                        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[13px] text-black/45">
+                          $
+                        </span>
+                        <input
+                          value={form.perViewRate}
+                          onChange={(e) => update("perViewRate", e.target.value)}
+                          inputMode="decimal"
+                          className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] pl-7 pr-4 text-[13.5px] text-ink outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
+                        />
+                      </div>
+                    </Field>
+                  </div>
+
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <Field label="Max per video" required>
+                      <div className="relative">
+                        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[13px] text-black/45">
+                          $
+                        </span>
+                        <input
+                          value={form.cap}
+                          onChange={(e) => update("cap", e.target.value)}
+                          inputMode="decimal"
+                          className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] pl-7 pr-4 text-[13.5px] text-ink outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
+                        />
+                      </div>
+                    </Field>
                     <Field label="How many videos / creators" required>
                       <input
                         type="number"
@@ -532,6 +468,98 @@ export default function NewBriefPage() {
                       className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                     />
                   </Field>
+
+                  {/* Bonus rule builder */}
+                  <div className="rounded-2xl border border-[#ff7a2a]/25 bg-[#ff7a2a]/[0.05] p-5">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#0e0a1f]">
+                          <Sparkles className="h-3.5 w-3.5 text-[#ff7a2a]" />
+                          Speed bonus
+                        </p>
+                        <p className="mt-0.5 text-[11.5px] text-black/55">
+                          Reward creators who hit a target fast. e.g. 50,000
+                          likes within 10 hours = +$50.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => update("bonusEnabled", !form.bonusEnabled)}
+                        className={`relative h-6 w-11 shrink-0 rounded-full transition ${
+                          form.bonusEnabled ? "bg-[#1f9a4d]" : "bg-black/15"
+                        }`}
+                        aria-pressed={form.bonusEnabled}
+                        aria-label="Toggle speed bonus"
+                      >
+                        <span
+                          className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${
+                            form.bonusEnabled ? "left-5" : "left-0.5"
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    {form.bonusEnabled && (
+                      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        <Field label="Target metric">
+                          <div className="flex gap-2">
+                            {(["likes", "views"] as const).map((m) => (
+                              <button
+                                key={m}
+                                type="button"
+                                onClick={() => update("bonusMetric", m)}
+                                className={`flex-1 rounded-xl px-3 py-2 text-[12px] font-semibold capitalize transition ${
+                                  form.bonusMetric === m
+                                    ? "bg-[#0e0a1f] text-white"
+                                    : "border border-black/10 bg-white text-black/65 hover:text-ink"
+                                }`}
+                              >
+                                {m}
+                              </button>
+                            ))}
+                          </div>
+                        </Field>
+                        <Field label={`${form.bonusMetric} target`}>
+                          <input
+                            value={form.bonusThreshold}
+                            onChange={(e) => update("bonusThreshold", e.target.value)}
+                            inputMode="numeric"
+                            placeholder="50000"
+                            className="h-11 w-full rounded-xl border border-black/10 bg-white px-4 text-[13.5px] text-ink outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
+                          />
+                        </Field>
+                        <Field label="Within (hours)">
+                          <input
+                            value={form.bonusWithinHours}
+                            onChange={(e) =>
+                              update("bonusWithinHours", e.target.value)
+                            }
+                            inputMode="numeric"
+                            placeholder="10"
+                            className="h-11 w-full rounded-xl border border-black/10 bg-white px-4 text-[13.5px] text-ink outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
+                          />
+                        </Field>
+                        <Field label="Bonus amount">
+                          <div className="relative">
+                            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[13px] text-black/45">
+                              $
+                            </span>
+                            <input
+                              value={form.bonusAmount}
+                              onChange={(e) => update("bonusAmount", e.target.value)}
+                              inputMode="decimal"
+                              className="h-11 w-full rounded-xl border border-black/10 bg-white pl-7 pr-4 text-[13.5px] text-ink outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
+                            />
+                          </div>
+                        </Field>
+                        <p className="rounded-xl bg-white px-3 py-2 text-[11.5px] text-black/65 sm:col-span-2 lg:col-span-4">
+                          Preview: <b>{Number(form.bonusThreshold || 0).toLocaleString()} {form.bonusMetric}</b> within{" "}
+                          <b>{form.bonusWithinHours || 0}h</b> earns an extra{" "}
+                          <b className="text-[#1f9a4d]">${form.bonusAmount || 0}</b>.
+                        </p>
+                      </div>
+                    )}
+                  </div>
 
                   {/* Live cost projection */}
                   <div className="rounded-2xl border border-[#7B3FE4]/30 bg-gradient-to-br from-[#7B3FE4]/[0.12] to-[#ff4f7d]/[0.06] p-5">
@@ -561,7 +589,7 @@ export default function NewBriefPage() {
                           Likes you may get
                         </p>
                         <p className="mt-1 text-[16px] font-bold">
-                          {form.payMode === "per-like" && parseFloat(form.pay) > 0
+                          {parseFloat(form.pay) > 0
                             ? `~${Math.round(estimate.max / parseFloat(form.pay)).toLocaleString()}`
                             : "—"}
                         </p>
@@ -874,20 +902,12 @@ function ReviewSummary({
           label="Topics"
           value={form.niches.length ? form.niches.join(", ") : "—"}
         />
-        <Row label="How to pay" value={form.payMode} />
-        <Row
-          label="Pay"
-          value={`$${form.pay} ${
-            form.payMode === "per-like"
-              ? "/ like"
-              : form.payMode === "monthly"
-              ? "/ month"
-              : "flat"
-          }`}
-        />
-        {form.payMode === "per-like" && (
-          <Row label="Max" value={`$${form.cap} per video`} />
+        <Row label="How to pay" value="Per like + per view" />
+        <Row label="Pay" value={`$${form.pay} / like`} />
+        {parseFloat(form.perViewRate) > 0 && (
+          <Row label="View bonus" value={`$${form.perViewRate} / view`} />
         )}
+        <Row label="Max" value={`$${form.cap} per video`} />
         <Row label="Videos needed" value={String(form.videosNeeded)} />
         <Row
           label="Most you might spend"
@@ -980,11 +1000,8 @@ function BriefPreview({
               ${form.pay}
             </p>
             <p className="text-[10px] text-black/45">
-              {form.payMode === "per-like"
-                ? `per like · max $${form.cap}`
-                : form.payMode === "monthly"
-                ? "per month"
-                : "fixed pay"}
+              per like · max ${form.cap}
+              {parseFloat(form.perViewRate) > 0 && ` · +$${form.perViewRate}/view`}
             </p>
           </div>
           <div className="text-right">

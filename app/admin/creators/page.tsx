@@ -393,7 +393,7 @@ export default function AdminCreators() {
             </p>
           </div>
           <p className="mt-1.5 text-[12.5px] leading-snug text-black/65">
-            They signed up on their own. They can browse open tasks and take any one that fits their level.
+            They signed up on their own. They can browse open tasks and take any one that fits their tier.
           </p>
         </div>
         <div className="rounded-2xl border border-[#7B3FE4]/20 bg-[#7B3FE4]/[0.05] p-4">
@@ -457,7 +457,7 @@ export default function AdminCreators() {
                 <th className="px-4 py-3">Type</th>
                 <th className="px-4 py-3">Platform</th>
                 <th className="px-4 py-3">Followers</th>
-                <th className="px-4 py-3">Level</th>
+                <th className="px-4 py-3">Tier</th>
                 <th className="px-4 py-3">Tasks</th>
                 <th className="px-4 py-3">Earned</th>
                 <th className="px-4 py-3">Status</th>
@@ -530,7 +530,7 @@ export default function AdminCreators() {
                     <td className="px-4 py-3.5">
                       <span
                         className={`inline-grid h-7 w-7 place-items-center rounded-full text-[12px] font-extrabold ${tierStyles[c.tier]}`}
-                        aria-label={`Level ${c.tier}`}
+                        aria-label={`Tier ${c.tier}`}
                       >
                         {c.tier}
                       </span>

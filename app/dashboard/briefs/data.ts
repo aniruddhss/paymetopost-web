@@ -3,8 +3,16 @@
 // In production this would come from an API.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type BriefType = "Post a video" | "Run an account";
+export type BriefType = "Post a video";
 export type BriefPlatform = "TikTok" | "Instagram";
+
+// Bonus rule: e.g. "50,000 likes within 10 hours = +$50"
+export type BonusRule = {
+  metric: "likes" | "views";
+  threshold: number;
+  withinHours: number;
+  amount: number; // USD
+};
 
 export type Brief = {
   id: number;
@@ -40,6 +48,14 @@ export type Brief = {
   hooks: string[];
   audio?: string;
   faq: { q: string; a: string }[];
+
+  // Pay breakdown — used by detail page to show transparent earnings.
+  perLikeRate?: number; // USD per like
+  perViewRate?: number; // USD per view
+  capAmount?: number;   // USD max per video (per-like style only)
+  bonus?: BonusRule;
+  // Sample projection used to render the calculator.
+  projection?: { likes: number; views: number };
 };
 
 export const briefs: Brief[] = [
@@ -128,76 +144,16 @@ export const briefs: Brief[] = [
         a: "No problem. You get paid per like, so even a few hundred likes still earn you money.",
       },
     ],
-  },
-  {
-    id: 2,
-    slug: "edm-clip-channel",
-    title: "Music clip channel — new account",
-    type: "Run an account",
-    platform: "TikTok",
-    pay: "$240",
-    payNote: "per month",
-    cap: "Recurring",
-    match: 78,
-    duration: "Ongoing",
-    cover:
-      "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1400&q=80&auto=format&fit=crop",
-    accent: "from-[#b07bff] to-[#7B3FE4]",
-    badge: { label: "Monthly pay", color: "text-[#7B3FE4] bg-[#7B3FE4]/10" },
-    brand: "Music Clip Channel",
-    brandTagline: "Posted by the admin team · short music clip account",
-    postedAt: "Posted 1 day ago",
-    niches: ["Music", "Visualizer"],
-    followersMin: "Must start a brand new account",
-    videosNeeded: 30,
-    videosClaimed: 6,
-    totalBudget: "$240 per month",
-    payoutWindow: "Paid on the 1st of every month",
-    summary:
-      "Run a brand new TikTok account that posts short music clips every day. We send you the audio and clip pack each week. You handle posting and captions.",
-    requirements: [
-      "Start a new TikTok account (we share a naming guide)",
-      "Post 1 clip every day, 7 days a week",
-      "Only use the audio we send you each week",
-      "Reply to the top 5 comments within 24 hours",
-      "Keep the account active for at least 90 days",
-    ],
-    doList: [
-      "Use the text overlays we share each week",
-      "Add the Spotify link in your bio (we provide it)",
-      "Keep a clean, consistent look (we share a preset pack)",
-    ],
-    dontList: [
-      "No personal posts on this account",
-      "No music outside the pack we share",
-      "No follow-for-follow tricks",
-    ],
-    examples: [
-      {
-        id: "e1",
-        src: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=400&q=80&auto=format&fit=crop",
-        likes: "—",
-        creator: "Reference channel A",
-      },
-      {
-        id: "e2",
-        src: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&q=80&auto=format&fit=crop",
-        likes: "—",
-        creator: "Reference channel B",
-      },
-    ],
-    hashtags: ["#newmusic", "#musicclips"],
-    hooks: ["Drop your favorite track below ↓", "This bass made my speaker shake"],
-    faq: [
-      {
-        q: "Do I need any followers to start?",
-        a: "No — this task is only for brand new accounts. We don't want any old audience.",
-      },
-      {
-        q: "What if a clip goes viral?",
-        a: "You earn a $50 bonus for every clip that gets more than 100k likes, on top of your monthly pay.",
-      },
-    ],
+    perLikeRate: 0.04,
+    perViewRate: 0.005,
+    capAmount: 650,
+    bonus: {
+      metric: "likes",
+      threshold: 50000,
+      withinHours: 10,
+      amount: 50,
+    },
+    projection: { likes: 12000, views: 240000 },
   },
   {
     id: 3,
@@ -391,39 +347,6 @@ export const briefs: Brief[] = [
     examples: [],
     hashtags: ["#glowlab"],
     hooks: ["3 products, 30 seconds"],
-    faq: [],
-  },
-  {
-    id: 7,
-    slug: "indie-music-page",
-    title: "Indie music page — grow it",
-    type: "Run an account",
-    platform: "TikTok",
-    pay: "$320",
-    payNote: "per month",
-    cap: "Recurring",
-    match: 65,
-    duration: "Ongoing",
-    cover:
-      "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1400&q=80&auto=format&fit=crop",
-    accent: "from-[#7e8cff] to-[#3a4dff]",
-    badge: { label: "Monthly pay", color: "text-[#7B3FE4] bg-[#7B3FE4]/10" },
-    brand: "Indie Music Account",
-    brandTagline: "Posted by the admin team · share new indie tracks",
-    postedAt: "Posted 3 days ago",
-    niches: ["Music"],
-    followersMin: "Must start a brand new account",
-    videosNeeded: 30,
-    videosClaimed: 12,
-    totalBudget: "$320 per month",
-    payoutWindow: "Paid on the 1st of every month",
-    summary: "Run a new TikTok account that shares indie tracks from our weekly pack.",
-    requirements: ["Post every day", "Only use the audio we send you"],
-    doList: [],
-    dontList: [],
-    examples: [],
-    hashtags: ["#indiemusic"],
-    hooks: [],
     faq: [],
   },
   {

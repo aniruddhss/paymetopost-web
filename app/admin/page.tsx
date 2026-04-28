@@ -487,7 +487,7 @@ export default function AdminOverview() {
           </span>
           <p className="mt-3 text-[14.5px] font-bold text-ink">Creators</p>
           <p className="mt-1 text-[12.5px] leading-snug text-black/55">
-            See who&apos;s active, who&apos;s flagged, and who can level up.
+            See who&apos;s active, who&apos;s flagged, and who can move up a tier.
           </p>
           <span className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-semibold text-black/65 group-hover:text-ink">
             Manage creators <ArrowUpRight className="h-3 w-3" />

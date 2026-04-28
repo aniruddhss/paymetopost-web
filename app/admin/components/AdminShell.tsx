@@ -13,6 +13,7 @@ import {
   BarChart3,
   Settings,
   ShieldCheck,
+  LifeBuoy,
   LogOut,
   Search,
   Bell,
@@ -21,6 +22,7 @@ import {
   Menu,
   X,
   Sparkles,
+  Mail,
 } from "lucide-react";
 
 const primary = [
@@ -28,10 +30,12 @@ const primary = [
   { label: "Tasks", href: "/admin/briefs", icon: Megaphone },
   { label: "Posts", href: "/admin/submissions", icon: ClipboardCheck },
   { label: "Creators", href: "/admin/creators", icon: Users },
+  { label: "Outreach", href: "/admin/outreach", icon: Mail },
   { label: "Pay", href: "/admin/payouts", icon: Wallet },
   { label: "Stats", href: "/admin/analytics", icon: BarChart3 },
 ];
 const secondary = [
+  { label: "Support", href: "/admin/support", icon: LifeBuoy },
   { label: "Settings", href: "/admin/settings", icon: Settings },
   { label: "Trust & safety", href: "/admin/trust", icon: ShieldCheck },
 ];

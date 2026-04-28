@@ -39,7 +39,7 @@ const STATUS_TABS = ["All", "Live", "Paused", "Draft", "Closed"] as const;
 type Row = {
   id: number;
   title: string;
-  type: "Post a video" | "Run an account";
+  type: "Post a video";
   platform: "TikTok" | "Instagram";
   status: "Live" | "Paused" | "Draft" | "Closed";
   fill: number;
@@ -79,15 +79,15 @@ const data: Row[] = [
   },
   {
     id: 2,
-    title: "Music clip channel — new account",
-    type: "Run an account",
+    title: "Acoustic cover · short clip",
+    type: "Post a video",
     platform: "TikTok",
     status: "Live",
     fill: 6,
     total: 30,
     spent: 720,
     budget: 7200,
-    cpl: "Monthly",
+    cpl: "$0.48 / 1k",
     postedAt: "1d ago",
   },
   {

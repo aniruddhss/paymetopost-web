@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { useState } from "react";
@@ -9,32 +10,29 @@ import {
   Eye,
   EyeOff,
   Loader2,
-  Sparkles,
   ShieldCheck,
-  Wallet,
-  TrendingUp,
-  Heart,
-  Flame,
 } from "lucide-react";
 
 type Mode = "login" | "signup";
 
-const perks = [
-  {
-    icon: Wallet,
-    title: "Paid per like",
-    body: "Earn money from every like your post gets.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Approved tasks only",
-    body: "Our admin team checks every task before you see it.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Bonus pay in beta",
-    body: "Top creators earn 1.5x extra each week during beta.",
-  },
+// Three columns of real creator portraits — each column scrolls in opposite directions.
+const colA = [
+  { src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80&auto=format&fit=crop", handle: "@softgirldiary", tag: "POV · daily" },
+  { src: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&q=80&auto=format&fit=crop", handle: "@nightset", tag: "Aesthetic" },
+  { src: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80&auto=format&fit=crop", handle: "@kitchen.glow", tag: "Recipes" },
+  { src: "https://images.unsplash.com/photo-1488161628813-04466f872be2?w=600&q=80&auto=format&fit=crop", handle: "@latenight.cuts", tag: "Music" },
+];
+const colB = [
+  { src: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&q=80&auto=format&fit=crop", handle: "@quickrecipes", tag: "30s recipes" },
+  { src: "https://images.unsplash.com/photo-1496440737103-cd596325d314?w=600&q=80&auto=format&fit=crop", handle: "@doglife.shorts", tag: "Pets" },
+  { src: "https://images.unsplash.com/photo-1463453091185-61582044d556?w=600&q=80&auto=format&fit=crop", handle: "@studio.flux", tag: "Beats" },
+  { src: "https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?w=600&q=80&auto=format&fit=crop", handle: "@goodmorning", tag: "Lifestyle" },
+];
+const colC = [
+  { src: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80&auto=format&fit=crop", handle: "@field.notes", tag: "Travel" },
+  { src: "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=600&q=80&auto=format&fit=crop", handle: "@city.signals", tag: "Street" },
+  { src: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=600&q=80&auto=format&fit=crop", handle: "@vibes.only", tag: "Vibes" },
+  { src: "https://images.unsplash.com/photo-1492288991661-058aa541ff43?w=600&q=80&auto=format&fit=crop", handle: "@look.book", tag: "Fashion" },
 ];
 
 export function AuthForm({ mode }: { mode: Mode }) {
@@ -46,191 +44,116 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitting(true);
-    // mock auth — would hit an API; route to dashboard on success
     setTimeout(() => router.push("/dashboard"), 600);
   };
 
   return (
-    <div className="grid min-h-screen grid-cols-1 lg:grid-cols-[1.05fr_1fr]">
-      {/* Left — brand panel */}
-      <aside className="relative hidden overflow-hidden bg-[#0e0a1f] p-10 text-white lg:flex lg:flex-col lg:justify-between">
-        {/* Animated gradient mesh */}
-        <motion.div
-          aria-hidden
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.4 }}
-          className="pointer-events-none absolute inset-0"
+    <div className="relative isolate min-h-screen overflow-hidden bg-[#f7f3ec]">
+      {/* Left — full-bleed wall of creators */}
+      {/* Backdrop — soft light gradient stage */}
+      <div className="absolute inset-0 z-0 bg-[linear-gradient(135deg,#fff5ec_0%,#f7f3ec_45%,#f1ecff_100%)]" />
+      <div className="pointer-events-none absolute -left-32 top-1/4 z-0 h-[640px] w-[640px] rounded-full bg-[#b59cff]/40 blur-[160px]" />
+      <div className="pointer-events-none absolute -right-32 -bottom-20 z-0 h-[560px] w-[560px] rounded-full bg-[#ffb076]/45 blur-[160px]" />
+      <div className="pointer-events-none absolute right-1/4 -top-20 z-0 h-[420px] w-[420px] rounded-full bg-[#ff9bb5]/40 blur-[140px]" />
+
+      {/* Scattered creator collage — non-grid, hand-placed tiles */}
+      <div className="absolute inset-0 z-[1] hidden lg:block">
+        {([
+          { src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80&auto=format&fit=crop", h: "@softgirldiary", t: "POV", style: "left-[2%] top-[6%] w-[180px] h-[230px] -rotate-[6deg]", delay: 0.05 },
+          { src: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&q=80&auto=format&fit=crop", h: "@nightset", t: "Aesthetic", style: "left-[15%] top-[42%] w-[170px] h-[220px] rotate-[5deg]", delay: 0.18 },
+          { src: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80&auto=format&fit=crop", h: "@kitchen.glow", t: "Recipes", style: "left-[5%] bottom-[6%] w-[200px] h-[160px] rotate-[7deg]", delay: 0.32 },
+          { src: "https://images.unsplash.com/photo-1488161628813-04466f872be2?w=600&q=80&auto=format&fit=crop", h: "@latenight.cuts", t: "Music", style: "left-[20%] top-[8%] w-[160px] h-[200px] rotate-[8deg]", delay: 0.1 },
+          { src: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&q=80&auto=format&fit=crop", h: "@quickrecipes", t: "30s recipes", style: "right-[3%] top-[8%] w-[200px] h-[260px] rotate-[6deg]", delay: 0.08 },
+          { src: "https://images.unsplash.com/photo-1496440737103-cd596325d314?w=600&q=80&auto=format&fit=crop", h: "@doglife", t: "Pets", style: "right-[18%] top-[6%] w-[150px] h-[190px] -rotate-[7deg]", delay: 0.22 },
+          { src: "https://images.unsplash.com/photo-1463453091185-61582044d556?w=600&q=80&auto=format&fit=crop", h: "@studio.flux", t: "Beats", style: "right-[2%] bottom-[18%] w-[180px] h-[230px] -rotate-[5deg]", delay: 0.4 },
+          { src: "https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?w=600&q=80&auto=format&fit=crop", h: "@goodmorning", t: "Lifestyle", style: "right-[15%] bottom-[5%] w-[200px] h-[170px] rotate-[6deg]", delay: 0.28 },
+          { src: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80&auto=format&fit=crop", h: "@field.notes", t: "Travel", style: "left-[3%] top-[42%] w-[150px] h-[180px] rotate-[4deg]", delay: 0.36 },
+          { src: "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=600&q=80&auto=format&fit=crop", h: "@city.signals", t: "Street", style: "right-[20%] top-[44%] w-[160px] h-[210px] rotate-[7deg]", delay: 0.45 },
+          { src: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=600&q=80&auto=format&fit=crop", h: "@vibes.only", t: "Vibes", style: "left-[36%] bottom-[3%] w-[170px] h-[150px] -rotate-[4deg]", delay: 0.5 },
+          { src: "https://images.unsplash.com/photo-1492288991661-058aa541ff43?w=600&q=80&auto=format&fit=crop", h: "@look.book", t: "Fashion", style: "right-[34%] top-[4%] w-[150px] h-[170px] rotate-[3deg]", delay: 0.15 },
+        ] as const).map((p, i) => (
+          <motion.figure
+            key={i}
+            initial={{ opacity: 0, y: 24, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ delay: p.delay, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className={`absolute overflow-hidden rounded-[18px] bg-white p-1.5 ring-1 ring-black/[0.06] shadow-[0_30px_60px_-25px_rgba(14,10,31,0.35)] ${p.style}`}
+          >
+            <div className="relative h-full w-full overflow-hidden rounded-[12px]">
+              <Image src={p.src} alt={p.h} fill sizes="220px" className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+              <figcaption className="absolute inset-x-0 bottom-0 p-2.5 text-[10.5px] text-white">
+                <p className="font-bold leading-none">{p.h}</p>
+                <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-white/75">{p.t}</p>
+              </figcaption>
+            </div>
+          </motion.figure>
+        ))}
+      </div>
+
+      {/* Center spotlight — soft white halo behind the form */}
+      <div className="pointer-events-none absolute inset-0 z-[5] bg-[radial-gradient(55%_45%_at_50%_50%,rgba(255,255,255,0.85)_0%,rgba(247,243,236,0.55)_45%,transparent_75%)]" />
+      {/* Edge fades */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-[6] h-32 bg-gradient-to-b from-[#f7f3ec] to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[6] h-40 bg-gradient-to-t from-[#f7f3ec] to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-[6] w-24 bg-gradient-to-r from-[#f7f3ec]/80 to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-[6] w-24 bg-gradient-to-l from-[#f7f3ec]/80 to-transparent" />
+
+      {/* Brand bar — top left, full screen */}
+      <Link
+        href="/"
+        className="absolute left-7 top-7 z-40 inline-flex items-center gap-2.5"
+      >
+        <span className="grid h-10 w-10 place-items-center rounded-[12px] bg-[#0e0a1f] shadow-[0_8px_24px_-8px_rgba(14,10,31,0.4)]">
+          <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden>
+            <path
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M0 7.5V15.5H2.77778C3.06959 15.5 3.35856 15.5518 3.6282 15.6523C3.89777 15.7528 4.14279 15.9001 4.34909 16.0858C4.55546 16.2715 4.71917 16.492 4.83087 16.7346C4.94249 16.9773 5 17.2373 5 17.5V20H11.6667L20 12.5V4.5H17.2222C16.9304 4.5 16.6414 4.44827 16.3718 4.34776C16.1022 4.24725 15.8572 4.09993 15.6509 3.91422C15.4446 3.7285 15.2808 3.50801 15.1691 3.26536C15.0575 3.02272 15 2.76265 15 2.5V0H8.33333L0 7.5ZM9.44444 15H5.55556V9.5L10.5556 5H14.4444V10.5L9.44444 15Z"
+              fill="white"
+            />
+          </svg>
+        </span>
+        <span
+          className="text-[18px] font-extrabold tracking-tight text-[#0e0a1f]"
+          style={{ fontFamily: "var(--font-display)" }}
         >
-          <motion.div
-            animate={{
-              x: ["-10%", "10%", "-10%"],
-              y: ["-5%", "8%", "-5%"],
-            }}
-            transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-[#7B3FE4]/45 blur-3xl"
-          />
-          <motion.div
-            animate={{
-              x: ["8%", "-12%", "8%"],
-              y: ["6%", "-4%", "6%"],
-            }}
-            transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-32 -left-24 h-[460px] w-[460px] rounded-full bg-[#ff7a2a]/30 blur-3xl"
-          />
-          <motion.div
-            animate={{ x: ["0%", "6%", "0%"], y: ["0%", "-6%", "0%"] }}
-            transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute left-1/3 top-1/3 h-[260px] w-[260px] rounded-full bg-[#ff4f7d]/25 blur-3xl"
-          />
-        </motion.div>
-
-        {/* Subtle grid texture */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
-            backgroundSize: "44px 44px",
-          }}
-        />
-
-        <Link href="/" className="relative z-10 inline-flex items-center gap-2.5">
-          <span className="grid h-10 w-10 place-items-center rounded-[12px] bg-gradient-to-br from-[#832BFF] to-[#607CE9] shadow-lg">
-            <svg
-              viewBox="0 0 20 20"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-4 w-4"
-              aria-hidden
+          Paymetopost
+        </span>
+      </Link>
+      {/* Joined this week — top right corner */}
+      <div className="absolute right-7 top-7 z-40 hidden items-center gap-3 md:flex">
+        <div className="flex -space-x-2">
+          {[
+            "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=80&q=80&auto=format&fit=crop",
+          ].map((src, i) => (
+            <span
+              key={i}
+              className="relative h-8 w-8 overflow-hidden rounded-full ring-2 ring-[#f7f3ec]"
             >
-              <path
-                fillRule="evenodd"
-                clipRule="evenodd"
-                d="M0 7.5V15.5H2.77778C3.06959 15.5 3.35856 15.5518 3.6282 15.6523C3.89777 15.7528 4.14279 15.9001 4.34909 16.0858C4.55546 16.2715 4.71917 16.492 4.83087 16.7346C4.94249 16.9773 5 17.2373 5 17.5V20H11.6667L20 12.5V4.5H17.2222C16.9304 4.5 16.6414 4.44827 16.3718 4.34776C16.1022 4.24725 15.8572 4.09993 15.6509 3.91422C15.4446 3.7285 15.2808 3.50801 15.1691 3.26536C15.0575 3.02272 15 2.76265 15 2.5V0H8.33333L0 7.5ZM9.44444 15H5.55556V9.5L10.5556 5H14.4444V10.5L9.44444 15Z"
-                fill="white"
-              />
-            </svg>
-          </span>
-          <span
-            className="text-[18px] font-extrabold tracking-tight"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Paymetopost
-          </span>
-        </Link>
-
-        <div className="relative z-10">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#ffb076] ring-1 ring-white/15 backdrop-blur">
-            <Sparkles className="h-3 w-3" /> Creator beta · v0.4
-          </span>
-          <h1
-            className="mt-5 text-[clamp(2rem,3.4vw,2.8rem)] font-extrabold leading-[1.05]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Get paid for the
-            <br />
-            <span className="bg-gradient-to-r from-[#ffb076] via-[#ff7a9c] to-[#b07bff] bg-clip-text text-transparent">
-              content you already make.
+              <Image src={src} alt="" fill sizes="32px" className="object-cover" />
             </span>
-          </h1>
-          <p className="mt-4 max-w-md text-[14px] leading-relaxed text-white/70">
-            Sign in to find new tasks, post on your account, and see your weekly
-            pay grow.
-          </p>
-
-          {/* Floating brief preview card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mt-8 max-w-sm rounded-2xl bg-white/[0.08] p-4 ring-1 ring-white/10 backdrop-blur-md"
-          >
-            <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#fd5c8e] to-[#a431b9]">
-                <Heart className="h-4 w-4 text-white" fill="currentColor" />
-              </span>
-              <div className="flex-1">
-                <p className="text-[12.5px] font-bold">Funny pet voiceover</p>
-                <p className="text-[11px] text-white/55">TikTok · popular task</p>
-              </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#1f9a4d]/25 px-2 py-0.5 text-[10px] font-bold text-[#9bf2bf] ring-1 ring-[#1f9a4d]/40">
-                <Flame className="h-2.5 w-2.5" /> Live
-              </span>
-            </div>
-            <div className="mt-3 flex items-center justify-between text-[11px]">
-              <span className="text-white/55">You earn</span>
-              <span className="font-bold text-[#ffb076]">$0.04 per like</span>
-            </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: "62%" }}
-                transition={{ delay: 0.8, duration: 1.2, ease: "easeOut" }}
-                className="h-full rounded-full bg-gradient-to-r from-[#ffb076] to-[#ff4f7d]"
-              />
-            </div>
-            <p className="mt-2 text-[10.5px] text-white/50">9 of 24 spots taken</p>
-          </motion.div>
-
-          <ul className="mt-6 grid gap-2.5">
-            {perks.map((p) => {
-              const Icon = p.icon;
-              return (
-                <li
-                  key={p.title}
-                  className="flex items-start gap-3 rounded-xl bg-white/[0.04] p-3 ring-1 ring-white/10 backdrop-blur"
-                >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#832BFF] to-[#607CE9]">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-[13px] font-bold">{p.title}</p>
-                    <p className="text-[12px] text-white/65">{p.body}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          ))}
         </div>
-
-        <div className="relative z-10 flex items-center justify-between text-[11px] text-white/45">
-          <span>© {new Date().getFullYear()} Paymetopost</span>
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#9bf2bf]" />
-              Trusted by 1,200+ creators
-            </span>
-          </div>
-        </div>
-      </aside>
+        <p className="text-[11.5px] font-medium text-[#5b5b62]">
+          12,400 creators<br />posting today
+        </p>
+      </div>
 
       {/* Right — form */}
-      <main className="flex flex-col px-5 py-8 sm:px-8 sm:py-12 lg:px-16 lg:py-14">
-        {/* Mobile brand */}
-        <Link href="/" className="mb-8 inline-flex items-center gap-2 lg:hidden">
-          <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-gradient-to-br from-[#832BFF] to-[#607CE9]">
-            <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden>
-              <path
-                fillRule="evenodd"
-                clipRule="evenodd"
-                d="M0 7.5V15.5H2.77778C3.06959 15.5 3.35856 15.5518 3.6282 15.6523C3.89777 15.7528 4.14279 15.9001 4.34909 16.0858C4.55546 16.2715 4.71917 16.492 4.83087 16.7346C4.94249 16.9773 5 17.2373 5 17.5V20H11.6667L20 12.5V4.5H17.2222C16.9304 4.5 16.6414 4.44827 16.3718 4.34776C16.1022 4.24725 15.8572 4.09993 15.6509 3.91422C15.4446 3.7285 15.2808 3.50801 15.1691 3.26536C15.0575 3.02272 15 2.76265 15 2.5V0H8.33333L0 7.5ZM9.44444 15H5.55556V9.5L10.5556 5H14.4444V10.5L9.44444 15Z"
-                fill="white"
-              />
-            </svg>
-          </span>
-          <span className="text-[16px] font-bold tracking-tight text-[#0e0a1f]">
-            Paymetopost
-          </span>
-        </Link>
-
+      <main className="relative z-30 flex min-h-screen flex-col items-center justify-center px-5 py-10 sm:px-8 sm:py-14">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center"
+          initial={{ opacity: 0, y: 16, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="relative w-full max-w-[440px] rounded-[28px] border border-black/[0.06] bg-white/85 p-7 backdrop-blur-2xl shadow-[0_40px_120px_-30px_rgba(14,10,31,0.25)] sm:p-9"
         >
+          {/* glow underline */}
+          <div className="pointer-events-none absolute -inset-px rounded-[28px] bg-gradient-to-b from-white to-transparent opacity-60" />
+          <div className="relative">
           <span className="inline-flex w-fit items-center gap-1 rounded-full bg-[#7B3FE4]/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#7B3FE4]">
             {isSignup ? "Create your account" : "Welcome back"}
           </span>
@@ -432,6 +355,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
             Open admin panel
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
+          </div>
         </motion.div>
       </main>
     </div>

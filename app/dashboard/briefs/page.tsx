@@ -8,15 +8,16 @@ import {
   Sparkles,
   Music2,
   Hourglass,
-  Flame,
   Zap,
   RefreshCw,
   Star,
   Eye,
-  ArrowUpRight,
+  Heart,
+  Lock,
 } from "lucide-react";
 import { useState } from "react";
 import { briefs } from "./data";
+import { useUser } from "../components/UserTypeContext";
 
 const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
@@ -26,7 +27,11 @@ const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const TABS = ["All", "Post a video", "Run an account", "Monthly pay", "Best match"] as const;
+// Platform tabs replace the old task-type filters — task-based browsing only.
+const PLATFORM_TABS = [
+  { id: "Instagram", label: "Instagram", icon: InstagramIcon },
+  { id: "TikTok", label: "TikTok", icon: Music2 },
+] as const;
 
 const categoryChips = [
   { label: "Pets", count: 12, color: "bg-[#ff7a2a]/10 text-[#ff7a2a]" },
@@ -38,15 +43,16 @@ const categoryChips = [
 ];
 
 export default function BriefsPage() {
-  const [tab, setTab] = useState<(typeof TABS)[number]>("All");
+  const { user } = useUser();
+  const [platform, setPlatform] = useState<"Instagram" | "TikTok">("Instagram");
   const [view, setView] = useState<"grid" | "list">("grid");
 
-  const filtered = briefs.filter((b) => {
-    if (tab === "All") return true;
-    if (tab === "Best match") return b.match >= 85;
-    if (tab === "Monthly pay") return b.cap === "Recurring";
-    return b.type === tab;
-  });
+  // Invited creators don't browse — they only do the tasks the admin assigned.
+  if (user.userType === "invited") {
+    return <BrowseLocked />;
+  }
+
+  const filtered = briefs.filter((b) => b.platform === platform);
 
   return (
     <div className="flex flex-col gap-8">
@@ -72,9 +78,41 @@ export default function BriefsPage() {
               <p className="text-[10.5px] uppercase tracking-wider text-white/50">
                 Open tasks now
               </p>
-              <p className="text-[18px] font-extrabold leading-tight">{briefs.length}</p>
+              <p className="text-[18px] font-extrabold leading-tight">{filtered.length}</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Platform tabs — the only top-level switcher now */}
+      <section>
+        <div className="inline-flex items-center gap-1 rounded-full border border-black/[0.06] bg-white p-1">
+          {PLATFORM_TABS.map((t) => {
+            const Icon = t.icon;
+            const active = platform === t.id;
+            const count = briefs.filter((b) => b.platform === t.id).length;
+            return (
+              <button
+                key={t.id}
+                onClick={() => setPlatform(t.id)}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold transition ${
+                  active
+                    ? "bg-[#0e0a1f] text-white"
+                    : "text-[#5b5b62] hover:text-[#0e0a1f]"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" />
+                {t.label}
+                <span
+                  className={`rounded-full px-1.5 text-[10px] font-bold ${
+                    active ? "bg-white/15 text-white" : "bg-black/[0.06] text-[#0e0a1f]"
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -135,21 +173,9 @@ export default function BriefsPage() {
 
       {/* Tabs + count */}
       <section className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.06] pb-3">
-        <div className="flex items-center gap-1 overflow-x-auto rounded-full border border-black/[0.06] bg-white p-1">
-          {TABS.map((t) => (
-            <button
-              key={t}
-              onClick={() => setTab(t)}
-              className={`rounded-full px-4 py-1.5 text-[12.5px] font-semibold transition ${
-                tab === t ? "bg-[#0e0a1f] text-white" : "text-[#5b5b62] hover:text-[#0e0a1f]"
-              }`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
         <p className="text-[12px] text-[#5b5b62]">
-          Showing <b className="text-[#0e0a1f]">{filtered.length}</b> of {briefs.length} tasks
+          Showing <b className="text-[#0e0a1f]">{filtered.length}</b>{" "}
+          {platform} task{filtered.length === 1 ? "" : "s"}
         </p>
       </section>
 
@@ -290,9 +316,9 @@ export default function BriefsPage() {
       {/* Pay-per-like primer card */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {[
-          { icon: Star, color: "from-[#ff7a9c] to-[#ff4f7d]", title: "Post a video tasks", body: "Make and post your own video for a task. Get a set price for every like, up to a max amount." },
-          { icon: RefreshCw, color: "from-[#b07bff] to-[#7B3FE4]", title: "Run an account", body: "Look after a full social account each month. Get monthly pay, plus extra when posts get lots of likes and views." },
-          { icon: Sparkles, color: "from-[#ffc15c] to-[#ff7a2a]", title: "Top creator perks", body: "Top 10 creators each week get 1.5x extra pay on their next 5 tasks." },
+          { icon: Heart, color: "from-[#ff7a9c] to-[#ff4f7d]", title: "Pay per like", body: "Every like on your posted video earns you a set rate, up to a max amount per task." },
+          { icon: Eye, color: "from-[#b07bff] to-[#7B3FE4]", title: "Pay per view", body: "On top of likes, some tasks add extra pay for every view. Both stack on the same post." },
+          { icon: Sparkles, color: "from-[#ffc15c] to-[#ff7a2a]", title: "Speed bonuses", body: "Hit a likes or views target fast (e.g. 50k likes in 10h) and you earn an extra cash bonus." },
         ].map((c) => {
           const Icon = c.icon;
           return (
@@ -305,6 +331,54 @@ export default function BriefsPage() {
             </div>
           );
         })}
+      </section>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Locked browse view shown to invited creators.
+// Their tasks come from admin and appear directly in My Tasks.
+// ─────────────────────────────────────────────────────────────────────────────
+function BrowseLocked() {
+  return (
+    <div className="flex flex-col gap-6">
+      <section className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0e0a1f] to-[#2c1d57] p-10 text-white">
+        <div className="pointer-events-none absolute -right-12 -top-16 h-72 w-72 rounded-full bg-[#ff7a2a]/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 -left-12 h-72 w-72 rounded-full bg-[#7B3FE4]/30 blur-3xl" />
+        <div className="relative max-w-xl">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white/80 ring-1 ring-white/15">
+            <Lock className="h-3 w-3" /> Browse locked
+          </span>
+          <h1
+            className="mt-4 text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-tight"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            You&apos;re on an invite-only flow.
+          </h1>
+          <p className="mt-3 text-[14px] leading-relaxed text-white/70">
+            Your account was set up by the admin team for specific tasks.
+            Browsing the open task pool isn&apos;t needed — your assigned
+            tasks show up in <b className="text-white">My Tasks</b>.
+          </p>
+          <Link
+            href="/dashboard/submissions"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[13px] font-bold text-[#0e0a1f] transition hover:scale-[1.02]"
+          >
+            Go to My Tasks →
+          </Link>
+        </div>
+      </section>
+
+      <section className="rounded-[20px] border border-black/[0.06] bg-white p-6">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a8a92]">
+          Why am I seeing this?
+        </p>
+        <ul className="mt-3 grid gap-2 text-[13px] text-[#3a3a40]">
+          <li>· Invited creators only do tasks the admin assigned to them.</li>
+          <li>· This keeps brand-new accounts focused and on-brief.</li>
+          <li>· If you want to browse open tasks, ask admin to switch your account to a standard creator.</li>
+        </ul>
       </section>
     </div>
   );

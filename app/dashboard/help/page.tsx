@@ -25,8 +25,8 @@ const faqs = [
     a: "Pay is sent every Monday for any task that has finished its 7-day like count. You can also ask for an early send once you have over $50 in your balance.",
   },
   {
-    q: "What is the difference between Post a video and Run an account?",
-    a: "Post a video tasks are one-off videos. You get paid per like up to a max amount. Run an account tasks are monthly — you look after a full social account and get a flat monthly pay, plus extra when posts get lots of likes and views.",
+    q: "How does the pay work?",
+    a: "Every task pays you per like, and some tasks also pay extra per view. Both stack on the same post. You can also earn a one-time speed bonus if you hit a target (like 50,000 likes in 10 hours). There's no monthly or fixed-fee tasks — only performance-based pay.",
   },
   {
     q: "Why was my post rejected?",

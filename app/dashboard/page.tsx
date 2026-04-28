@@ -127,14 +127,14 @@ const briefs = [
   },
   {
     id: 2,
-    type: "Run an account",
-    title: "Music clip channel — new account",
+    type: "Post a video",
+    title: "Acoustic cover · short clip",
     platform: "TikTok",
-    pay: "$240",
-    payNote: "per month",
-    cap: "Monthly",
-    quantity: 4,
-    tag: "Monthly pay",
+    pay: "$0.04",
+    payNote: "per like",
+    cap: "$520 max",
+    quantity: 18,
+    tag: "Trending",
     tagColor: "bg-[#7B3FE4]/10 text-[#7B3FE4]",
     cover:
       "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80&auto=format&fit=crop",
@@ -377,7 +377,7 @@ export default function DashboardPage() {
             </p>
           </div>
           <div className="flex items-center gap-1 overflow-x-auto rounded-full border border-black/[0.06] bg-white p-1 text-[12px]">
-            {["All", "Post a video", "Run an account", "Monthly pay"].map((t, i) => (
+            {["All", "Pay per like", "Pay per view", "Speed bonus"].map((t, i) => (
               <button
                 key={t}
                 className={`rounded-full px-3 py-1.5 font-semibold transition ${
@@ -494,7 +494,7 @@ export default function DashboardPage() {
                 p: "TikTok",
                 amt: "+$240.00",
                 date: "Apr 18",
-                likes: "Run an account",
+                likes: "48.0k likes",
               },
             ].map((r) => (
               <li key={r.t} className="flex items-center gap-4 py-3">

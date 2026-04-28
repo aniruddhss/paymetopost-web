@@ -159,15 +159,15 @@ export default function EarningsPage() {
               className="mt-1 text-[20px] font-extrabold tracking-tight text-[#0e0a1f]"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Post a video vs Run an account
+              Pay from likes vs pay from views
             </h3>
           </div>
           <div className="flex items-center gap-3 text-[11px]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#0e0a1f]" /> Post a video
+              <span className="h-2.5 w-2.5 rounded-sm bg-[#0e0a1f]" /> Likes pay
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#ff7a2a]" /> Run an account
+              <span className="h-2.5 w-2.5 rounded-sm bg-[#ff7a2a]" /> Views pay
             </span>
           </div>
         </div>

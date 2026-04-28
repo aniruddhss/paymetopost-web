@@ -30,8 +30,12 @@ import {
   UploadCloud,
   Download,
   Send,
+  Eye,
+  Gift,
+  Calculator,
+  TrendingUp,
 } from "lucide-react";
-import { getBrief } from "../data";
+import { getBrief, type Brief } from "../data";
 
 const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -178,9 +182,6 @@ export default function BriefDetailPage({
                 <span className="inline-flex items-center gap-1.5">
                   <Users className="h-3 w-3" /> Creator spots
                 </span>
-                <span className="font-semibold text-white">
-                  {brief.videosClaimed} / {brief.videosNeeded} taken
-                </span>
               </div>
               <div className="mt-1.5 flex gap-1">
                 {Array.from({ length: brief.videosNeeded }).map((_, i) => (
@@ -195,7 +196,7 @@ export default function BriefDetailPage({
                 ))}
               </div>
               <p className="mt-2 text-[11px] text-white/50">
-                {brief.videosNeeded - brief.videosClaimed} spots left · {fillPct}% filled
+                {fillPct}% filled
               </p>
             </div>
 
@@ -210,7 +211,7 @@ export default function BriefDetailPage({
             >
               {accepted ? (
                 <>
-                  <CheckCircle2 className="h-4 w-4" /> Task taken — see in My Posts
+                  <CheckCircle2 className="h-4 w-4" /> Task taken — see in My Tasks
                 </>
               ) : (
                 <>
@@ -274,6 +275,9 @@ export default function BriefDetailPage({
           );
         })}
       </section>
+
+      {/* Pay breakdown — transparent earnings calculator */}
+      <PayBreakdown brief={brief} />
 
       {/* Two column body */}
       <section className="grid gap-6 lg:grid-cols-[1.55fr_1fr]">
@@ -669,6 +673,263 @@ export default function BriefDetailPage({
           {accepted ? "Taken ✓" : "Take task"}
         </button>
       </div>
+    </div>
+  );
+}
+
+// ────────────────────────────────────────────────────────────────────────
+// PayBreakdown — transparent earnings calculator on every task detail page.
+// Shows: per-like rate, per-view rate, base earnings, optional bonus,
+// and total potential earnings.
+// ────────────────────────────────────────────────────────────────────────
+function PayBreakdown({ brief }: { brief: Brief }) {
+  // Fall back to parsing the pay string for older briefs that don't yet
+  // declare explicit perLikeRate / perViewRate.
+  const perLike =
+    brief.perLikeRate ?? (brief.payNote === "per like" ? parseFloat(brief.pay.replace("$", "")) || 0 : 0);
+  const perView = brief.perViewRate ?? 0;
+  const proj = brief.projection ?? { likes: 8000, views: 160000 };
+  const cap = brief.capAmount ?? Number.POSITIVE_INFINITY;
+
+  const [likes, setLikes] = useState(proj.likes);
+  const [views, setViews] = useState(proj.views);
+
+  const likesEarn = likes * perLike;
+  const viewsEarn = views * perView;
+  const baseRaw = likesEarn + viewsEarn;
+  const baseCapped = Math.min(baseRaw, cap);
+  const cappedHit = baseRaw > cap;
+
+  const bonusHits =
+    !!brief.bonus &&
+    (brief.bonus.metric === "likes" ? likes : views) >= brief.bonus.threshold;
+  const bonusAmount = bonusHits ? brief.bonus!.amount : 0;
+
+  const total = baseCapped + bonusAmount;
+
+  const fmt = (n: number) =>
+    `$${n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+  return (
+    <section className="rounded-[24px] border border-black/[0.06] bg-white p-6">
+      <div className="mb-4 flex items-center gap-2">
+        <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#1f9a4d]/10 text-[#1f9a4d]">
+          <Calculator className="h-4 w-4" />
+        </span>
+        <h2 className="text-[18px] font-bold text-[#0e0a1f]">How your pay is worked out</h2>
+      </div>
+      <p className="mb-5 text-[12.5px] text-[#5b5b62]">
+        Move the sliders to see what you could earn at different like / view
+        counts. We pay base + bonus when the rules are met.
+      </p>
+
+      {/* Rate chips */}
+      <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <RateChip
+          label="Per like"
+          value={perLike > 0 ? `$${perLike.toFixed(3).replace(/0$/, "")}` : "—"}
+          icon={Heart}
+          color="text-[#ff4f7d] bg-[#ff4f7d]/10"
+        />
+        <RateChip
+          label="Per view"
+          value={perView > 0 ? `$${perView.toFixed(4).replace(/0+$/, "")}` : "—"}
+          icon={Eye}
+          color="text-[#41abff] bg-[#41abff]/10"
+        />
+        <RateChip
+          label="Max per video"
+          value={cap === Number.POSITIVE_INFINITY ? "No cap" : `$${cap}`}
+          icon={ShieldCheck}
+          color="text-[#7B3FE4] bg-[#7B3FE4]/10"
+        />
+      </div>
+
+      {/* Sliders */}
+      <div className="grid gap-4 md:grid-cols-2">
+        <SliderRow
+          label="Likes"
+          icon={Heart}
+          value={likes}
+          min={0}
+          max={Math.max(100000, proj.likes * 4)}
+          step={500}
+          onChange={setLikes}
+          format={(n) => n.toLocaleString()}
+          accent="#ff4f7d"
+        />
+        <SliderRow
+          label="Views"
+          icon={Eye}
+          value={views}
+          min={0}
+          max={Math.max(2000000, proj.views * 4)}
+          step={5000}
+          onChange={setViews}
+          format={(n) => n.toLocaleString()}
+          accent="#41abff"
+        />
+      </div>
+
+      {/* Calculation rows */}
+      <div className="mt-6 overflow-hidden rounded-2xl border border-black/[0.06] bg-[#fbf9f7]">
+        <CalcRow
+          label={`Likes earnings (${likes.toLocaleString()} × $${perLike})`}
+          value={fmt(likesEarn)}
+        />
+        {perView > 0 && (
+          <CalcRow
+            label={`Views earnings (${views.toLocaleString()} × $${perView})`}
+            value={fmt(viewsEarn)}
+          />
+        )}
+        <CalcRow
+          label={cappedHit ? `Base earnings (capped at ${fmt(cap)})` : "Base earnings"}
+          value={fmt(baseCapped)}
+          strong
+        />
+        {brief.bonus && (
+          <CalcRow
+            label={
+              <span className="flex items-center gap-1.5">
+                <Gift className="h-3.5 w-3.5 text-[#ff7a2a]" />
+                Bonus: {brief.bonus.threshold.toLocaleString()} {brief.bonus.metric}{" "}
+                within {brief.bonus.withinHours}h
+              </span>
+            }
+            value={
+              bonusHits ? (
+                <span className="text-[#1f9a4d]">+{fmt(bonusAmount)}</span>
+              ) : (
+                <span className="text-[#8a8a92]">Not yet</span>
+              )
+            }
+          />
+        )}
+      </div>
+
+      {/* Total */}
+      <div className="mt-4 flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#0e0a1f] to-[#2c1d57] p-5 text-white">
+        <div>
+          <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-white/55">
+            Total potential earnings
+          </p>
+          <p
+            className="mt-1 text-[28px] font-extrabold leading-none tracking-tight"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            {fmt(total)}
+          </p>
+        </div>
+        <div className="hidden text-right sm:block">
+          <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9bf2bf]">
+            <TrendingUp className="h-3 w-3" /> Base + bonus
+          </p>
+          <p className="mt-1 text-[11px] text-white/55">
+            We update this every 24h after you post.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function RateChip({
+  label,
+  value,
+  icon: Icon,
+  color,
+}: {
+  label: string;
+  value: string;
+  icon: React.ComponentType<{ className?: string }>;
+  color: string;
+}) {
+  return (
+    <div className="flex items-center gap-3 rounded-2xl border border-black/[0.06] bg-white p-3">
+      <span className={`grid h-9 w-9 place-items-center rounded-lg ${color}`}>
+        <Icon className="h-4 w-4" />
+      </span>
+      <div>
+        <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#8a8a92]">
+          {label}
+        </p>
+        <p className="text-[16px] font-extrabold text-[#0e0a1f]">{value}</p>
+      </div>
+    </div>
+  );
+}
+
+function SliderRow({
+  label,
+  icon: Icon,
+  value,
+  min,
+  max,
+  step,
+  onChange,
+  format,
+  accent,
+}: {
+  label: string;
+  icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  onChange: (n: number) => void;
+  format: (n: number) => string;
+  accent: string;
+}) {
+  return (
+    <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
+      <div className="flex items-center justify-between">
+        <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#5b5b62]">
+          <Icon className="h-3.5 w-3.5" style={{ color: accent }} /> {label}
+        </span>
+        <span className="text-[14px] font-extrabold text-[#0e0a1f]">
+          {format(value)}
+        </span>
+      </div>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => onChange(parseInt(e.target.value, 10))}
+        className="mt-3 w-full accent-[var(--c)]"
+        style={{ ['--c' as string]: accent }}
+      />
+      <div className="mt-1 flex justify-between text-[10.5px] text-[#8a8a92]">
+        <span>{format(min)}</span>
+        <span>{format(max)}</span>
+      </div>
+    </div>
+  );
+}
+
+function CalcRow({
+  label,
+  value,
+  strong,
+}: {
+  label: React.ReactNode;
+  value: React.ReactNode;
+  strong?: boolean;
+}) {
+  return (
+    <div
+      className={`flex items-center justify-between border-b border-black/[0.05] px-4 py-3 last:border-b-0 ${
+        strong ? "bg-white" : ""
+      }`}
+    >
+      <span className={`text-[12.5px] ${strong ? "font-bold text-[#0e0a1f]" : "text-[#5b5b62]"}`}>
+        {label}
+      </span>
+      <span className={`text-[13.5px] ${strong ? "font-extrabold text-[#0e0a1f]" : "font-semibold text-[#1a1a1c]"}`}>
+        {value}
+      </span>
     </div>
   );
 }
