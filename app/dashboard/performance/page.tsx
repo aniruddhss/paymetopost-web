@@ -22,14 +22,14 @@ const topPosts = [
     earn: 184.5,
   },
   {
-    title: "Cat Video Challenge",
+    title: "Cat Video Task",
     cover: "https://images.unsplash.com/photo-1517849845537-4d257902454a?w=400&q=70&auto=format&fit=crop",
     likes: 38_421,
     views: 412_900,
     earn: 420,
   },
   {
-    title: "Plant care GRWM",
+    title: "Plant get-ready video",
     cover: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=400&q=70&auto=format&fit=crop",
     likes: 25_000,
     views: 280_000,
@@ -63,15 +63,13 @@ export default function PerformancePage() {
       {/* Header */}
       <section className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#8a8a92]">
-            Performance
-          </p>
           <h1
-            className="mt-2 text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-[1] tracking-tight text-[#0e0a1f]"
+            className="text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-none tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Your numbers, no fluff.
+            Stats
           </h1>
+          <p className="mt-1.5 text-[14px] text-[#5b5b62]">Your likes, views and pay so far.</p>
         </div>
         <div className="flex items-center gap-1 rounded-full border border-black/[0.06] bg-white p-1 text-[12px]">
           {["7d", "30d", "90d", "All"].map((t, i) => (
@@ -92,8 +90,8 @@ export default function PerformancePage() {
         {[
           { label: "Total likes", value: "184.6k", trend: "+22%", icon: Heart, fg: "text-[#ff4f7d]", bg: "bg-[#fce6ec]" },
           { label: "Total views", value: "1.4M", trend: "+18%", icon: Eye, fg: "text-[#41abff]", bg: "bg-[#e6f3ff]" },
-          { label: "Engagement rate", value: "8.4%", trend: "+1.2pp", icon: Zap, fg: "text-[#ff7a2a]", bg: "bg-[#fff1e8]" },
-          { label: "Approval rate", value: "94%", trend: "+3pp", icon: Award, fg: "text-[#1f9a4d]", bg: "bg-[#e8f5d9]" },
+          { label: "Likes per view", value: "8.4%", trend: "+1.2pp", icon: Zap, fg: "text-[#ff7a2a]", bg: "bg-[#fff1e8]" },
+          { label: "Posts approved", value: "94%", trend: "+3pp", icon: Award, fg: "text-[#1f9a4d]", bg: "bg-[#e8f5d9]" },
         ].map((k, i) => {
           const Icon = k.icon;
           return (
@@ -131,13 +129,13 @@ export default function PerformancePage() {
           <div className="mb-5 flex items-end justify-between">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a8a92]">
-                Reach this week
+                Views this week
               </p>
               <h3
                 className="mt-1 text-[20px] font-extrabold tracking-tight text-[#0e0a1f]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                228k impressions
+                228k views
               </h3>
             </div>
             <span className="inline-flex items-center gap-1 rounded-full bg-[#1f9a4d]/10 px-2.5 py-1 text-[11px] font-bold text-[#1f9a4d]">
@@ -207,13 +205,13 @@ export default function PerformancePage() {
         {/* Audience donut */}
         <div className="rounded-[24px] border border-black/[0.06] bg-white p-6">
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a8a92]">
-            Topic affinity
+            Topics
           </p>
           <h3
             className="mt-1 text-[18px] font-extrabold tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            What your audience loves
+            What your audience likes most
           </h3>
 
           <div className="mt-4 flex items-center gap-5">
@@ -271,7 +269,7 @@ export default function PerformancePage() {
             className="text-[20px] font-extrabold tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Top performing posts
+            Your best posts
           </h3>
           <a href="#" className="text-[11.5px] font-semibold text-[#7B3FE4] hover:underline">
             View all
@@ -321,7 +319,7 @@ export default function PerformancePage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff7a2a]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#ffb076]">
-              <Target className="h-3 w-3" /> Monthly goal
+              <Target className="h-3 w-3" /> Goal this month
             </span>
             <p
               className="mt-3 text-[26px] font-extrabold tracking-tight"
@@ -330,7 +328,7 @@ export default function PerformancePage() {
               $1,180 of $1,500 earned
             </p>
             <p className="text-[12.5px] text-white/60">
-              You&apos;re <b className="text-[#ffb076]">$320</b> away from your stretch goal.
+              You are <b className="text-[#ffb076]">$320</b> away from your big goal.
             </p>
           </div>
           <div className="w-full max-w-[420px]">

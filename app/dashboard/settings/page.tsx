@@ -23,11 +23,11 @@ const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 const SECTIONS = [
-  { id: "profile", label: "Profile", icon: User },
-  { id: "socials", label: "Social accounts", icon: Globe },
+  { id: "profile", label: "My profile", icon: User },
+  { id: "socials", label: "Linked accounts", icon: Globe },
   { id: "notifications", label: "Notifications", icon: Bell },
   { id: "security", label: "Security", icon: Lock },
-  { id: "billing", label: "Billing & tax", icon: CreditCard },
+  { id: "billing", label: "Pay & tax info", icon: CreditCard },
 ] as const;
 
 function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
@@ -61,15 +61,13 @@ export default function SettingsPage() {
     <div className="flex flex-col gap-8">
       {/* Header */}
       <section>
-        <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#8a8a92]">
-          Settings
-        </p>
         <h1
-          className="mt-2 text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-[1] tracking-tight text-[#0e0a1f]"
+          className="text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-none tracking-tight text-[#0e0a1f]"
           style={{ fontFamily: "var(--font-display)" }}
         >
-          Manage your account.
+          Settings
         </h1>
+        <p className="mt-1.5 text-[14px] text-[#5b5b62]">Profile, notifications, security and pay.</p>
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[240px_1fr]">
@@ -101,10 +99,10 @@ export default function SettingsPage() {
                 className="text-[18px] font-extrabold tracking-tight text-[#0e0a1f]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Profile
+                My profile
               </h3>
               <p className="text-[12px] text-[#5b5b62]">
-                Public information shown to brands when you accept briefs.
+                Public info shown when you take a task.
               </p>
 
               <div className="mt-6 flex items-center gap-4 border-b border-black/[0.05] pb-6">
@@ -118,7 +116,7 @@ export default function SettingsPage() {
                 </div>
                 <div>
                   <p className="text-[15px] font-bold text-[#0e0a1f]">Lassy Chester</p>
-                  <p className="text-[11.5px] text-[#5b5b62]">Creator · Tier 2 · Beta tester</p>
+                  <p className="text-[11.5px] text-[#5b5b62]">Creator · Level 2</p>
                   <button className="mt-2 text-[11px] font-semibold text-[#ff4f7d] hover:underline">
                     Remove photo
                   </button>
@@ -132,7 +130,7 @@ export default function SettingsPage() {
                 <Field label="Phone" value="+1 (415) 555 0192" />
                 <Field
                   label="Bio"
-                  value="Pet content creator with a soft spot for absurd voiceovers."
+                  value="Pet creator who loves making funny voiceovers."
                   full
                 />
               </div>
@@ -142,7 +140,7 @@ export default function SettingsPage() {
                   Cancel
                 </button>
                 <button className="inline-flex items-center gap-1.5 rounded-full bg-[#0e0a1f] px-5 py-2 text-[12.5px] font-bold text-white hover:bg-[#2c1d57]">
-                  <Check className="h-3.5 w-3.5" /> Save changes
+                Save
                 </button>
               </div>
             </div>
@@ -155,17 +153,17 @@ export default function SettingsPage() {
                 className="text-[18px] font-extrabold tracking-tight text-[#0e0a1f]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Connected accounts
+                Linked accounts
               </h3>
               <p className="text-[12px] text-[#5b5b62]">
-                We pull engagement metrics directly from these accounts.
+                We use these to count your likes and views.
               </p>
 
               <ul className="mt-5 space-y-3">
                 {[
                   { name: "TikTok", handle: "@lassycats · 124k followers", icon: Music2, connected: true, color: "bg-[#0e0a1f] text-white" },
                   { name: "Instagram", handle: "@lassyc · 41k followers", icon: InstagramIcon, connected: true, color: "bg-gradient-to-br from-[#fcb045] to-[#833ab4] text-white" },
-                  { name: "YouTube Shorts", handle: "Connect to unlock Shorts briefs", icon: Smartphone, connected: false, color: "bg-[#ff4f4f] text-white" },
+                  { name: "YouTube Shorts", handle: "Link this to see Shorts tasks", icon: Smartphone, connected: false, color: "bg-[#ff4f4f] text-white" },
                 ].map((s) => {
                   const Icon = s.icon;
                   return (
@@ -182,11 +180,11 @@ export default function SettingsPage() {
                       </div>
                       {s.connected ? (
                         <button className="rounded-full border border-black/[0.06] px-3 py-1.5 text-[11.5px] font-semibold text-[#5b5b62] hover:bg-black/[0.03]">
-                          Disconnect
+                          Unlink
                         </button>
                       ) : (
                         <button className="rounded-full bg-[#0e0a1f] px-4 py-1.5 text-[11.5px] font-bold text-white">
-                          Connect
+                          Link
                         </button>
                       )}
                     </li>
@@ -203,15 +201,15 @@ export default function SettingsPage() {
                 className="text-[18px] font-extrabold tracking-tight text-[#0e0a1f]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Notification preferences
+                Notifications
               </h3>
               <ul className="mt-5 divide-y divide-black/[0.05]">
                 {[
-                  { key: "newBriefs", title: "New briefs you match", body: "Email when a brief scores 80%+ for you." },
-                  { key: "likesMilestone", title: "Likes milestones", body: "Push when an active post crosses 10k / 50k / 100k likes." },
-                  { key: "payouts", title: "Payout released", body: "Email + push the moment funds hit your wallet." },
-                  { key: "weeklyDigest", title: "Weekly digest", body: "Sunday recap of your earnings & engagement." },
-                  { key: "sms", title: "SMS alerts", body: "Time-sensitive QA actions only." },
+                  { key: "newBriefs", title: "New tasks for you", body: "Email me when a new task is a great fit (80%+ match)." },
+                  { key: "likesMilestone", title: "Like milestones", body: "Get a ping when a live post hits 10k, 50k or 100k likes." },
+                  { key: "payouts", title: "Pay sent", body: "Email and push the moment money hits your account." },
+                  { key: "weeklyDigest", title: "Weekly summary", body: "Sunday recap of your pay and likes." },
+                  { key: "sms", title: "SMS alerts", body: "Only for urgent review actions that need a quick reply." },
                 ].map((n) => (
                   <li key={n.key} className="flex items-start justify-between gap-6 py-4">
                     <div>
@@ -254,14 +252,14 @@ export default function SettingsPage() {
                       className="text-[18px] font-extrabold tracking-tight text-[#0e0a1f]"
                       style={{ fontFamily: "var(--font-display)" }}
                     >
-                      Two-factor auth
+                      Two-step login
                     </h3>
                     <p className="text-[12px] text-[#5b5b62]">
-                      Add a second step at sign-in via authenticator app.
+                      Add a second step at login using an app code.
                     </p>
                   </div>
                   <span className="rounded-full bg-[#1f9a4d]/10 px-3 py-1 text-[11px] font-bold text-[#1f9a4d]">
-                    Enabled
+                    On
                   </span>
                 </div>
               </div>
@@ -271,7 +269,7 @@ export default function SettingsPage() {
                   <div>
                     <h3 className="text-[15px] font-bold text-[#ff4f7d]">Delete account</h3>
                     <p className="text-[12px] text-[#5b5b62]">
-                      Permanently remove your data. Pending payouts will be released first.
+                      Remove your data for good. Any pay still owed to you will be sent first.
                     </p>
                   </div>
                   <button className="inline-flex items-center gap-1.5 rounded-full border border-[#ff4f7d]/30 px-4 py-2 text-[12px] font-bold text-[#ff4f7d] hover:bg-[#ff4f7d]/10">
@@ -289,10 +287,10 @@ export default function SettingsPage() {
                 className="text-[18px] font-extrabold tracking-tight text-[#0e0a1f]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Tax info & invoicing
+                Tax info & invoices
               </h3>
               <p className="text-[12px] text-[#5b5b62]">
-                Required for payouts above $600/year (US) or local equivalent.
+                You need this if you earn over $600 a year (US) or your country&apos;s limit.
               </p>
               <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
                 <Field label="Legal name" value="Lassy Chester" />
@@ -303,7 +301,7 @@ export default function SettingsPage() {
               <div className="mt-5 flex items-center justify-between rounded-2xl bg-[#fbf9f7] p-4">
                 <div>
                   <p className="text-[12.5px] font-bold text-[#0e0a1f]">W-9 form</p>
-                  <p className="text-[11px] text-[#5b5b62]">Submitted Apr 12, 2026</p>
+                  <p className="text-[11px] text-[#5b5b62]">Sent Apr 12, 2026</p>
                 </div>
                 <button className="text-[11.5px] font-semibold text-[#7B3FE4] hover:underline">
                   Replace

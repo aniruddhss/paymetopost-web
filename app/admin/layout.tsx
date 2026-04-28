@@ -4,7 +4,7 @@ import { AdminShell } from "./components/AdminShell";
 export const metadata: Metadata = {
   title: "Admin · Paymetopost",
   description:
-    "Internal admin console for posting briefs, reviewing submissions, and managing payouts.",
+    "Internal admin tools for posting tasks, reviewing posts and paying creators.",
   robots: { index: false, follow: false },
 };
 

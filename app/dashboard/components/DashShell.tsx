@@ -23,14 +23,14 @@ import {
 
 const primary = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Browse Briefs", href: "/dashboard/briefs", icon: Compass },
-  { label: "My Submissions", href: "/dashboard/submissions", icon: ClipboardList },
+  { label: "Browse Tasks", href: "/dashboard/briefs", icon: Compass },
+  { label: "My Posts", href: "/dashboard/submissions", icon: ClipboardList },
   { label: "Earnings", href: "/dashboard/earnings", icon: Wallet },
-  { label: "Performance", href: "/dashboard/performance", icon: TrendingUp },
+  { label: "Stats", href: "/dashboard/performance", icon: TrendingUp },
 ];
 const secondary = [
   { label: "Settings", href: "/dashboard/settings", icon: Settings },
-  { label: "Help center", href: "/dashboard/help", icon: LifeBuoy },
+  { label: "Help", href: "/dashboard/help", icon: LifeBuoy },
 ];
 
 function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
@@ -64,7 +64,7 @@ function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
             Beta access
           </span>
           <span className="text-[11px] text-[#5b5b62]">
-            You still get paid for tests
+            You still get paid during beta
           </span>
         </div>
       </div>
@@ -123,12 +123,12 @@ function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
       <div className="mt-auto pt-6">
         <div className="rounded-2xl bg-gradient-to-br from-[#0e0a1f] to-[#2c1d57] p-4 text-white">
           <p className="text-[12px] font-bold uppercase tracking-wider text-[#b3a4ff]">
-            Pro tip
+            Tip
           </p>
           <p className="mt-1 text-[12.5px] leading-snug">
-            Submit briefs within{" "}
-            <span className="font-bold text-[#ffb076]">12h</span> for a 1.5x
-            engagement multiplier on your earnings.
+            Post within{" "}
+            <span className="font-bold text-[#ffb076]">12 hours</span> to earn
+            extra pay.
           </p>
         </div>
         <button className="mt-3 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-medium text-[#5b5b62] transition hover:bg-black/[0.04]">
@@ -160,7 +160,7 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
           Paymetopost Beta v0.4
         </span>
         <span className="hidden whitespace-nowrap text-[12px] text-[#5b5b62] 2xl:inline">
-          · Paid test briefs available
+          · Paid tasks open now
         </span>
       </div>
 
@@ -168,7 +168,7 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
         <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a8a92]" />
         <input
           type="text"
-          placeholder="Search briefs, hashtags…"
+          placeholder="Search tasks…"
           className="h-10 w-full rounded-full border border-black/[0.06] bg-white pl-11 pr-4 text-[13px] outline-none transition focus:border-[#7B3FE4]/30 focus:ring-2 focus:ring-[#7B3FE4]/10"
         />
         <kbd className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-black/10 bg-[#fbf9f7] px-1.5 py-0.5 text-[10px] font-medium text-[#8a8a92] xl:inline-block">
@@ -178,7 +178,7 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
 
       <button className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0e0a1f] px-4 py-2 text-[12.5px] font-semibold text-white transition hover:bg-[#2c1d57] sm:inline-flex">
         <Plus className="h-3.5 w-3.5" />
-        <span className="hidden md:inline">New submission</span>
+        <span className="hidden md:inline">New post</span>
         <span className="md:hidden">New</span>
       </button>
 

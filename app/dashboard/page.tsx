@@ -42,16 +42,16 @@ const stats = [
     fg: "text-white",
   },
   {
-    label: "Pending payout",
+    label: "Pending pay",
     value: "$642.40",
-    delta: "Releases Mon",
+    delta: "Pays Mon",
     trend: "neutral",
     spark: [10, 12, 14, 13, 16, 18, 17, 19, 22, 24],
     bg: "from-[#fff1e8] to-[#ffe0cf]",
     fg: "text-[#0e0a1f]",
   },
   {
-    label: "Live briefs",
+    label: "Open tasks",
     value: "07",
     delta: "+2 today",
     trend: "up",
@@ -60,7 +60,7 @@ const stats = [
     fg: "text-[#0e0a1f]",
   },
   {
-    label: "Avg cost / 1k likes",
+    label: "Pay per 1k likes",
     value: "$2.40",
     delta: "−$0.18",
     trend: "down",
@@ -73,7 +73,7 @@ const stats = [
 const submissions = [
   {
     id: "S-2049",
-    title: "Cat Video Challenge",
+    title: "Cat Video Task",
     platform: "TikTok",
     icon: Music2,
     iconColor: "bg-[#0e0a1f]",
@@ -81,11 +81,11 @@ const submissions = [
     likesCurrent: 38_421,
     payout: 420,
     status: "earning",
-    eta: "2d left",
+    eta: "2 days left",
   },
   {
     id: "S-2048",
-    title: "Plant care GRWM",
+    title: "Plant get-ready video",
     platform: "Instagram",
     icon: InstagramIcon,
     iconColor: "bg-gradient-to-br from-[#fcb045] to-[#833ab4]",
@@ -97,7 +97,7 @@ const submissions = [
   },
   {
     id: "S-2047",
-    title: "EDM screen recording",
+    title: "Music screen recording",
     platform: "TikTok",
     icon: Music2,
     iconColor: "bg-[#0e0a1f]",
@@ -105,21 +105,21 @@ const submissions = [
     likesCurrent: 0,
     payout: 0,
     status: "review",
-    eta: "Awaiting QA",
+    eta: "Waiting for review",
   },
 ];
 
 const briefs = [
   {
     id: 1,
-    type: "Posting",
+    type: "Post a video",
     title: "Funny pet voiceover",
     platform: "TikTok",
     pay: "$0.04",
     payNote: "per like",
     cap: "$650 max",
     quantity: 24,
-    tag: "Trending",
+    tag: "Popular",
     tagColor: "bg-[#ff4f7d]/10 text-[#ff4f7d]",
     cover:
       "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600&q=80&auto=format&fit=crop",
@@ -127,14 +127,14 @@ const briefs = [
   },
   {
     id: 2,
-    type: "Account mgmt",
-    title: "EDM clip channel — fresh account",
+    type: "Run an account",
+    title: "Music clip channel — new account",
     platform: "TikTok",
     pay: "$240",
     payNote: "per month",
-    cap: "Recurring",
+    cap: "Monthly",
     quantity: 4,
-    tag: "Recurring",
+    tag: "Monthly pay",
     tagColor: "bg-[#7B3FE4]/10 text-[#7B3FE4]",
     cover:
       "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80&auto=format&fit=crop",
@@ -142,14 +142,14 @@ const briefs = [
   },
   {
     id: 3,
-    type: "Posting",
-    title: "Aesthetic GRWM short",
+    type: "Post a video",
+    title: "Get-ready short video",
     platform: "Instagram",
     pay: "$0.05",
     payNote: "per like",
     cap: "$1.2k max",
     quantity: 12,
-    tag: "Best match",
+    tag: "Best for you",
     tagColor: "bg-[#1f9a4d]/10 text-[#1f9a4d]",
     cover:
       "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600&q=80&auto=format&fit=crop",
@@ -157,8 +157,8 @@ const briefs = [
   },
   {
     id: 4,
-    type: "Posting",
-    title: "POV reaction to viral clip",
+    type: "Post a video",
+    title: "Reaction to popular video",
     platform: "TikTok",
     pay: "$0.03",
     payNote: "per like",
@@ -218,18 +218,14 @@ export default function DashboardPage() {
       {/* Greeting + filters */}
       <section className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#8a8a92]">
-            Saturday · 27 Apr
-          </p>
           <h1
-            className="mt-2 text-[clamp(2rem,3.5vw,2.75rem)] font-extrabold leading-[1] tracking-tight text-[#0e0a1f]"
+            className="text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-none tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Welcome back, Lassy 👋
+            Home
           </h1>
           <p className="mt-1.5 text-[14px] text-[#5b5b62]">
-            You have <b className="text-[#0e0a1f]">3 active briefs</b> earning
-            engagement right now. Keep the streak going.
+            Hi Lassy. You have <b className="text-[#0e0a1f]">3 active tasks</b> earning right now.
           </p>
         </div>
 
@@ -238,7 +234,7 @@ export default function DashboardPage() {
             <Filter className="h-3.5 w-3.5" /> Last 30 days
           </button>
           <button className="inline-flex items-center gap-2 rounded-full bg-[#ff7a2a] px-4 py-2 text-[12.5px] font-semibold text-white transition hover:bg-[#ff5b00]">
-            <Sparkles className="h-3.5 w-3.5" /> Find new briefs
+            <Sparkles className="h-3.5 w-3.5" /> Find new tasks
           </button>
         </div>
       </section>
@@ -299,17 +295,17 @@ export default function DashboardPage() {
           <div className="relative grid grid-cols-1 gap-6 md:grid-cols-[1.1fr_1fr]">
             <div className="flex flex-col">
               <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#ff7a2a]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#ffb076]">
-                <Flame className="h-3 w-3" /> Brief of the day
+                <Flame className="h-3 w-3" /> Top task today
               </span>
               <h2
                 className="mt-4 text-[clamp(1.6rem,2.4vw,2rem)] font-extrabold leading-[1.05]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Recreate the &quot;3-second pet pause&quot; trend with your own twist.
+                Make a 3-second pet pause video with your own twist.
               </h2>
               <p className="mt-2 text-[13.5px] leading-relaxed text-white/70">
-                Make it instant, loopable, and weird. Top performers earn{" "}
-                <b className="text-[#ffb076]">$0.05/like</b> with a budget cap of
+                Keep it short, simple, and fun. Top creators earn{" "}
+                <b className="text-[#ffb076]">$0.05 per like</b>, up to
                 <b className="text-[#ffb076]"> $1,400</b>.
               </p>
 
@@ -321,16 +317,16 @@ export default function DashboardPage() {
                   <Heart className="h-3 w-3 text-[#ff7a9c]" /> Pay per like
                 </span>
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-semibold">
-                  <Hourglass className="h-3 w-3 text-[#ffb076]" /> 36h window
+                  <Hourglass className="h-3 w-3 text-[#ffb076]" /> 36 hour deadline
                 </span>
               </div>
 
               <div className="mt-6 flex items-center gap-3">
                 <button className="inline-flex items-center gap-2 rounded-full bg-[#ff7a2a] px-5 py-3 text-[13px] font-bold text-white transition hover:bg-[#ff5b00]">
-                  Accept & start <ChevronRight className="h-4 w-4" />
+                  Start now <ChevronRight className="h-4 w-4" />
                 </button>
                 <button className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-[13px] font-semibold text-white transition hover:bg-white/10">
-                  <Play className="h-3.5 w-3.5" /> Watch examples
+                  <Play className="h-3.5 w-3.5" /> See examples
                 </button>
               </div>
             </div>
@@ -374,14 +370,14 @@ export default function DashboardPage() {
               className="text-[20px] font-extrabold tracking-tight text-[#0e0a1f]"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Available briefs
+              Available tasks
             </h3>
             <p className="text-[12.5px] text-[#5b5b62]">
-              Match score is calculated from your past viral content.
+              The match score shows how well a task fits videos that worked for you before.
             </p>
           </div>
           <div className="flex items-center gap-1 overflow-x-auto rounded-full border border-black/[0.06] bg-white p-1 text-[12px]">
-            {["All", "Posting", "Account mgmt", "Recurring"].map((t, i) => (
+            {["All", "Post a video", "Run an account", "Monthly pay"].map((t, i) => (
               <button
                 key={t}
                 className={`rounded-full px-3 py-1.5 font-semibold transition ${
@@ -446,12 +442,12 @@ export default function DashboardPage() {
                     </p>
                   </div>
                   <span className="rounded-full bg-[#fbf9f7] px-2 py-1 text-[10.5px] font-semibold text-[#3a3a40]">
-                    {b.quantity} slots
+                    {b.quantity} spots
                   </span>
                 </div>
 
                 <button className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0e0a1f] py-2 text-[12px] font-semibold text-white transition hover:bg-[#2c1d57]">
-                  Accept brief <ArrowUpRight className="h-3.5 w-3.5" />
+                  Take task <ArrowUpRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </motion.div>
@@ -467,7 +463,7 @@ export default function DashboardPage() {
               className="text-[16px] font-extrabold tracking-tight text-[#0e0a1f]"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Recent payouts
+              Recent pay
             </h3>
             <a
               href="#"
@@ -480,7 +476,7 @@ export default function DashboardPage() {
           <ul className="divide-y divide-black/[0.05]">
             {[
               {
-                t: "Plant care GRWM",
+                t: "Plant get-ready video",
                 p: "Instagram",
                 amt: "+$300.00",
                 date: "Apr 25",
@@ -494,11 +490,11 @@ export default function DashboardPage() {
                 likes: "61.5k likes",
               },
               {
-                t: "EDM screen recording",
+                t: "Music screen recording",
                 p: "TikTok",
                 amt: "+$240.00",
                 date: "Apr 18",
-                likes: "Account mgmt",
+                likes: "Run an account",
               },
             ].map((r) => (
               <li key={r.t} className="flex items-center gap-4 py-3">
@@ -547,13 +543,13 @@ function EarningsVelocity() {
       <div className="flex items-start justify-between">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a8a92]">
-            Weekly velocity
+            This week
           </p>
           <h3
             className="mt-1 text-[18px] font-extrabold tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Earnings on auto-pilot
+            Your weekly earnings
           </h3>
         </div>
         <span className="grid h-9 w-9 place-items-center rounded-full bg-[#ff7a2a]/10 text-[#ff7a2a]">
@@ -604,7 +600,7 @@ function EarningsVelocity() {
               {Math.round(pct * 100)}%
             </p>
             <p className="mt-1 text-[10.5px] text-[#5b5b62]">
-              <b className="text-[#1f9a4d]">$720</b> banked
+              <b className="text-[#1f9a4d]">$720</b> earned
             </p>
           </div>
 
@@ -621,13 +617,13 @@ function EarningsVelocity() {
           >
             +1,284
           </p>
-          <p className="text-[11px] text-[#5b5b62]">likes across active briefs</p>
+          <p className="text-[11px] text-[#5b5b62]">new likes from your live tasks</p>
 
           <div className="mt-3 space-y-1.5">
             {[
               { t: "Cat Video", v: "+612" },
-              { t: "Plant GRWM", v: "+418" },
-              { t: "POV reaction", v: "+254" },
+              { t: "Plant get-ready", v: "+418" },
+              { t: "Reaction video", v: "+254" },
             ].map((r) => (
               <div key={r.t} className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#ff7a2a]" />
@@ -654,9 +650,9 @@ function EarningsVelocity() {
 function SubmissionPulseLane() {
   const stages = [
     { key: "draft", label: "Draft", icon: CircleDot },
-    { key: "review", label: "QA review", icon: Hourglass },
+    { key: "review", label: "Under review", icon: Hourglass },
     { key: "earning", label: "Earning likes", icon: Heart },
-    { key: "paid", label: "Paid out", icon: CheckCircle2 },
+    { key: "paid", label: "Paid", icon: CheckCircle2 },
   ];
 
   // Each submission gets a stage index 0..3
@@ -671,17 +667,17 @@ function SubmissionPulseLane() {
             className="text-[20px] font-extrabold tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Submission pulse
+            My posts
           </h3>
           <p className="text-[12.5px] text-[#5b5b62]">
-            Track each post from review to payout in one glance.
+            See each post from review to pay in one place.
           </p>
         </div>
         <a
           href="#"
           className="text-[11.5px] font-semibold text-[#7B3FE4] hover:underline"
         >
-          View all submissions
+          View all posts
         </a>
       </div>
 
@@ -690,7 +686,7 @@ function SubmissionPulseLane() {
       <div className="min-w-[720px]">
         {/* Stage header */}
         <div className="grid grid-cols-[260px_1fr_120px] border-b border-black/[0.06] bg-[#fbf9f7] px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8a8a92]">
-          <span>Submission</span>
+          <span>Post</span>
           <div className="grid grid-cols-4 gap-2">
             {stages.map((s) => {
               const Icon = s.icon;
@@ -794,10 +790,10 @@ function SubmissionPulseLane() {
       </div>
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] bg-[#fbf9f7] px-5 py-3 text-[11.5px] text-[#5b5b62]">
           <span className="inline-flex items-center gap-1.5">
-            <Eye className="h-3.5 w-3.5" /> Pulse refreshes every 60 seconds
+            <Eye className="h-3.5 w-3.5" /> Updates every 60 seconds
           </span>
           <button className="inline-flex items-center gap-1 font-semibold text-[#0e0a1f] hover:underline">
-            Compose new submission <ExternalLink className="h-3 w-3" />
+            Add new post <ExternalLink className="h-3 w-3" />
           </button>
         </div>
       </div>
@@ -811,14 +807,14 @@ function SubmissionPulseLane() {
 // ─────────────────────────────────────────────────────────────────────────────
 function BriefMatchHeatmap() {
   const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-  const rows = ["TikTok", "Reels", "Pets", "GRWM"];
+  const rows = ["TikTok", "Reels", "Pets", "Get-ready"];
 
   // Rough match scores 0..1
   const scores: Record<string, number[]> = {
     TikTok: [0.4, 0.6, 0.85, 0.92, 0.78, 0.95, 0.7],
     Reels: [0.3, 0.5, 0.6, 0.55, 0.7, 0.82, 0.9],
     Pets: [0.7, 0.8, 0.65, 0.88, 0.95, 0.92, 0.84],
-    GRWM: [0.2, 0.35, 0.5, 0.42, 0.6, 0.74, 0.66],
+    "Get-ready": [0.2, 0.35, 0.5, 0.42, 0.6, 0.74, 0.66],
   };
 
   const colorFor = (v: number) => {
@@ -840,11 +836,11 @@ function BriefMatchHeatmap() {
             className="mt-1 text-[18px] font-extrabold tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Your viral-fit map
+            What works for you
           </h3>
         </div>
         <span className="rounded-full bg-[#7B3FE4]/10 px-2 py-1 text-[10px] font-bold text-[#7B3FE4]">
-          Last 7d
+          Last 7 days
         </span>
       </div>
 

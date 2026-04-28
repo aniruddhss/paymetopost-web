@@ -27,32 +27,32 @@ const fadeUp: Variants = {
 
 const features = [
   {
-    title: "Curated creator access",
-    body: "Creators are approved before they join, so campaigns reach the right people and every brief stays high quality.",
+    title: "Only approved creators",
+    body: "We approve every creator before they join. This keeps the quality high for every task.",
     bgColor: "bg-[#f3e3ff]", // lavender/purple tint
     ringColor: "ring-[#d8aaff]/40",
   },
   { 
-    title: "Clear briefs, clear payouts",
-    body: "Every campaign shows what to post, how it pays, and what success looks like before you start.",
+    title: "Clear tasks, clear pay",
+    body: "Every task shows what to post, how much you earn, and what we expect before you start.",
     bgColor: "bg-[#eaf5ff]", // soft blue
     ringColor: "ring-[#41abff]/40",
   },
   {
-    title: "Weekly payouts",
-    body: "See estimated earnings up front and get paid on a weekly cycle after performance is verified.",
+    title: "Weekly pay",
+    body: "See how much you can earn before you accept. Get paid every week after we check your post.",
     bgColor: "bg-[#fff0f5]", // soft pink
     ringColor: "ring-[#ff4f7d]/40",
   },
   { 
-    title: "Fraud checks built in",
-    body: "Low-quality submissions and suspicious activity are flagged before payout, helping protect creators and brands.",
+    title: "Built-in safety checks",
+    body: "We catch low-quality and fake posts before payout. This keeps creators and the platform safe.",
     bgColor: "bg-[#f0fdf4]", // soft cyan/green
     ringColor: "ring-[#4ade80]/40",
   },
   { 
-    title: "Insights that help you grow",
-    body: "Track views, engagement, campaign performance, and ROI so you know what to scale next.",
+    title: "Simple stats to grow",
+    body: "See your views, likes, and earnings in one place. Know what works for your audience.",
     bgColor: "bg-[#fff7ec]", // cream/orange (original)
     ringColor: "ring-[#ffd9a0]/40",
   },
@@ -84,7 +84,7 @@ export function WhyChooseUs() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
               <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#7B3FE4] backdrop-blur">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#ff4f7d]" />
-                Live shoot
+                Live task
               </span>
             </div>
 
@@ -119,24 +119,24 @@ export function WhyChooseUs() {
                   </span>
                   <div className="flex-1">
                     <p className="text-[13px] font-semibold text-[#0e0a1f]">
-                      Cat Video Challenge
+                      Cat Video Task
                     </p>
                     <p className="text-[11px] text-[#888]">
-                      Engaging cat content · cute or funny moments
+                      Post a cute or funny cat video
                     </p>
                   </div>
                 </div>
                 <div className="mt-3 flex items-center justify-between border-t border-black/5 pt-2.5 text-[11px]">
                   <div>
                     <p className="text-[#888]">Pay rate</p>
-                    <p className="font-semibold text-[#0e0a1f]">$0.05 / like</p>
+                    <p className="font-semibold text-[#0e0a1f]">$0.05 per like</p>
                   </div>
                   <div>
-                    <p className="text-[#888]">Est. earnings</p>
+                    <p className="text-[#888]">You can earn</p>
                     <p className="font-semibold text-[#0e0a1f]">$50 – $100</p>
                   </div>
                   <div className="rounded-xl bg-[#f6f3ff] px-3 py-1.5">
-                    <p className="text-[#888]">Total</p>
+                    <p className="text-[#888]">Max pay</p>
                     <p className="font-bold text-[#7B3FE4]">$500</p>
                   </div>
                 </div>
@@ -159,13 +159,13 @@ export function WhyChooseUs() {
           <ClipReveal
             as="h2"
             inView
-            text={"Built for control, trust,\nand results"}
+            text={"Simple, safe,\nand clear for everyone"}
             className="mt-6 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           />
           <p className="mt-5 max-w-[560px] text-[15px] leading-relaxed text-[#5b5b62]">
-            A curated creator network with clear campaign rules, stronger quality
-            control, and weekly payouts that are easy to follow.
+            Approved creators only. Clear rules for every task. Weekly pay that
+            is easy to follow.
           </p>
 
           <ul className="mt-8 flex flex-col">

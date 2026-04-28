@@ -33,7 +33,7 @@ export function CtaBanner() {
             <ClipReveal
               as="h2"
               inView
-              text={"Ready to create content\nthat pays weekly?"}
+              text={"Ready to start\nearning every week?"}
               className="text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-white"
               style={{ fontFamily: "var(--font-display)" }}
             />
@@ -44,8 +44,8 @@ export function CtaBanner() {
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
               className="mt-5 max-w-md text-[14px] leading-relaxed text-white/85"
               >
-              Join a curated platform for approved creators, clear briefs, and
-              transparent performance-based payouts in AUD.
+              Join a simple platform for approved creators. Clear paid tasks and
+              weekly pay in AUD.
             </motion.p>
             <motion.a
               initial={{ opacity: 0, y: 20 }}
@@ -55,7 +55,7 @@ export function CtaBanner() {
               href="/signup"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#0e0a1f] px-6 py-3 text-[14px] font-semibold text-white transition hover:bg-black"
               >
-              Apply to Join
+              Sign Up
             </motion.a>
           </div>
 

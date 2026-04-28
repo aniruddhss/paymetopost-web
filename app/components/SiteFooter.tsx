@@ -36,19 +36,19 @@ const columns = [
   {
     title: "For Creators",
     links: [
-      { label: "Apply to Join", href: "/signup" },
-      { label: "Browse Campaigns", href: "/dashboard/briefs" },
-      { label: "Track Earnings", href: "/dashboard/earnings" },
-      { label: "Get Help", href: "/dashboard/help" },
+      { label: "Sign Up", href: "/signup" },
+      { label: "See Tasks", href: "/dashboard/briefs" },
+      { label: "See Earnings", href: "/dashboard/earnings" },
+      { label: "Help", href: "/dashboard/help" },
     ],
   },
   {
-    title: "For Teams",
+    title: "For Admins",
     links: [
       { label: "Admin Dashboard", href: "/admin" },
-      { label: "Analytics", href: "/admin/analytics" },
-      { label: "Submissions", href: "/admin/submissions" },
-      { label: "Trust & Safety", href: "/admin/trust" },
+      { label: "Stats", href: "/admin/analytics" },
+      { label: "Posts to Review", href: "/admin/submissions" },
+      { label: "Safety", href: "/admin/trust" },
     ],
   },
 ];

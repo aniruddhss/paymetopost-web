@@ -27,10 +27,10 @@ const taskCards = [
         <svg viewBox="0 0 24 24" fill="white" className="w-5 h-5"><path d="M18.9 2H22L15 9.5 23.2 22H16.8l-5-6.5L6.1 22H3l7.5-8L2.8 2h6.5l4.5 5.9L18.9 2z"/></svg>
       </div>
     ),
-    title: "Reel Brief",
+    title: "Short Video",
     time: "Open now",
-    desc: "Show the product in your style",
-    tag: "Approved",
+    desc: "Make a short video for the task",
+    tag: "Open",
     isSkeleton: false,
   },
   {
@@ -38,9 +38,9 @@ const taskCards = [
     icon: (
       <div className="h-full w-full rounded-[10px] bg-gradient-to-br from-[#fd8451] to-[#ff5252]" />
     ),
-    title: "UGC Review",
-    time: "Fresh today",
-    desc: "Create a short, natural review",
+    title: "Product Review",
+    time: "New today",
+    desc: "Make a simple review video",
     tag: "High pay",
     isSkeleton: false,
   },
@@ -51,9 +51,9 @@ const taskCards = [
         <svg viewBox="0 0 24 24" fill="white" className="w-5 h-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17.5 19c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5zM6.5 19c-2.5 0-4.5-2-4.5-4.5S4 10 6.5 10c2.5 0 4.5 2 4.5 4.5S9 19 6.5 19zM12 11c-2.5 0-4.5-2-4.5-4.5S9.5 2 12 2s4.5 2 4.5 4.5-2 4.5-4.5 4.5z"/></svg>
       </div>
     ),
-    title: "Story + Link",
+    title: "Post and Earn",
     time: "Live now",
-    desc: "Post, submit the URL, track earnings",
+    desc: "Post the link and get paid",
     tag: "Weekly pay",
     isSkeleton: false,
   }
@@ -85,7 +85,7 @@ export function HowItWorks() {
           <ClipReveal
             as="h2"
             inView
-            text={"A simple path from approval\nto payout"}
+            text={"From sign up to pay\nin three easy steps"}
             className="mt-6 text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold leading-[1] tracking-tighter text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           />
@@ -94,8 +94,8 @@ export function HowItWorks() {
             custom={0}
             className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#5b5b62]"
           >
-            Approved creators choose briefs that fit their audience, post on their own
-            channels, and get paid once results are verified.
+Pick a task you like. Post it on your own account. Get paid every week
+            after we check your post.
           </motion.p>
         </motion.div>
 
@@ -113,9 +113,9 @@ export function HowItWorks() {
               className="text-center text-[26px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Choose a campaign
+              Pick a task
               <br />
-              that fits your audience
+              you like
             </h3>
 
             <div className="relative mt-4 flex w-full flex-col items-center justify-center h-[260px] z-10">
@@ -207,9 +207,9 @@ export function HowItWorks() {
               className="text-center text-[26px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Create content
+              Post on your
               <br />
-              that feels natural
+              own account
             </h3>
 
             <div className="relative mt-4 flex w-full flex-col items-center justify-center h-[260px] z-10">
@@ -273,9 +273,9 @@ export function HowItWorks() {
               className="text-center px-8 text-[26px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Submit your post and
+              Send the post and
               <br />
-              track earnings
+              get paid weekly
             </h3>
 
             <div className="relative w-full h-[260px] flex items-end">
@@ -319,7 +319,7 @@ export function HowItWorks() {
                 >
                    {/* Tooltip */}
                    <div className="absolute bottom-6 bg-white rounded-xl shadow-sm px-4 py-2 border border-black/5 flex flex-col items-center z-20" style={{ boxShadow: '0 8px 30px rgba(0,0,0,0.06)' }}>
-                     <p className="text-[10px] text-[#666] font-medium whitespace-nowrap">Weekly earnings</p>
+                     <p className="text-[10px] text-[#666] font-medium whitespace-nowrap">This week you earned</p>
                      <p className="text-[18px] font-bold text-[#0e0a1f] whitespace-nowrap mt-0.5 tracking-tight">$2,986 AUD</p>
                    </div>
                    
