@@ -368,7 +368,7 @@ export default function DashboardPage() {
 
       {/* Briefs grid */}
       <section>
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h3
               className="text-[20px] font-extrabold tracking-tight text-[#0e0a1f]"
@@ -380,7 +380,7 @@ export default function DashboardPage() {
               Match score is calculated from your past viral content.
             </p>
           </div>
-          <div className="flex items-center gap-1 rounded-full border border-black/[0.06] bg-white p-1 text-[12px]">
+          <div className="flex items-center gap-1 overflow-x-auto rounded-full border border-black/[0.06] bg-white p-1 text-[12px]">
             {["All", "Posting", "Account mgmt", "Recurring"].map((t, i) => (
               <button
                 key={t}
@@ -561,7 +561,7 @@ function EarningsVelocity() {
         </span>
       </div>
 
-      <div className="mt-4 flex items-center gap-5">
+      <div className="mt-4 flex flex-col items-center gap-5 sm:flex-row sm:items-center">
         {/* Ring */}
         <div className="relative h-[170px] w-[170px] shrink-0">
           <svg viewBox="0 0 160 160" className="h-full w-full -rotate-90">
@@ -611,7 +611,7 @@ function EarningsVelocity() {
         </div>
 
         {/* Live likes ticker */}
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 self-stretch sm:self-auto">
           <p className="text-[10px] font-bold uppercase tracking-wider text-[#8a8a92]">
             Live in last hour
           </p>
@@ -686,6 +686,8 @@ function SubmissionPulseLane() {
       </div>
 
       <div className="overflow-hidden rounded-[24px] border border-black/[0.06] bg-white">
+      <div className="overflow-x-auto">
+      <div className="min-w-[720px]">
         {/* Stage header */}
         <div className="grid grid-cols-[260px_1fr_120px] border-b border-black/[0.06] bg-[#fbf9f7] px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8a8a92]">
           <span>Submission</span>
@@ -788,7 +790,9 @@ function SubmissionPulseLane() {
           );
         })}
 
-        <div className="flex items-center justify-between border-t border-black/[0.06] bg-[#fbf9f7] px-5 py-3 text-[11.5px] text-[#5b5b62]">
+      </div>
+      </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] bg-[#fbf9f7] px-5 py-3 text-[11.5px] text-[#5b5b62]">
           <span className="inline-flex items-center gap-1.5">
             <Eye className="h-3.5 w-3.5" /> Pulse refreshes every 60 seconds
           </span>

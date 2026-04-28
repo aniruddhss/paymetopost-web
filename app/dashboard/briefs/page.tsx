@@ -238,6 +238,8 @@ export default function BriefsPage() {
         </section>
       ) : (
         <section className="overflow-hidden rounded-[20px] border border-black/[0.06] bg-white">
+        <div className="overflow-x-auto">
+        <div className="min-w-[720px]">
           <div className="grid grid-cols-[1.4fr_120px_140px_140px_140px] border-b border-black/[0.06] bg-[#fbf9f7] px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8a8a92]">
             <span>Brief</span>
             <span>Type</span>
@@ -284,6 +286,8 @@ export default function BriefsPage() {
               </div>
             );
           })}
+        </div>
+        </div>
         </section>
       )}
 

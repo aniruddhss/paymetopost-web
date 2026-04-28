@@ -198,8 +198,90 @@ export default function AdminBriefs() {
         </button>
       </div>
 
-      {/* Table */}
-      <div className="overflow-hidden rounded-2xl border border-black/[0.07] bg-white">
+      {/* Mobile: stacked cards */}
+      <div className="flex flex-col gap-3 md:hidden">
+        {filtered.map((r) => {
+          const Icon = r.platform === "TikTok" ? Music2 : InstagramIcon;
+          const pct = r.total ? Math.round((r.fill / r.total) * 100) : 0;
+          return (
+            <div
+              key={r.id}
+              className="rounded-2xl border border-black/[0.07] bg-white p-4"
+            >
+              <div className="flex items-start gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#7B3FE4] to-[#ff4f7d] text-white">
+                  <Flame className="h-4 w-4" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <Link
+                    href={`/admin/briefs/${r.id}`}
+                    className="block truncate text-[13.5px] font-bold hover:underline"
+                  >
+                    {r.title}
+                  </Link>
+                  <p className="mt-0.5 inline-flex items-center gap-1 text-[10.5px] text-black/45">
+                    <Icon className="h-2.5 w-2.5" /> {r.platform} · {r.type}
+                  </p>
+                </div>
+                <RowMenu status={r.status} />
+              </div>
+
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <span
+                  className={`inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-bold ${statusStyles[r.status]}`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      r.status === "Live"
+                        ? "animate-pulse bg-[#1f9a4d]"
+                        : r.status === "Paused"
+                        ? "bg-[#ffc15c]"
+                        : "bg-black/35"
+                    }`}
+                  />
+                  {r.status}
+                </span>
+                <span className="text-[11px] text-black/45">{r.postedAt}</span>
+              </div>
+
+              <div className="mt-3 grid grid-cols-3 gap-3 border-t border-black/[0.05] pt-3 text-[11px]">
+                <div>
+                  <p className="text-[9.5px] font-bold uppercase tracking-wider text-black/40">
+                    Slots
+                  </p>
+                  <p className="mt-0.5 font-semibold text-ink">
+                    {r.fill}/{r.total}
+                  </p>
+                  <div className="mt-1 h-1 overflow-hidden rounded-full bg-black/[0.08]">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#ffb076] to-[#7B3FE4]"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                </div>
+                <div>
+                  <p className="text-[9.5px] font-bold uppercase tracking-wider text-black/40">
+                    Spent
+                  </p>
+                  <p className="mt-0.5 font-semibold text-ink">
+                    ${r.spent}
+                    <span className="text-black/45"> / ${r.budget}</span>
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[9.5px] font-bold uppercase tracking-wider text-black/40">
+                    CPL
+                  </p>
+                  <p className="mt-0.5 font-semibold text-[#0070cc]">{r.cpl}</p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Desktop: table */}
+      <div className="hidden overflow-hidden rounded-2xl border border-black/[0.07] bg-white md:block">
         <div className="overflow-x-auto">
           <div className="min-w-[840px]">
             <div className="grid grid-cols-[1.5fr_120px_120px_140px_140px_120px_60px] border-b border-black/[0.07] px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-black/45">

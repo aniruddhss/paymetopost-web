@@ -75,7 +75,7 @@ export default function HelpPage() {
   return (
     <div className="flex flex-col gap-8">
       {/* Hero search */}
-      <section className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#fff1e8] via-[#ffe0cf] to-[#fce6ec] p-10">
+      <section className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#fff1e8] via-[#ffe0cf] to-[#fce6ec] p-6 sm:p-8 md:p-10">
         <div className="pointer-events-none absolute -top-20 right-10 h-60 w-60 rounded-full bg-[#ff7a2a]/30 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-10 h-60 w-60 rounded-full bg-[#7B3FE4]/20 blur-3xl" />
         <div className="relative max-w-2xl">
@@ -98,9 +98,9 @@ export default function HelpPage() {
             <input
               type="text"
               placeholder="Try ‘how do likes turn into dollars’"
-              className="h-14 w-full rounded-full border border-black/[0.06] bg-white pl-14 pr-32 text-[14px] outline-none transition focus:border-[#7B3FE4]/30 focus:ring-2 focus:ring-[#7B3FE4]/10"
+              className="h-14 w-full rounded-full border border-black/[0.06] bg-white pl-14 pr-24 text-[14px] outline-none transition focus:border-[#7B3FE4]/30 focus:ring-2 focus:ring-[#7B3FE4]/10 sm:pr-32"
             />
-            <button className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-[#0e0a1f] px-5 py-2.5 text-[12.5px] font-bold text-white">
+            <button className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-[#0e0a1f] px-3 py-2 text-[11.5px] font-bold text-white sm:px-5 sm:py-2.5 sm:text-[12.5px]">
               Search
             </button>
           </div>
