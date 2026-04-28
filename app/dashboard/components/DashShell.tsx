@@ -155,12 +155,14 @@ function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
       <div className="mt-auto pt-6">
         <div className="rounded-2xl bg-gradient-to-br from-[#0e0a1f] to-[#2c1d57] p-4 text-white">
           <p className="text-[12px] font-bold uppercase tracking-wider text-[#b3a4ff]">
-            Tip
+            Beta Bonus 
           </p>
           <p className="mt-1 text-[12.5px] leading-snug">
             Post within{" "}
-            <span className="font-bold text-[#ffb076]">12 hours</span> to earn
-            extra pay.
+            <span className="font-bold text-[#ffb076]">12 hours</span> of going
+            live to unlock a{" "}
+            <span className="font-bold text-[#ffb076]">1.5x bonus</span> on your
+            earnings.
           </p>
         </div>
         <button className="mt-3 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-medium text-[#5b5b62] transition hover:bg-black/[0.04]">
