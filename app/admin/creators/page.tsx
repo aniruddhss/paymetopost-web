@@ -532,20 +532,21 @@ export default function AdminCreators() {
                     <td className="px-4 py-3.5 font-semibold">{c.followers}</td>
                     <td className="px-4 py-3.5">
                       <span
-                        className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-extrabold ${tierStyles[c.tier]}`}
+                        className={`inline-grid h-7 w-7 place-items-center rounded-full text-[12px] font-extrabold ${tierStyles[c.tier]}`}
+                        aria-label={`Tier ${c.tier}`}
                       >
-                        Tier {c.tier}
+                        {c.tier}
                       </span>
                     </td>
                     <td className="px-4 py-3.5">
-                      <div className="flex items-baseline gap-1.5">
+                      <div className="flex items-baseline gap-1.5 whitespace-nowrap">
                         <span className="font-semibold text-ink">
                           {c.completed}
                         </span>
                         <span className="text-[10.5px] text-black/45">done</span>
-                        {c.type === "invited" && (
-                          <span className="ml-1 text-[10.5px] text-[#5e2bbd]">
-                            · {c.assigned} assigned
+                        {c.type === "invited" && c.assigned > 0 && (
+                          <span className="ml-1 rounded-full bg-[#7B3FE4]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#5e2bbd]">
+                            +{c.assigned}
                           </span>
                         )}
                       </div>
@@ -559,22 +560,22 @@ export default function AdminCreators() {
                         {s.label}
                       </span>
                     </td>
-                    <td className="px-4 py-3.5 text-[11.5px] text-black/55">
+                    <td className="px-4 py-3.5 text-[11.5px] text-black/55 whitespace-nowrap">
                       {c.joinedAt}
                     </td>
                     <td className="px-4 py-3.5">
-                      <div className="flex items-center justify-end gap-1.5">
+                      <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
                         {c.type === "invited" && c.status === "pending" ? (
                           <button className="rounded-full bg-[#7B3FE4] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#5e2bbd]">
                             Resend
                           </button>
                         ) : c.type === "invited" ? (
                           <button className="rounded-full bg-[#7B3FE4]/10 px-3 py-1.5 text-[11px] font-bold text-[#5e2bbd] transition hover:bg-[#7B3FE4]/20">
-                            Assign brief
+                            Assign
                           </button>
                         ) : (
                           <button className="rounded-full bg-black/[0.06] px-3 py-1.5 text-[11px] font-semibold text-ink transition hover:bg-black/[0.1]">
-                            Invite to brief
+                            Invite
                           </button>
                         )}
                         <button

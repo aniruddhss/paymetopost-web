@@ -224,13 +224,13 @@ export default function AdminAnalytics() {
               </span>
             </div>
           </div>
-          <div className="flex h-56 items-end gap-3">
+          <div className="flex h-56 gap-3">
             {series.map((s) => {
               const h = (s.spend / maxSpend) * 100;
               const ph = (s.posts / 50) * 100;
               return (
                 <div key={s.d} className="flex flex-1 flex-col items-center gap-1.5">
-                  <div className="relative flex h-full w-full items-end gap-1">
+                  <div className="relative flex w-full flex-1 items-end gap-1">
                     <div
                       className="flex-1 rounded-t-md bg-gradient-to-t from-[#7B3FE4] to-[#a37bff] transition-all hover:opacity-90"
                       style={{ height: `${h}%` }}

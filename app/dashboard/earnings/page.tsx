@@ -151,7 +151,7 @@ export default function EarningsPage() {
       </section>
 
       {/* Earnings chart */}
-      <section className="rounded-[24px] border border-black/[0.06] bg-white p-6">
+      <section className="rounded-[24px] border border-black/[0.06] bg-white p-6 pb-8">
         <div className="mb-5 flex items-end justify-between">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a8a92]">
@@ -174,7 +174,7 @@ export default function EarningsPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-6 items-end gap-3 h-[220px]">
+        <div className="grid grid-cols-6 items-end gap-3 h-[240px] pb-2">
           {months.map((m, i) => {
             const total = m.posting + m.mgmt;
             const hPosting = (m.posting / max) * 200;
