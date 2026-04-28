@@ -42,17 +42,17 @@ export function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-            className="inline-flex items-center gap-3 rounded-full bg-white/60 px-2 py-1.5 pr-5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#0e0a1f] ring-1 ring-black/5 backdrop-blur-sm"
+            className="inline-flex items-center gap-3 rounded-full bg-white/70 px-3 py-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#0e0a1f] ring-1 ring-black/5 backdrop-blur-sm"
           >
             <span className="rounded-full bg-[#41abff] px-3 py-1 text-[10px] text-white shadow-sm">
-              TASKS
+              CURATED NETWORK
             </span>
-            FIND YOUR TASKS THAT SUITS YOU
+            APPROVED CREATORS / WEEKLY PAYOUTS
           </motion.span>
 
           <ClipReveal
             as="h1"
-            text={"Turn Your Creativity\nInto Income Instantly"}
+            text={"Create content\nthat earns weekly"}
             delay={0.25}
             stagger={0.14}
             duration={1}
@@ -66,8 +66,8 @@ export function Hero() {
             custom={0}
             className="mt-6 max-w-[620px] text-[15px] leading-relaxed text-[#4b4b52] md:text-[17px]"
           >
-            A modern, intelligent platform built for creators who want clear tasks, fast
-            payouts, and personalized earnings — all in one simple dashboard.
+            Paymetopost matches approved creators with performance-based campaigns,
+            tracks real results, and pays out weekly.
           </motion.p>
 
           <motion.div
@@ -75,11 +75,11 @@ export function Hero() {
             custom={1}
             className="mt-8 flex w-full max-w-[480px] flex-col items-center justify-center gap-4 px-4 sm:flex-row"
           >
-            <a href="/login" className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#7056fe] px-8 py-4 text-[15px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(112,86,254,0.55)] transition hover:scale-[1.02]">
-              Start Earning Now
+            <a href="/signup" className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#7056fe] px-8 py-4 text-[15px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(112,86,254,0.55)] transition hover:scale-[1.02]">
+              Apply to Join
             </a>
             <a href="/dashboard/briefs" className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border-2 border-transparent bg-white px-8 py-4 text-[15px] font-semibold text-[#0e0a1f] shadow-sm transition hover:bg-[#fafafa] hover:scale-[1.02]">
-              Explore Tasks
+              View Campaigns
             </a>
           </motion.div>
         </motion.div>

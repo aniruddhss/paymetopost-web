@@ -33,25 +33,25 @@ export function AboutUs() {
           <ClipReveal
             as="h2"
             inView
-            text={"Discover the Vision\nBehind Our Modern Social\nMedia Platform"}
+            text={"A managed network\nfor content that performs"}
             className="mt-6 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           />
           <p className="mt-6 max-w-[520px] text-[15px] leading-relaxed text-[#5b5b62]">
-            We&rsquo;re building more than just another social network. Our platform is
-            designed to empower people to share their stories, build communities, and
-            discover content that truly matters to them.
+            Paymetopost connects approved creators with campaigns on TikTok
+            and Instagram. You post on your own channels, and your earnings are tied to
+            real views and engagement.
           </p>
           <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-[#5b5b62]">
-            With cutting-edge technology, strong privacy practices, and a user-first
-            approach, we aim to create a welcoming digital environment where everyone
-            feels seen, heard, and valued.
+            Brands and admins stay in control with clear briefs, approval checks, fraud
+            review, and weekly payouts. It is a simple system for creators and a
+            reliable one for teams.
           </p>
           <a
-            href="#story"
+            href="#how"
             className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[#7B3FE4] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(123,63,228,0.6)] transition hover:bg-[#6a30d1]"
           >
-            Read Our Story
+            See How It Works
             <ArrowRight className="h-4 w-4" />
           </a>
         </motion.div>
@@ -68,8 +68,8 @@ export function AboutUs() {
         >
           <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] shadow-[0_30px_60px_-30px_rgba(20,12,8,0.35)]">
             <img
-              src="https://images.unsplash.com/photo-1493612276216-ee3925520721?w=900&q=70&auto=format&fit=crop"
-              alt="Creator filming social content with phone and ring light"
+              src="/influencer (4).jpg"
+              alt="Creator filming short-form content with a phone and ring light"
               className="h-full w-full object-cover"
               loading="lazy"
             />

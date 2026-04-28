@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { useState } from "react";
 import { ClipReveal } from "./AnimatedText";
+import { ChevronDown } from "lucide-react";
 
 const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
@@ -26,13 +27,35 @@ const fadeUp: Variants = {
 
 const features = [
   {
-    title: "Why Creators Choose Us",
-    body: "A smarter, faster, and more transparent earning platform designed to match creators with the right tasks, real opportunities, and clear earning potential.",
+    title: "Curated creator access",
+    body: "Creators are approved before they join, so campaigns reach the right people and every brief stays high quality.",
+    bgColor: "bg-[#f3e3ff]", // lavender/purple tint
+    ringColor: "ring-[#d8aaff]/40",
   },
-  { title: "Built For Real Creators" },
-  { title: "Smarter Tools. Better Earnings." },
-  { title: "Your Success, Simplified" },
-  { title: "A Platform That Works" },
+  { 
+    title: "Clear briefs, clear payouts",
+    body: "Every campaign shows what to post, how it pays, and what success looks like before you start.",
+    bgColor: "bg-[#eaf5ff]", // soft blue
+    ringColor: "ring-[#41abff]/40",
+  },
+  {
+    title: "Weekly payouts",
+    body: "See estimated earnings up front and get paid on a weekly cycle after performance is verified.",
+    bgColor: "bg-[#fff0f5]", // soft pink
+    ringColor: "ring-[#ff4f7d]/40",
+  },
+  { 
+    title: "Fraud checks built in",
+    body: "Low-quality submissions and suspicious activity are flagged before payout, helping protect creators and brands.",
+    bgColor: "bg-[#f0fdf4]", // soft cyan/green
+    ringColor: "ring-[#4ade80]/40",
+  },
+  { 
+    title: "Insights that help you grow",
+    body: "Track views, engagement, campaign performance, and ROI so you know what to scale next.",
+    bgColor: "bg-[#fff7ec]", // cream/orange (original)
+    ringColor: "ring-[#ffd9a0]/40",
+  },
 ];
 
 export function WhyChooseUs() {
@@ -53,7 +76,7 @@ export function WhyChooseUs() {
             {/* Tall main image — creator filming a social video */}
             <div className="relative col-span-1 row-span-2 overflow-hidden rounded-[28px] aspect-[3/5] shadow-[0_30px_60px_-30px_rgba(20,12,8,0.35)]">
               <img
-                src="https://images.unsplash.com/photo-1556745757-8d76bdb6984b?w=900&q=70&auto=format&fit=crop"
+                src="/influencer (1).jpg"
                 alt="Creator filming a social video on phone"
                 className="h-full w-full object-cover"
                 loading="lazy"
@@ -68,7 +91,7 @@ export function WhyChooseUs() {
             {/* Top right — ring light / setup */}
             <div className="relative overflow-hidden rounded-[24px] aspect-square shadow-[0_22px_40px_-26px_rgba(20,12,8,0.3)]">
               <img
-                src="https://images.unsplash.com/photo-1601933470928-c1d6f3a5c0d6?w=700&q=70&auto=format&fit=crop"
+                src="/influencer (2).jpg"
                 alt="Phone, ring light and creator gear"
                 className="h-full w-full object-cover"
                 loading="lazy"
@@ -79,7 +102,7 @@ export function WhyChooseUs() {
             {/* Bottom right — content review on laptop */}
             <div className="relative overflow-hidden rounded-[24px] aspect-square shadow-[0_22px_40px_-26px_rgba(20,12,8,0.3)]">
               <img
-                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=70&auto=format&fit=crop"
+                src="/influencer (3).jpg"
                 alt="Creators collaborating on content"
                 className="h-full w-full object-cover"
                 loading="lazy"
@@ -136,10 +159,14 @@ export function WhyChooseUs() {
           <ClipReveal
             as="h2"
             inView
-            text={"What Makes Us Better"}
+            text={"Built for control, trust,\nand results"}
             className="mt-6 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           />
+          <p className="mt-5 max-w-[560px] text-[15px] leading-relaxed text-[#5b5b62]">
+            A curated creator network with clear campaign rules, stronger quality
+            control, and weekly payouts that are easy to follow.
+          </p>
 
           <ul className="mt-8 flex flex-col">
             {features.map((f, i) => {
@@ -148,22 +175,36 @@ export function WhyChooseUs() {
                 <li
                   key={f.title}
                   onClick={() => setActive(i)}
-                  className="cursor-pointer border-b border-black/10 py-4 transition"
+                  className={`cursor-pointer border-b border-black/10 transition-colors duration-200 ${
+                    isActive ? `${f.bgColor} rounded-2xl ring-1 ${f.ringColor} mt-2 mb-2 p-5 border-b-0` : "py-4 hover:bg-black/[0.02] px-2 rounded-xl border-b border-transparent"
+                  }`}
                 >
-                  {isActive && f.body ? (
-                    <div className="rounded-2xl bg-[#fff7ec] p-5 ring-1 ring-[#ffd9a0]/40">
-                      <p className="text-[15px] font-bold text-[#0e0a1f]">
-                        {f.title}
-                      </p>
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-[#5b5b62]">
-                        {f.body}
-                      </p>
-                    </div>
-                  ) : (
-                    <p className="text-[17px] font-medium text-[#0e0a1f]">
+                  <div className="flex items-center justify-between">
+                    <p className={`font-bold transition-all duration-200 ${isActive ? "text-[15px] text-[#0e0a1f]" : "text-[17px] text-[#0e0a1f] font-medium"}`}>
                       {f.title}
                     </p>
-                  )}
+                    <motion.div
+                      animate={{ rotate: isActive ? 180 : 0 }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                    >
+                      <ChevronDown className="h-5 w-5 text-gray-400" />
+                    </motion.div>
+                  </div>
+                  <AnimatePresence initial={false}>
+                    {isActive && f.body && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: "easeInOut" }}
+                        className="overflow-hidden"
+                      >
+                        <p className="mt-2.5 text-[14px] leading-relaxed text-[#5b5b62]">
+                          {f.body}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </li>
               );
             })}
