@@ -27,10 +27,10 @@ const taskCards = [
         <svg viewBox="0 0 24 24" fill="white" className="w-5 h-5"><path d="M18.9 2H22L15 9.5 23.2 22H16.8l-5-6.5L6.1 22H3l7.5-8L2.8 2h6.5l4.5 5.9L18.9 2z"/></svg>
       </div>
     ),
-    title: "Twitter Post",
-    time: "4 hours Old",
-    desc: "Promote new aesthetic",
-    tag: "Trending",
+    title: "Reel Brief",
+    time: "Open now",
+    desc: "Show the product in your style",
+    tag: "Approved",
     isSkeleton: false,
   },
   {
@@ -38,10 +38,10 @@ const taskCards = [
     icon: (
       <div className="h-full w-full rounded-[10px] bg-gradient-to-br from-[#fd8451] to-[#ff5252]" />
     ),
-    title: "Cat Video Challenge",
-    time: "2 days Old",
-    desc: "Create engaging cat content",
-    tag: "Best Match",
+    title: "UGC Review",
+    time: "Fresh today",
+    desc: "Create a short, natural review",
+    tag: "High pay",
     isSkeleton: false,
   },
   {
@@ -51,10 +51,10 @@ const taskCards = [
         <svg viewBox="0 0 24 24" fill="white" className="w-5 h-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17.5 19c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5zM6.5 19c-2.5 0-4.5-2-4.5-4.5S4 10 6.5 10c2.5 0 4.5 2 4.5 4.5S9 19 6.5 19zM12 11c-2.5 0-4.5-2-4.5-4.5S9.5 2 12 2s4.5 2 4.5 4.5-2 4.5-4.5 4.5z"/></svg>
       </div>
     ),
-    title: "Vlog Reaction",
-    time: "Just now",
-    desc: "Record a quick reaction",
-    tag: "High Pay",
+    title: "Story + Link",
+    time: "Live now",
+    desc: "Post, submit the URL, track earnings",
+    tag: "Weekly pay",
     isSkeleton: false,
   }
 ];
@@ -85,10 +85,18 @@ export function HowItWorks() {
           <ClipReveal
             as="h2"
             inView
-            text={"Earn Faster With a System\nThat Works For You"}
+            text={"A simple path from approval\nto payout"}
             className="mt-6 text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold leading-[1] tracking-tighter text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           />
+          <motion.p
+            variants={fadeUp}
+            custom={0}
+            className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#5b5b62]"
+          >
+            Approved creators choose briefs that fit their audience, post on their own
+            channels, and get paid once results are verified.
+          </motion.p>
         </motion.div>
 
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -105,9 +113,9 @@ export function HowItWorks() {
               className="text-center text-[26px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Pick your tasks that
+              Choose a campaign
               <br />
-              suits you
+              that fits your audience
             </h3>
 
             <div className="relative mt-4 flex w-full flex-col items-center justify-center h-[260px] z-10">
@@ -199,9 +207,9 @@ export function HowItWorks() {
               className="text-center text-[26px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Create Content That
+              Create content
               <br />
-              Captivates and Converts
+              that feels natural
             </h3>
 
             <div className="relative mt-4 flex w-full flex-col items-center justify-center h-[260px] z-10">
@@ -265,9 +273,9 @@ export function HowItWorks() {
               className="text-center px-8 text-[26px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Submit and track your
+              Submit your post and
               <br />
-              earnings instantly
+              track earnings
             </h3>
 
             <div className="relative w-full h-[260px] flex items-end">
@@ -311,8 +319,8 @@ export function HowItWorks() {
                 >
                    {/* Tooltip */}
                    <div className="absolute bottom-6 bg-white rounded-xl shadow-sm px-4 py-2 border border-black/5 flex flex-col items-center z-20" style={{ boxShadow: '0 8px 30px rgba(0,0,0,0.06)' }}>
-                      <p className="text-[10px] text-[#666] font-medium whitespace-nowrap">Your Earnings</p>
-                      <p className="text-[18px] font-bold text-[#0e0a1f] whitespace-nowrap mt-0.5 tracking-tight">$2,986.000</p>
+                     <p className="text-[10px] text-[#666] font-medium whitespace-nowrap">Weekly earnings</p>
+                     <p className="text-[18px] font-bold text-[#0e0a1f] whitespace-nowrap mt-0.5 tracking-tight">$2,986 AUD</p>
                    </div>
                    
                    {/* Vertical Line */}

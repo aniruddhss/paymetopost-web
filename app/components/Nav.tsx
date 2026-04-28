@@ -55,13 +55,13 @@ export function Nav() {
             href="/login"
             className="hidden sm:inline-flex items-center rounded-full px-4 py-2.5 text-[14px] font-semibold text-[#0e0a1f] transition hover:text-[#7056fe]"
           >
-            Sign in
+            Log in
           </a>
           <a
             href="/signup"
             className="hidden sm:inline-flex items-center rounded-full bg-[#7056fe] px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_22px_-10px_rgba(112,86,254,0.6)] transition hover:bg-[#5e44f0]"
           >
-            Get started
+            Apply Now
           </a>
           <button
             aria-label="Toggle menu"
@@ -96,14 +96,14 @@ export function Nav() {
                 onClick={() => setOpen(false)}
                 className="inline-flex w-full items-center justify-center rounded-full border border-[#1a1a1c]/15 px-4 py-2.5 text-[14px] font-semibold text-[#0e0a1f]"
               >
-                Sign in
+                Log in
               </a>
               <a
                 href="/signup"
                 onClick={() => setOpen(false)}
                 className="inline-flex w-full items-center justify-center rounded-full bg-[#7056fe] px-4 py-2.5 text-[14px] font-semibold text-white"
               >
-                Get started
+                Apply Now
               </a>
             </li>
           </ul>
