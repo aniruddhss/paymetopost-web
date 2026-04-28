@@ -415,6 +415,23 @@ export function AuthForm({ mode }: { mode: Mode }) {
               </>
             )}
           </p>
+
+          {/* Admin shortcut */}
+          <div className="mt-5 flex items-center gap-3">
+            <span className="h-px flex-1 bg-black/[0.08]" />
+            <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#8a8a92]">
+              Internal
+            </span>
+            <span className="h-px flex-1 bg-black/[0.08]" />
+          </div>
+          <Link
+            href="/admin"
+            className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#7B3FE4]/30 bg-[#7B3FE4]/[0.06] text-[13px] font-bold text-[#7B3FE4] transition hover:bg-[#7B3FE4]/[0.12]"
+          >
+            <ShieldCheck className="h-4 w-4" />
+            Open admin panel
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </motion.div>
       </main>
     </div>

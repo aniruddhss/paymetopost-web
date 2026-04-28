@@ -196,7 +196,7 @@ export default function AdminSubmissions() {
             );
           })}
         </div>
-        <div className="ml-auto inline-flex items-center gap-2 rounded-full border border-black/10 bg-[#f8f6f4] px-3 py-1.5 text-[11.5px] text-black/55">
+        <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-[#f8f6f4] px-3 py-1.5 text-[11.5px] text-black/55 sm:ml-auto">
           <Clock className="h-3.5 w-3.5" />
           Avg review time: <span className="font-bold text-ink">4m 12s</span>
         </div>
@@ -206,7 +206,7 @@ export default function AdminSubmissions() {
       <div className="grid gap-5 lg:grid-cols-[400px_1fr]">
         {/* Queue list */}
         <div
-          className="flex max-h-[720px] flex-col gap-2 overflow-y-auto rounded-2xl border border-black/[0.07] bg-white p-3">
+          className="flex max-h-[480px] flex-col gap-2 overflow-y-auto rounded-2xl border border-black/[0.07] bg-white p-3 lg:max-h-[720px]">
           {filtered.length === 0 && (
             <p className="px-3 py-8 text-center text-[12px] text-black/45">
               Nothing here. Take a break ☕

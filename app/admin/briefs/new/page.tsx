@@ -165,7 +165,7 @@ export default function NewBriefPage() {
             direct.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setShowPreview(true)}
             className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.04] px-4 py-2 text-[12.5px] font-semibold text-ink transition hover:bg-black/[0.08]"

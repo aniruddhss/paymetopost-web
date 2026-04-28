@@ -238,7 +238,7 @@ export default function AdminTrust() {
             Detect fraud, enforce policy, and protect creators & brands.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-2 text-[12px] font-semibold text-black/70 transition hover:bg-black/[0.04]">
             <ScanSearch className="h-3.5 w-3.5" /> Run audit scan
           </button>
@@ -316,7 +316,7 @@ export default function AdminTrust() {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-1 rounded-full border border-black/10 bg-[#f8f6f4] p-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-full border border-black/10 bg-[#f8f6f4] p-1">
             {(["all", "high", "med", "low"] as const).map((t) => (
               <button
                 key={t}

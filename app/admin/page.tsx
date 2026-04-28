@@ -159,7 +159,7 @@ export default function AdminOverview() {
   return (
     <div className="flex flex-col gap-6">
       {/* Hero greeting */}
-      <section className="admin-hero-card relative overflow-hidden rounded-[28px] border border-black/[0.07] bg-gradient-to-br from-[#fff4ee] via-[#fdf1fa] to-[#f0ecff] p-7 md:p-9">
+      <section className="admin-hero-card relative overflow-hidden rounded-[24px] border border-black/[0.07] bg-gradient-to-br from-[#fff4ee] via-[#fdf1fa] to-[#f0ecff] p-5 sm:rounded-[28px] sm:p-7 md:p-9">
         <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#7B3FE4]/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-12 h-72 w-72 rounded-full bg-[#b07bff]/20 blur-3xl" />
 
@@ -198,7 +198,7 @@ export default function AdminOverview() {
           </div>
 
           {/* Heartbeat clock — custom UI */}
-          <div className="relative grid h-44 w-44 place-items-center rounded-full border border-black/10 bg-black/[0.03]">
+          <div className="relative mx-auto hidden h-36 w-36 place-items-center rounded-full border border-black/10 bg-black/[0.03] sm:grid sm:h-44 sm:w-44">
             <div className="absolute inset-3 rounded-full border border-dashed border-black/10" />
             {[...Array(12)].map((_, i) => (
               <span
@@ -267,7 +267,7 @@ export default function AdminOverview() {
       {/* Body grid */}
       <section className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
         {/* Live briefs */}
-        <div className="rounded-2xl border border-black/[0.07] bg-white p-5">
+        <div className="min-w-0 rounded-2xl border border-black/[0.07] bg-white p-4 sm:p-5">
           <div className="mb-4 flex items-center gap-2">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#7B3FE4]/10 text-[#7B3FE4]">
               <Megaphone className="h-4 w-4" />
@@ -281,9 +281,70 @@ export default function AdminOverview() {
             </Link>
           </div>
 
-          <div className="overflow-x-auto">
-            <div className="flex min-w-[620px] flex-col">
-              <div className="grid grid-cols-[1.4fr_120px_120px_120px_60px] border-b border-black/[0.07] pb-2 text-[10.5px] font-bold uppercase tracking-[0.14em] text-black/40">
+          {/* Mobile: stacked cards */}
+          <div className="flex flex-col gap-3 md:hidden">
+            {liveBriefs.map((b) => {
+              const pct = Math.round((b.fill / b.total) * 100);
+              const spentPct = Math.round((b.spent / b.budget) * 100);
+              return (
+                <Link
+                  key={b.id}
+                  href={`/admin/briefs/${b.id}`}
+                  className="block rounded-xl border border-black/[0.06] bg-[#fbf9f7] p-3 transition hover:bg-[#f3eef0]"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-[13px] font-semibold">{b.title}</p>
+                      <span
+                        className={`mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${b.badgeColor}`}
+                      >
+                        <Flame className="h-2.5 w-2.5" /> {b.badge}
+                      </span>
+                    </div>
+                    <span className="shrink-0 text-[11.5px] font-semibold text-[#0070cc]">
+                      {b.cpl}
+                    </span>
+                  </div>
+                  <div className="mt-3 grid grid-cols-2 gap-3">
+                    <div>
+                      <p className="text-[10px] uppercase tracking-wider text-black/45">
+                        Slots
+                      </p>
+                      <p className="mt-0.5 text-[12px] font-semibold">
+                        {b.fill}/{b.total}
+                      </p>
+                      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.08]">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#ffb076] to-[#7B3FE4]"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase tracking-wider text-black/45">
+                        Spent
+                      </p>
+                      <p className="mt-0.5 text-[12px] font-semibold text-ink">
+                        ${b.spent}{" "}
+                        <span className="text-black/45">/ ${b.budget}</span>
+                      </p>
+                      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.08]">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#9bdc63] to-[#1f9a4d]"
+                          style={{ width: `${spentPct}%` }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* md+: table layout */}
+          <div className="hidden md:block">
+            <div className="flex flex-col">
+              <div className="grid grid-cols-[1.4fr_110px_130px_90px_44px] gap-2 border-b border-black/[0.07] pb-2 text-[10.5px] font-bold uppercase tracking-[0.14em] text-black/40">
                 <span>Brief</span>
                 <span>Slots</span>
                 <span>Spent</span>
@@ -296,17 +357,17 @@ export default function AdminOverview() {
                 return (
                   <div
                     key={b.id}
-                    className="grid grid-cols-[1.4fr_120px_120px_120px_60px] items-center gap-2 border-b border-black/[0.06] py-3 last:border-b-0"
+                    className="grid grid-cols-[1.4fr_110px_130px_90px_44px] items-center gap-2 border-b border-black/[0.06] py-3 last:border-b-0"
                   >
-                    <div>
-                      <p className="text-[13px] font-semibold">{b.title}</p>
+                    <div className="min-w-0">
+                      <p className="truncate text-[13px] font-semibold">{b.title}</p>
                       <span
                         className={`mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${b.badgeColor}`}
                       >
                         <Flame className="h-2.5 w-2.5" /> {b.badge}
                       </span>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-[12px] font-semibold">
                         {b.fill}/{b.total}
                       </p>
@@ -317,8 +378,8 @@ export default function AdminOverview() {
                         />
                       </div>
                     </div>
-                    <div>
-                      <p className="text-[12px] font-semibold text-ink">
+                    <div className="min-w-0">
+                      <p className="truncate text-[12px] font-semibold text-ink">
                         ${b.spent}{" "}
                         <span className="text-black/45">/ ${b.budget}</span>
                       </p>
@@ -329,7 +390,7 @@ export default function AdminOverview() {
                         />
                       </div>
                     </div>
-                    <span className="text-[12px] font-semibold text-[#0070cc]">
+                    <span className="truncate text-[12px] font-semibold text-[#0070cc]">
                       {b.cpl}
                     </span>
                     <Link
@@ -347,7 +408,7 @@ export default function AdminOverview() {
         </div>
 
         {/* Review queue mini */}
-        <div className="rounded-2xl border border-black/[0.07] bg-white p-5">
+        <div className="min-w-0 rounded-2xl border border-black/[0.07] bg-white p-4 sm:p-5">
           <div className="mb-4 flex items-center gap-2">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#7B3FE4]/15 text-[#7B3FE4]">
               <ClipboardCheck className="h-4 w-4" />

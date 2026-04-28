@@ -434,7 +434,8 @@ function BillingPanel({
       </Card>
 
       <Card title="Invoices" desc="Last 12 months">
-        <div className="overflow-hidden rounded-xl border border-black/[0.06]">
+        <div className="overflow-x-auto rounded-xl border border-black/[0.06]">
+          <div className="min-w-[440px]">
           {invoices.map((inv, i) => (
             <div
               key={inv.id}
@@ -450,6 +451,7 @@ function BillingPanel({
               </button>
             </div>
           ))}
+          </div>
         </div>
       </Card>
     </>
@@ -473,8 +475,8 @@ function TeamPanel({
         desc="4 of 10 seats used on the Studio plan."
         icon={Users}
       >
-        <div className="mb-4 flex items-center gap-2">
-          <div className="relative flex-1">
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          <div className="relative w-full min-w-[200px] flex-1 sm:w-auto">
             <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-black/40" />
             <input
               className={`${inputCls} pl-9`}
@@ -491,7 +493,8 @@ function TeamPanel({
           </button>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-black/[0.06]">
+        <div className="overflow-x-auto rounded-xl border border-black/[0.06]">
+          <div className="min-w-[560px]">
           {team.map((m, i) => (
             <div
               key={m.email}
@@ -522,6 +525,7 @@ function TeamPanel({
               </button>
             </div>
           ))}
+          </div>
         </div>
       </Card>
     </>
@@ -755,7 +759,8 @@ function IntegrationsPanel({
       </Card>
 
       <Card title="Webhooks" desc="POST events to your endpoints." icon={Webhook}>
-        <div className="overflow-hidden rounded-xl border border-black/[0.06]">
+        <div className="overflow-x-auto rounded-xl border border-black/[0.06]">
+          <div className="min-w-[560px]">
           {[
             {
               url: "https://api.bassline.studio/hooks/submissions",
@@ -794,6 +799,7 @@ function IntegrationsPanel({
               </span>
             </div>
           ))}
+          </div>
         </div>
         <button className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#7B3FE4] hover:underline">
           <Plus className="h-3.5 w-3.5" /> Add endpoint

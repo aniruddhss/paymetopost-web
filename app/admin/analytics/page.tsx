@@ -133,7 +133,7 @@ export default function AdminAnalytics() {
             Spend, reach, and creator performance across all live briefs.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1 rounded-full border border-black/10 bg-[#f8f6f4] p-1">
             {(["7d", "30d", "90d", "ytd"] as Range[]).map((r) => (
               <button
