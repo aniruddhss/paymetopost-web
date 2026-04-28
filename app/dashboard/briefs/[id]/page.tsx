@@ -77,7 +77,7 @@ export default function BriefDetailPage({
           href="/dashboard/briefs"
           className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#5b5b62] transition hover:text-[#0e0a1f]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back to all briefs
+          <ArrowLeft className="h-3.5 w-3.5" /> Back to all tasks
         </Link>
         <div className="flex items-center gap-2">
           <button
@@ -85,7 +85,7 @@ export default function BriefDetailPage({
             className={`grid h-9 w-9 place-items-center rounded-full border border-black/[0.06] bg-white transition ${
               bookmarked ? "text-[#ff7a2a]" : "text-[#5b5b62] hover:text-[#0e0a1f]"
             }`}
-            aria-label="Save brief"
+            aria-label="Save task"
           >
             <Bookmark className="h-4 w-4" fill={bookmarked ? "currentColor" : "none"} />
           </button>
@@ -143,7 +143,7 @@ export default function BriefDetailPage({
                 <span className="text-white/50">· {brief.brandTagline}</span>
               </div>
               <div className="inline-flex items-center gap-1 rounded-full bg-[#1f9a4d]/20 px-3 py-1 text-[11px] font-bold text-[#9bf2bf] ring-1 ring-[#1f9a4d]/30">
-                <ShieldCheck className="h-3 w-3" /> Verified brand
+                <ShieldCheck className="h-3 w-3" /> Approved task
               </div>
             </div>
           </div>
@@ -176,7 +176,7 @@ export default function BriefDetailPage({
             <div className="mt-5">
               <div className="flex items-center justify-between text-[11px] text-white/60">
                 <span className="inline-flex items-center gap-1.5">
-                  <Users className="h-3 w-3" /> Creator slots
+                  <Users className="h-3 w-3" /> Creator spots
                 </span>
                 <span className="font-semibold text-white">
                   {brief.videosClaimed} / {brief.videosNeeded} taken
@@ -195,7 +195,7 @@ export default function BriefDetailPage({
                 ))}
               </div>
               <p className="mt-2 text-[11px] text-white/50">
-                {brief.videosNeeded - brief.videosClaimed} slots left · {fillPct}% filled
+                {brief.videosNeeded - brief.videosClaimed} spots left · {fillPct}% filled
               </p>
             </div>
 
@@ -210,16 +210,16 @@ export default function BriefDetailPage({
             >
               {accepted ? (
                 <>
-                  <CheckCircle2 className="h-4 w-4" /> Brief accepted — see in submissions
+                  <CheckCircle2 className="h-4 w-4" /> Task taken — see in My Posts
                 </>
               ) : (
                 <>
-                  <Flame className="h-4 w-4" /> Apply to this brief
+                  <Flame className="h-4 w-4" /> Take this task
                 </>
               )}
             </button>
             <p className="mt-2 text-center text-[10.5px] text-white/45">
-              Applying reserves a slot for 24h. Submit your post within {brief.duration}.
+              Taking the task holds your spot for 24 hours. Post your video within {brief.duration}.
             </p>
           </div>
         </div>
@@ -235,19 +235,19 @@ export default function BriefDetailPage({
             color: "text-[#1f9a4d] bg-[#1f9a4d]/10",
           },
           {
-            label: "Submission window",
+            label: "Time to post",
             value: brief.duration,
             icon: Hourglass,
             color: "text-[#ff7a2a] bg-[#ff7a2a]/10",
           },
           {
-            label: "Min audience",
+            label: "Min followers",
             value: brief.followersMin,
             icon: Users,
             color: "text-[#7B3FE4] bg-[#7B3FE4]/10",
           },
           {
-            label: "Payout window",
+            label: "When you get paid",
             value: brief.payoutWindow,
             icon: Calendar,
             color: "text-[#41abff] bg-[#41abff]/10",
@@ -298,7 +298,7 @@ export default function BriefDetailPage({
                 ))}
               </div>
               <button className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[11.5px] font-semibold text-[#0e0a1f]">
-                <PlayCircle className="h-3.5 w-3.5" /> Watch brief video
+                <PlayCircle className="h-3.5 w-3.5" /> Watch task video
               </button>
             </div>
           </div>
@@ -309,14 +309,14 @@ export default function BriefDetailPage({
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#0e0a1f] text-white">
                 <ListChecks className="h-4 w-4" />
               </span>
-              <h2 className="text-[18px] font-bold text-[#0e0a1f]">Task requirements</h2>
+              <h2 className="text-[18px] font-bold text-[#0e0a1f]">Task rules</h2>
               <span className="ml-auto rounded-full bg-[#7B3FE4]/10 px-2.5 py-0.5 text-[10.5px] font-bold text-[#7B3FE4]">
-                {Object.values(checks).filter(Boolean).length}/{brief.requirements.length} checked
+                {Object.values(checks).filter(Boolean).length}/{brief.requirements.length} done
               </span>
             </div>
             <p className="mb-3 text-[12.5px] text-[#5b5b62]">
-              Tick each item once your post meets the criteria — every box must be
-              checked for a valid submission.
+              Tick each rule once your post follows it. All boxes must be
+              ticked before you send your post.
             </p>
             <ul className="grid gap-2.5">
               {brief.requirements.map((r, i) => {
@@ -401,15 +401,15 @@ export default function BriefDetailPage({
                 <h3 className="text-[15px] font-bold text-[#0e0a1f]">Assets</h3>
               </div>
               <p className="mb-3 text-[12px] text-[#5b5b62]">
-                Logo pack, brand audio and reference materials.
+                Logo, audio and helper files for this task.
               </p>
               <button className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-black/15 bg-[#fbf9f7] px-4 py-3 text-[12.5px] font-semibold text-[#0e0a1f] transition hover:border-[#7B3FE4]/40 hover:bg-[#7B3FE4]/[0.04]">
-                <Download className="h-3.5 w-3.5" /> Download Logo &amp; Audio
+                <Download className="h-3.5 w-3.5" /> Download logo &amp; audio
               </button>
               <ul className="mt-3 grid gap-1.5 text-[11.5px] text-[#5b5b62]">
-                <li>· creative-brief.pdf · 240 KB</li>
+                <li>· task-details.pdf · 240 KB</li>
                 <li>· logo-pack.zip · 1.4 MB</li>
-                <li>· brand-audio.mp3 · 820 KB</li>
+                <li>· audio.mp3 · 820 KB</li>
               </ul>
             </div>
 
@@ -420,19 +420,19 @@ export default function BriefDetailPage({
                   <UploadCloud className="h-4 w-4" />
                 </span>
                 <h3 className="text-[15px] font-bold text-[#0e0a1f]">
-                  Submit your work
+                  Send your post
                 </h3>
               </div>
               {!accepted ? (
                 <p className="rounded-xl bg-[#fbf9f7] px-3 py-3 text-[12px] text-[#5b5b62]">
-                  Apply to this brief to unlock the submission form.
+                  Take this task to unlock the submit form.
                 </p>
               ) : submitted ? (
                 <div className="flex items-start gap-2 rounded-xl border border-[#1f9a4d]/30 bg-[#1f9a4d]/[0.06] px-3 py-3 text-[12.5px] text-[#1f9a4d]">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>
-                    Submitted for review — you&apos;ll get a notification when it&apos;s
-                    approved (usually within 24h).
+                    Sent for review — you will get a message once it is
+                    approved (usually within 24 hours).
                   </span>
                 </div>
               ) : (
@@ -462,10 +462,10 @@ export default function BriefDetailPage({
                     type="submit"
                     className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7B3FE4] to-[#5e2bbd] text-[13px] font-bold text-white transition hover:opacity-95"
                   >
-                    <Send className="h-4 w-4" /> Submit for review
+                    <Send className="h-4 w-4" /> Send for review
                   </button>
                   <p className="text-[10.5px] text-[#8a8a92]">
-                    Make sure every requirement above is checked off before submitting.
+                    Make sure every rule above is checked before sending.
                   </p>
                 </form>
               )}
@@ -480,7 +480,7 @@ export default function BriefDetailPage({
                   <Star className="h-4 w-4" />
                 </span>
                 <h2 className="text-[18px] font-bold text-[#0e0a1f]">
-                  Reference examples
+                  Examples
                 </h2>
               </div>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
@@ -579,7 +579,7 @@ export default function BriefDetailPage({
             <div className="mb-3 flex items-center gap-2">
               <Hash className="h-4 w-4 text-[#7B3FE4]" />
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a8a92]">
-                Required hashtags
+                Hashtags to use
               </p>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -610,13 +610,13 @@ export default function BriefDetailPage({
             <div className="mb-3 flex items-center gap-2">
               <FileText className="h-4 w-4 text-[#0e0a1f]" />
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a8a92]">
-                Brief assets
+                Task files
               </p>
             </div>
             <ul className="grid gap-2 text-[12.5px] text-[#1a1a1c]">
               {[
-                "creative-brief.pdf",
-                "brand-guidelines.pdf",
+                "task-details.pdf",
+                "style-guide.pdf",
                 "logo-pack.zip",
               ].map((file) => (
                 <li
@@ -634,13 +634,13 @@ export default function BriefDetailPage({
 
           <div className="rounded-[20px] bg-gradient-to-br from-[#0e0a1f] to-[#2c1d57] p-5 text-white">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#b3a4ff]">
-              Beta perk
+              Speed bonus
             </p>
             <p className="mt-1 text-[13px] leading-snug">
-              Submit within{" "}
-              <span className="font-bold text-[#ffb076]">12h</span> of accepting and
-              we&apos;ll boost your payout by{" "}
-              <span className="font-bold text-[#ffb076]">1.5x</span> on the first 5k
+              Post within{" "}
+              <span className="font-bold text-[#ffb076]">12 hours</span> of taking the task and
+              we will pay you{" "}
+              <span className="font-bold text-[#ffb076]">1.5x</span> on your first 5,000
               likes.
             </p>
           </div>
@@ -666,7 +666,7 @@ export default function BriefDetailPage({
             accepted ? "bg-[#1f9a4d] text-white" : "bg-[#0e0a1f] text-white"
           }`}
         >
-          {accepted ? "Accepted ✓" : "Apply to brief"}
+          {accepted ? "Taken ✓" : "Take task"}
         </button>
       </div>
     </div>

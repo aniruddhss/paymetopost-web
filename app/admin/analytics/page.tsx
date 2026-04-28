@@ -23,11 +23,11 @@ type Range = "7d" | "30d" | "90d" | "ytd";
 
 const kpis = [
   {
-    label: "Total spend",
+    label: "Total spent",
     value: "$24,180",
     delta: "+18.2%",
     up: true,
-    sub: "vs prev. 30d",
+    sub: "vs last 30 days",
     icon: Wallet,
     accent: "from-[#7B3FE4] to-[#ff4f7d]",
   },
@@ -36,21 +36,21 @@ const kpis = [
     value: "1,284",
     delta: "+11.4%",
     up: true,
-    sub: "892 paid out",
+    sub: "892 paid",
     icon: Megaphone,
     accent: "from-[#0070cc] to-[#7B3FE4]",
   },
   {
-    label: "Total reach",
+    label: "Total views",
     value: "12.4M",
     delta: "+24.8%",
     up: true,
-    sub: "Views across TT/IG/YT",
+    sub: "Across TikTok, Instagram, YouTube",
     icon: Eye,
     accent: "from-[#1f9a4d] to-[#9bdc63]",
   },
   {
-    label: "Cost / 1k views",
+    label: "Cost per 1k views",
     value: "$1.94",
     delta: "-7.1%",
     up: false,
@@ -78,28 +78,28 @@ const platforms = [
 
 const topBriefs = [
   {
-    title: "Funny pet voiceover trend",
+    title: "Funny pet voiceover",
     posts: 142,
     reach: "2.4M",
     cpm: 1.42,
     delta: 22,
   },
   {
-    title: "Aesthetic GRWM short",
+    title: "Get-ready short video",
     posts: 98,
     reach: "1.6M",
     cpm: 1.78,
     delta: 14,
   },
   {
-    title: "POV reaction to viral clip",
+    title: "Reaction to a popular clip",
     posts: 76,
     reach: "1.2M",
     cpm: 2.05,
     delta: -4,
   },
   {
-    title: "Cooking dupe in 60 seconds",
+    title: "60-second cooking video",
     posts: 64,
     reach: "980k",
     cpm: 1.94,
@@ -108,9 +108,9 @@ const topBriefs = [
 ];
 
 const cohorts = [
-  { tier: "Rising creators", count: 412, share: 64, color: "#7B3FE4" },
+  { tier: "New creators", count: 412, share: 64, color: "#7B3FE4" },
   { tier: "Mid (10k–100k)", count: 184, share: 28, color: "#0070cc" },
-  { tier: "Established (100k+)", count: 52, share: 8, color: "#1f9a4d" },
+  { tier: "Big (100k+)", count: 52, share: 8, color: "#1f9a4d" },
 ];
 
 const maxSpend = Math.max(...series.map((s) => s.spend));
@@ -127,10 +127,10 @@ export default function AdminAnalytics() {
             className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-extrabold leading-[1.05]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Analytics
+            Stats
           </h1>
           <p className="mt-1 text-[13px] text-black/55">
-            Spend, reach, and creator performance across all live briefs.
+            Spend, views and creator results across all live tasks.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -211,7 +211,7 @@ export default function AdminAnalytics() {
               <div>
                 <h2 className="text-[15px] font-bold text-ink">Spend & posts</h2>
                 <p className="text-[11px] text-black/55">
-                  Last 7 days · auto-paused if budget tipped
+                  Last 7 days · stops automatically if budget is reached
                 </p>
               </div>
             </div>
@@ -252,19 +252,19 @@ export default function AdminAnalytics() {
           <div className="mt-4 grid grid-cols-3 gap-3 border-t border-black/[0.05] pt-4">
             <div>
               <p className="text-[10.5px] font-bold uppercase tracking-wider text-black/45">
-                Avg / day
+                Avg per day
               </p>
               <p className="mt-1 text-[18px] font-extrabold text-ink">$444</p>
             </div>
             <div>
               <p className="text-[10.5px] font-bold uppercase tracking-wider text-black/45">
-                Peak day
+                Best day
               </p>
               <p className="mt-1 text-[18px] font-extrabold text-ink">Fri · $612</p>
             </div>
             <div>
               <p className="text-[10.5px] font-bold uppercase tracking-wider text-black/45">
-                Forecast 30d
+                Estimate next 30d
               </p>
               <p className="mt-1 text-[18px] font-extrabold text-ink">$26.8k</p>
             </div>
@@ -347,7 +347,7 @@ export default function AdminAnalytics() {
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#ffc15c]/20 text-[#a36f00]">
                 <Flame className="h-4 w-4" />
               </span>
-              <h2 className="text-[15px] font-bold text-ink">Top performing briefs</h2>
+              <h2 className="text-[15px] font-bold text-ink">Top tasks</h2>
             </div>
             <button className="text-[11.5px] font-semibold text-[#7B3FE4] hover:underline">
               View all →
@@ -356,11 +356,11 @@ export default function AdminAnalytics() {
           <div className="overflow-x-auto">
             <div className="min-w-[640px]">
               <div className="grid grid-cols-[1.6fr_90px_110px_110px_90px] border-b border-black/[0.07] pb-2 text-[10.5px] font-bold uppercase tracking-[0.14em] text-black/45">
-                <span>Brief</span>
+                <span>Task</span>
                 <span>Posts</span>
-                <span>Reach</span>
-                <span>CPM</span>
-                <span>Δ vs avg</span>
+                <span>Views</span>
+                <span>Cost/1k</span>
+                <span>vs avg</span>
               </div>
               {topBriefs.map((b) => (
                 <div
@@ -400,14 +400,14 @@ export default function AdminAnalytics() {
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#0070cc]/15 text-[#0070cc]">
               <Target className="h-4 w-4" />
             </span>
-            <h2 className="text-[15px] font-bold text-ink">Submission funnel</h2>
+            <h2 className="text-[15px] font-bold text-ink">Post review flow</h2>
           </div>
           {[
-            { label: "Submitted", value: 1842, color: "#7B3FE4", w: 100 },
+            { label: "Sent in", value: 1842, color: "#7B3FE4", w: 100 },
             { label: "Auto-checked", value: 1604, color: "#0070cc", w: 87 },
-            { label: "Human review", value: 1410, color: "#ff4f7d", w: 76 },
+            { label: "Reviewed by team", value: 1410, color: "#ff4f7d", w: 76 },
             { label: "Approved", value: 1284, color: "#1f9a4d", w: 70 },
-            { label: "Paid out", value: 892, color: "#ffc15c", w: 48 },
+            { label: "Paid", value: 892, color: "#ffc15c", w: 48 },
           ].map((row) => (
             <div key={row.label} className="mb-3 last:mb-0">
               <div className="mb-1 flex items-center justify-between text-[12px]">
@@ -433,7 +433,7 @@ export default function AdminAnalytics() {
             </p>
             <p className="mt-1 text-[20px] font-extrabold text-ink">69.7%</p>
             <p className="text-[11px] text-black/55">
-              +3.2pts vs prior period
+              +3.2 points vs last period
             </p>
           </div>
         </div>
@@ -446,7 +446,7 @@ export default function AdminAnalytics() {
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#1f9a4d]/15 text-[#1f9a4d]">
               <Users className="h-4 w-4" />
             </span>
-            <h2 className="text-[15px] font-bold text-ink">Creator cohorts</h2>
+            <h2 className="text-[15px] font-bold text-ink">Creator groups</h2>
           </div>
           <div className="flex h-3 w-full overflow-hidden rounded-full">
             {cohorts.map((c) => (
@@ -473,7 +473,7 @@ export default function AdminAnalytics() {
                 <p className="mt-1 text-[20px] font-extrabold text-ink">
                   {c.count}
                 </p>
-                <p className="text-[10.5px] text-black/45">{c.share}% of mix</p>
+                <p className="text-[10.5px] text-black/45">{c.share}% of all</p>
               </div>
             ))}
           </div>
@@ -481,7 +481,7 @@ export default function AdminAnalytics() {
             <Heart className="h-4 w-4 text-[#7B3FE4]" />
             <p className="text-[12px] text-black/70">
               <span className="font-bold text-ink">142 creators</span> joined this
-              week — highest WoW since launch.
+              week — most ever in one week.
             </p>
           </div>
         </div>
@@ -494,10 +494,10 @@ export default function AdminAnalytics() {
             </span>
             <div>
               <h2 className="text-[15px] font-bold text-ink">
-                Submission heatmap
+                When posts come in
               </h2>
               <p className="text-[11px] text-black/55">
-                When creators upload (local time)
+                When creators upload (their local time)
               </p>
             </div>
           </div>
@@ -542,7 +542,7 @@ export default function AdminAnalytics() {
           </div>
           <div className="mt-4 flex items-center justify-between">
             <p className="text-[11px] text-black/55">
-              Peak window:{" "}
+              Busiest time:{" "}
               <span className="font-bold text-ink">Thu–Fri 2–6pm</span>
             </p>
             <div className="flex items-center gap-1.5 text-[10px] text-black/45">

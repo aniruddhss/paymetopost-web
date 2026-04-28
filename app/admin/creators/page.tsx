@@ -60,7 +60,7 @@ type Creator = {
   accent: string;
 };
 
-const TABS = ["All", "Existing", "Invited", "Flagged"] as const;
+const TABS = ["All", "Signed up", "Invited", "Flagged"] as const;
 type Tab = (typeof TABS)[number];
 
 const creators: Creator[] = [
@@ -243,7 +243,7 @@ const typeStyles: Record<UserType, { dot: string; chip: string; label: string }>
   existing: {
     dot: "bg-[#1f9a4d]",
     chip: "bg-[#1f9a4d]/10 text-[#1f6f3a] ring-1 ring-[#1f9a4d]/25",
-    label: "Existing",
+    label: "Signed up",
   },
   invited: {
     dot: "bg-[#7B3FE4]",
@@ -264,7 +264,7 @@ const statusStyles: Record<
   pending: {
     chip: "bg-[#ffb076]/15 text-[#b86a18] ring-1 ring-[#ffb076]/40",
     icon: Clock,
-    label: "Pending",
+    label: "Waiting",
   },
   declined: {
     chip: "bg-black/[0.05] text-black/55 ring-1 ring-black/10",
@@ -284,7 +284,7 @@ export default function AdminCreators() {
           ? true
           : tab === "Flagged"
             ? c.flagged
-            : tab === "Existing"
+            : tab === "Signed up"
               ? c.type === "existing"
               : c.type === "invited";
       const q = query.trim().toLowerCase();
@@ -318,8 +318,7 @@ export default function AdminCreators() {
             Creators
           </h1>
           <p className="mt-1 text-[13px] text-black/55">
-            Two rosters in one place — self‑signed creators picking briefs, and
-            invited creators on assigned tasks.
+            Two lists in one place — creators who signed up to take open tasks, and creators you invited for set tasks.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -336,25 +335,25 @@ export default function AdminCreators() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
           {
-            label: "Total creators",
+            label: "All creators",
             value: totals.total.toString(),
             icon: Users,
             tint: "text-[#7B3FE4]",
           },
           {
-            label: "Existing (self‑signup)",
+            label: "Signed up",
             value: totals.existing.toString(),
             icon: UserCheck,
             tint: "text-[#1f9a4d]",
           },
           {
-            label: "Invited (assigned)",
+            label: "Invited",
             value: totals.invited.toString(),
             icon: Send,
             tint: "text-[#7B3FE4]",
           },
           {
-            label: "Pending invites",
+            label: "Waiting on invites",
             value: totals.pending.toString(),
             icon: Clock,
             tint: "text-[#b86a18]",
@@ -390,12 +389,11 @@ export default function AdminCreators() {
               <UserCheck className="h-3.5 w-3.5 text-[#1f6f3a]" />
             </span>
             <p className="text-[12px] font-extrabold uppercase tracking-wider text-[#1f6f3a]">
-              Existing creators
+              Signed-up creators
             </p>
           </div>
           <p className="mt-1.5 text-[12.5px] leading-snug text-black/65">
-            Signed up themselves. Can browse the marketplace and accept any open
-            brief that matches their tier.
+            They signed up on their own. They can browse open tasks and take any one that fits their level.
           </p>
         </div>
         <div className="rounded-2xl border border-[#7B3FE4]/20 bg-[#7B3FE4]/[0.05] p-4">
@@ -408,8 +406,7 @@ export default function AdminCreators() {
             </p>
           </div>
           <p className="mt-1.5 text-[12.5px] leading-snug text-black/65">
-            Onboarded by an admin. Only see the briefs they were assigned to and
-            cannot self‑apply.
+            You invited them. They only see the tasks you assigned and cannot take other tasks.
           </p>
         </div>
       </div>
@@ -421,7 +418,7 @@ export default function AdminCreators() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by name, handle, email, or platform…"
+            placeholder="Search by name, handle, email or platform…"
             className="h-11 w-full rounded-full border border-black/10 bg-[#f8f6f4] pl-11 pr-4 text-[13px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/40 focus:ring-2 focus:ring-[#7B3FE4]/20"
           />
         </div>
@@ -460,7 +457,7 @@ export default function AdminCreators() {
                 <th className="px-4 py-3">Type</th>
                 <th className="px-4 py-3">Platform</th>
                 <th className="px-4 py-3">Followers</th>
-                <th className="px-4 py-3">Tier</th>
+                <th className="px-4 py-3">Level</th>
                 <th className="px-4 py-3">Tasks</th>
                 <th className="px-4 py-3">Earned</th>
                 <th className="px-4 py-3">Status</th>
@@ -533,7 +530,7 @@ export default function AdminCreators() {
                     <td className="px-4 py-3.5">
                       <span
                         className={`inline-grid h-7 w-7 place-items-center rounded-full text-[12px] font-extrabold ${tierStyles[c.tier]}`}
-                        aria-label={`Tier ${c.tier}`}
+                        aria-label={`Level ${c.tier}`}
                       >
                         {c.tier}
                       </span>
@@ -571,7 +568,7 @@ export default function AdminCreators() {
                           </button>
                         ) : c.type === "invited" ? (
                           <button className="rounded-full bg-[#7B3FE4]/10 px-3 py-1.5 text-[11px] font-bold text-[#5e2bbd] transition hover:bg-[#7B3FE4]/20">
-                            Assign
+                            Give task
                           </button>
                         ) : (
                           <button className="rounded-full bg-black/[0.06] px-3 py-1.5 text-[11px] font-semibold text-ink transition hover:bg-black/[0.1]">
@@ -601,7 +598,7 @@ export default function AdminCreators() {
                     colSpan={10}
                     className="px-5 py-16 text-center text-[13px] text-black/50"
                   >
-                    No creators match your filters.
+                    No creators match your search.
                   </td>
                 </tr>
               )}

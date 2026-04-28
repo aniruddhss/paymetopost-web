@@ -39,7 +39,7 @@ const STATUS_TABS = ["All", "Live", "Paused", "Draft", "Closed"] as const;
 type Row = {
   id: number;
   title: string;
-  type: "Posting" | "Account mgmt";
+  type: "Post a video" | "Run an account";
   platform: "TikTok" | "Instagram";
   status: "Live" | "Paused" | "Draft" | "Closed";
   fill: number;
@@ -53,8 +53,8 @@ type Row = {
 const data: Row[] = [
   {
     id: 1,
-    title: "Funny pet voiceover trend",
-    type: "Posting",
+    title: "Funny pet voiceover",
+    type: "Post a video",
     platform: "TikTok",
     status: "Live",
     fill: 9,
@@ -66,8 +66,8 @@ const data: Row[] = [
   },
   {
     id: 3,
-    title: "Aesthetic GRWM short",
-    type: "Posting",
+    title: "Get-ready short video",
+    type: "Post a video",
     platform: "Instagram",
     status: "Live",
     fill: 4,
@@ -79,21 +79,21 @@ const data: Row[] = [
   },
   {
     id: 2,
-    title: "EDM clip channel — fresh account",
-    type: "Account mgmt",
+    title: "Music clip channel — new account",
+    type: "Run an account",
     platform: "TikTok",
     status: "Live",
     fill: 6,
     total: 30,
     spent: 720,
     budget: 7200,
-    cpl: "Retainer",
+    cpl: "Monthly",
     postedAt: "1d ago",
   },
   {
     id: 5,
-    title: "Cooking dupe in 60 seconds",
-    type: "Posting",
+    title: "60-second cooking video",
+    type: "Post a video",
     platform: "Instagram",
     status: "Paused",
     fill: 3,
@@ -106,7 +106,7 @@ const data: Row[] = [
   {
     id: 9,
     title: "Tech unboxing — new launch",
-    type: "Posting",
+    type: "Post a video",
     platform: "TikTok",
     status: "Draft",
     fill: 0,
@@ -118,8 +118,8 @@ const data: Row[] = [
   },
   {
     id: 10,
-    title: "Holiday promo push",
-    type: "Posting",
+    title: "Holiday sale push",
+    type: "Post a video",
     platform: "Instagram",
     status: "Closed",
     fill: 12,
@@ -150,17 +150,17 @@ export default function AdminBriefs() {
             className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-extrabold leading-[1.05]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Briefs
+            Tasks
           </h1>
           <p className="mt-1 text-[13px] text-black/55">
-            Everything you&apos;ve posted. Pause, duplicate, or top up at any time.
+            Every task you&apos;ve added. Pause, copy, or add more pay any time.
           </p>
         </div>
         <Link
           href="/admin/briefs/new"
           className="inline-flex items-center gap-1.5 rounded-full bg-[#7B3FE4] px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#5e2bbd]"
         >
-          <Plus className="h-3.5 w-3.5" /> New brief
+          <Plus className="h-3.5 w-3.5" /> New task
         </Link>
       </div>
 
@@ -169,7 +169,7 @@ export default function AdminBriefs() {
         <div className="relative flex-1 min-w-[200px] max-w-[420px]">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-black/45" />
           <input
-            placeholder="Search briefs by title, brand, niche…"
+            placeholder="Search tasks by title or topic…"
             className="h-11 w-full rounded-full border border-black/10 bg-[#f8f6f4] pl-11 pr-4 text-[13px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/40 focus:ring-2 focus:ring-[#7B3FE4]/20"
           />
         </div>
@@ -247,7 +247,7 @@ export default function AdminBriefs() {
               <div className="mt-3 grid grid-cols-3 gap-3 border-t border-black/[0.05] pt-3 text-[11px]">
                 <div>
                   <p className="text-[9.5px] font-bold uppercase tracking-wider text-black/40">
-                    Slots
+                    Spots
                   </p>
                   <p className="mt-0.5 font-semibold text-ink">
                     {r.fill}/{r.total}
@@ -285,12 +285,12 @@ export default function AdminBriefs() {
         <div className="overflow-x-auto">
           <div className="min-w-[840px]">
             <div className="grid grid-cols-[1.5fr_120px_120px_140px_140px_120px_60px] border-b border-black/[0.07] px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-black/45">
-              <span>Brief</span>
+              <span>Task</span>
               <span>Status</span>
-              <span>Slots</span>
+              <span>Spots</span>
               <span>Spent</span>
               <span>CPL</span>
-              <span>Posted</span>
+              <span>Added</span>
               <span></span>
             </div>
             {filtered.map((r) => {

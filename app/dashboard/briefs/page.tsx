@@ -26,7 +26,7 @@ const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const TABS = ["All", "Posting", "Account mgmt", "Recurring", "Saved"] as const;
+const TABS = ["All", "Post a video", "Run an account", "Monthly pay", "Best match"] as const;
 
 const categoryChips = [
   { label: "Pets", count: 12, color: "bg-[#ff7a2a]/10 text-[#ff7a2a]" },
@@ -43,8 +43,8 @@ export default function BriefsPage() {
 
   const filtered = briefs.filter((b) => {
     if (tab === "All") return true;
-    if (tab === "Saved") return b.match >= 85;
-    if (tab === "Recurring") return b.cap === "Recurring";
+    if (tab === "Best match") return b.match >= 85;
+    if (tab === "Monthly pay") return b.cap === "Recurring";
     return b.type === tab;
   });
 
@@ -56,25 +56,21 @@ export default function BriefsPage() {
         <div className="pointer-events-none absolute -bottom-20 -left-12 h-72 w-72 rounded-full bg-[#7B3FE4]/30 blur-3xl" />
         <div className="relative flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff7a2a]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#ffb076]">
-              <Flame className="h-3 w-3" /> Marketplace
-            </span>
             <h1
-              className="mt-3 text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-[1.05]"
+              className="text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-none"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Briefs that actually pay <span className="text-[#ffb076]">per like.</span>
+              Tasks
             </h1>
             <p className="mt-2 max-w-lg text-[13.5px] leading-relaxed text-white/70">
-              Filter by what fits your audience. Match score is calculated from
-              your past viral content during the beta window.
+              Open tasks you can take. The match score shows how well a task fits videos that worked for you before.
             </p>
           </div>
           <div className="flex items-center gap-2 rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10">
             <Zap className="h-4 w-4 text-[#ffb076]" />
             <div>
               <p className="text-[10.5px] uppercase tracking-wider text-white/50">
-                Live briefs now
+                Open tasks now
               </p>
               <p className="text-[18px] font-extrabold leading-tight">{briefs.length}</p>
             </div>
@@ -88,7 +84,7 @@ export default function BriefsPage() {
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a8a92]" />
           <input
             type="text"
-            placeholder="Search by topic, platform, or creator…"
+            placeholder="Search by topic, platform, or task name…"
             className="h-12 w-full rounded-full border border-black/[0.06] bg-white pl-11 pr-4 text-[14px] outline-none transition focus:border-[#7B3FE4]/30 focus:ring-2 focus:ring-[#7B3FE4]/10"
           />
         </div>
@@ -120,7 +116,7 @@ export default function BriefsPage() {
       {/* Category chips */}
       <section>
         <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a8a92]">
-          Trending categories
+          Popular categories
         </p>
         <div className="flex flex-wrap gap-2">
           {categoryChips.map((c) => (
@@ -153,7 +149,7 @@ export default function BriefsPage() {
           ))}
         </div>
         <p className="text-[12px] text-[#5b5b62]">
-          Showing <b className="text-[#0e0a1f]">{filtered.length}</b> of {briefs.length} briefs
+          Showing <b className="text-[#0e0a1f]">{filtered.length}</b> of {briefs.length} tasks
         </p>
       </section>
 
@@ -229,7 +225,7 @@ export default function BriefsPage() {
                     href={`/dashboard/briefs/${b.id}`}
                     className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0e0a1f] py-2 text-[12px] font-semibold text-white transition hover:bg-[#2c1d57]"
                   >
-                    <Eye className="h-3.5 w-3.5" /> View brief
+                    <Eye className="h-3.5 w-3.5" /> View task
                   </Link>
                 </div>
               </motion.div>
@@ -241,7 +237,7 @@ export default function BriefsPage() {
         <div className="overflow-x-auto">
         <div className="min-w-[720px]">
           <div className="grid grid-cols-[1.4fr_120px_140px_140px_140px] border-b border-black/[0.06] bg-[#fbf9f7] px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8a8a92]">
-            <span>Brief</span>
+            <span>Task</span>
             <span>Type</span>
             <span>Pay</span>
             <span>Match</span>
@@ -294,9 +290,9 @@ export default function BriefsPage() {
       {/* Pay-per-like primer card */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {[
-          { icon: Star, color: "from-[#ff7a9c] to-[#ff4f7d]", title: "Posting briefs", body: "You post original content for a brand. Earn a fixed price per like, capped per brief." },
-          { icon: RefreshCw, color: "from-[#b07bff] to-[#7B3FE4]", title: "Account mgmt", body: "Run a brand's social account end-to-end. Monthly retainer with engagement bonuses." },
-          { icon: Sparkles, color: "from-[#ffc15c] to-[#ff7a2a]", title: "Beta perks", body: "Top 10 testers each week unlock a 1.5x payout multiplier on their next 5 briefs." },
+          { icon: Star, color: "from-[#ff7a9c] to-[#ff4f7d]", title: "Post a video tasks", body: "Make and post your own video for a task. Get a set price for every like, up to a max amount." },
+          { icon: RefreshCw, color: "from-[#b07bff] to-[#7B3FE4]", title: "Run an account", body: "Look after a full social account each month. Get monthly pay, plus extra when posts get lots of likes and views." },
+          { icon: Sparkles, color: "from-[#ffc15c] to-[#ff7a2a]", title: "Top creator perks", body: "Top 10 creators each week get 1.5x extra pay on their next 5 tasks." },
         ].map((c) => {
           const Icon = c.icon;
           return (

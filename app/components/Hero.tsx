@@ -45,14 +45,14 @@ export function Hero() {
             className="inline-flex items-center gap-3 rounded-full bg-white/70 px-3 py-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#0e0a1f] ring-1 ring-black/5 backdrop-blur-sm"
           >
             <span className="rounded-full bg-[#41abff] px-3 py-1 text-[10px] text-white shadow-sm">
-              CURATED NETWORK
+              APPROVED CREATORS
             </span>
-            APPROVED CREATORS / WEEKLY PAYOUTS
+            SIMPLE TASKS / WEEKLY PAY
           </motion.span>
 
           <ClipReveal
             as="h1"
-            text={"Create content\nthat earns weekly"}
+            text={"Post content.\nGet paid weekly."}
             delay={0.25}
             stagger={0.14}
             duration={1}
@@ -66,8 +66,8 @@ export function Hero() {
             custom={0}
             className="mt-6 max-w-[620px] text-[15px] leading-relaxed text-[#4b4b52] md:text-[17px]"
           >
-            Paymetopost matches approved creators with performance-based campaigns,
-            tracks real results, and pays out weekly.
+            Paymetopost gives approved creators simple paid tasks. Post on your
+            own account. We track your views and likes. You get paid every week.
           </motion.p>
 
           <motion.div
@@ -76,10 +76,10 @@ export function Hero() {
             className="mt-8 flex w-full max-w-[480px] flex-col items-center justify-center gap-4 px-4 sm:flex-row"
           >
             <a href="/signup" className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#7056fe] px-8 py-4 text-[15px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(112,86,254,0.55)] transition hover:scale-[1.02]">
-              Apply to Join
+              Sign Up
             </a>
             <a href="/dashboard/briefs" className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border-2 border-transparent bg-white px-8 py-4 text-[15px] font-semibold text-[#0e0a1f] shadow-sm transition hover:bg-[#fafafa] hover:scale-[1.02]">
-              View Campaigns
+              See Tasks
             </a>
           </motion.div>
         </motion.div>

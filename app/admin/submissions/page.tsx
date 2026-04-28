@@ -56,7 +56,7 @@ const seed: Submission[] = [
     creator: "Lassy Chester",
     handle: "@thedoglife",
     avatar: "LC",
-    brief: "Funny pet voiceover trend",
+    brief: "Funny pet voiceover",
     platform: "TikTok",
     postUrl: "https://tiktok.com/@thedoglife/video/123",
     thumbnail:
@@ -72,7 +72,7 @@ const seed: Submission[] = [
     creator: "Maya R.",
     handle: "@morningritual",
     avatar: "MR",
-    brief: "Aesthetic GRWM short",
+    brief: "Get-ready short video",
     platform: "Instagram",
     postUrl: "https://instagram.com/p/abc",
     thumbnail:
@@ -80,7 +80,7 @@ const seed: Submission[] = [
     likes: "4.1k",
     views: "32k",
     submittedAt: "14m ago",
-    flags: ["Possible reposted clip", "No #softstudioGRWM hashtag"],
+    flags: ["Looks like a re-posted clip", "Missing #softstudio hashtag"],
     status: "pending",
   },
   {
@@ -88,7 +88,7 @@ const seed: Submission[] = [
     creator: "Quick Bites",
     handle: "@quickrecipes",
     avatar: "QR",
-    brief: "Cooking dupe in 60 seconds",
+    brief: "60-second cooking video",
     platform: "Instagram",
     postUrl: "https://instagram.com/p/xyz",
     thumbnail:
@@ -104,7 +104,7 @@ const seed: Submission[] = [
     creator: "React Queen",
     handle: "@reactqueen",
     avatar: "RQ",
-    brief: "POV reaction to viral clip",
+    brief: "Reaction to a popular clip",
     platform: "TikTok",
     postUrl: "https://tiktok.com/@reactqueen/video/456",
     thumbnail:
@@ -117,15 +117,15 @@ const seed: Submission[] = [
   },
 ];
 
-const TABS = ["Pending", "Approved", "Rejected", "Flagged"] as const;
+const TABS = ["Waiting", "Approved", "Rejected", "Flagged"] as const;
 
 export default function AdminSubmissions() {
-  const [tab, setTab] = useState<(typeof TABS)[number]>("Pending");
+  const [tab, setTab] = useState<(typeof TABS)[number]>("Waiting");
   const [submissions, setSubmissions] = useState<Submission[]>(seed);
   const [active, setActive] = useState<Submission | null>(seed[0]);
 
   const filtered = submissions.filter((s) => {
-    if (tab === "Pending") return s.status === "pending";
+    if (tab === "Waiting") return s.status === "pending";
     if (tab === "Approved") return s.status === "approved";
     if (tab === "Rejected") return s.status === "rejected";
     if (tab === "Flagged") return s.flags.length > 0;
@@ -151,11 +151,10 @@ export default function AdminSubmissions() {
           className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-extrabold leading-[1.05]"
           style={{ fontFamily: "var(--font-display)" }}
         >
-          Submission review
+          Review posts
         </h1>
         <p className="mt-1 text-[13px] text-black/55">
-          Approve creators&apos; posts to release their payout. Auto-approval
-          kicks in after 48h if you don&apos;t act.
+          Approve creators&apos; posts to send their pay. If you don&apos;t act in 48 hours, posts auto-approve.
         </p>
       </div>
 
@@ -164,7 +163,7 @@ export default function AdminSubmissions() {
         <div className="flex items-center gap-1 rounded-full border border-black/10 bg-[#f8f6f4] p-1">
           {TABS.map((t) => {
             const count =
-              t === "Pending"
+              t === "Waiting"
                 ? submissions.filter((s) => s.status === "pending").length
                 : t === "Approved"
                 ? submissions.filter((s) => s.status === "approved").length
@@ -198,7 +197,7 @@ export default function AdminSubmissions() {
         </div>
         <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-[#f8f6f4] px-3 py-1.5 text-[11.5px] text-black/55 sm:ml-auto">
           <Clock className="h-3.5 w-3.5" />
-          Avg review time: <span className="font-bold text-ink">4m 12s</span>
+          Avg time to review: <span className="font-bold text-ink">4m 12s</span>
         </div>
       </div>
 
@@ -274,7 +273,7 @@ export default function AdminSubmissions() {
             />
           ) : (
             <div className="grid h-[400px] place-items-center rounded-2xl border border-dashed border-black/10 bg-[#f8f6f4] text-[13px] text-black/45">
-              Select a submission from the queue to review
+              Pick a post from the list to review
             </div>
           )}
         </div>
@@ -361,16 +360,16 @@ function SubmissionDetail({
             {/* QA checklist (auto + manual) */}
               <div className="rounded-2xl border border-black/[0.07] bg-white p-4">
               <p className="mb-3 text-[10.5px] font-bold uppercase tracking-[0.16em] text-black/45">
-                Auto compliance check
+                Auto rules check
               </p>
               <ul className="grid gap-2">
                 {[
-                  { label: "Vertical 9:16 ratio", ok: true },
-                  { label: "Length within 12-24s", ok: true },
-                  { label: "Required hashtag #petparade", ok: s.flags.length === 0 },
-                  { label: "Brand tag @petparade.co", ok: true },
-                  { label: "No competitor mentions", ok: true },
-                  { label: "Original (not reposted)", ok: s.flags.length === 0 },
+                  { label: "Vertical video", ok: true },
+                  { label: "12 to 24 seconds long", ok: true },
+                  { label: "Has #petparade hashtag", ok: s.flags.length === 0 },
+                  { label: "Tags @petparade.co", ok: true },
+                  { label: "No mention of rival brands", ok: true },
+                  { label: "Original (not re-posted)", ok: s.flags.length === 0 },
                 ].map((c) => (
                   <li
                     key={c.label}
@@ -394,7 +393,7 @@ function SubmissionDetail({
                 <div className="flex items-center gap-2 text-[#ff9bb3]">
                   <ShieldAlert className="h-4 w-4" />
                   <p className="text-[12.5px] font-bold">
-                    {s.flags.length} reviewer flag{s.flags.length > 1 ? "s" : ""}
+                    {s.flags.length} thing{s.flags.length > 1 ? "s" : ""} to check
                   </p>
                 </div>
                 <ul className="mt-2 grid gap-1 text-[12px] text-black/75">
@@ -412,7 +411,7 @@ function SubmissionDetail({
                 { label: "Likes", value: s.likes, color: "text-[#ff4f7d]" },
                 { label: "Views", value: s.views, color: "text-[#0070cc]" },
                 {
-                  label: "Payout",
+                  label: "Pay",
                   value: "$172.40",
                   color: "text-[#1f9a4d]",
                 },
@@ -435,7 +434,7 @@ function SubmissionDetail({
               <textarea
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                placeholder="Reason for rejection (sent to creator)…"
+                placeholder="Why are you rejecting? (the creator will see this)…"
                 rows={3}
                 className="rounded-xl border border-[#ff4f7d]/30 bg-[#ff4f7d]/[0.04] px-4 py-3 text-[12.5px] text-ink placeholder-black/35 outline-none focus:border-[#ff4f7d]/50"
               />
@@ -448,7 +447,7 @@ function SubmissionDetail({
                 className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#1f9a4d] to-[#9bdc63] py-3 text-[12.5px] font-extrabold text-[#0a0716] transition hover:opacity-95 disabled:opacity-40"
               >
                 <CheckCircle2 className="h-4 w-4" />
-                {s.status === "approved" ? "Approved ✓" : "Approve & release payout"}
+                {s.status === "approved" ? "Approved ✓" : "Approve & send pay"}
               </button>
               <button
                 onClick={() => {

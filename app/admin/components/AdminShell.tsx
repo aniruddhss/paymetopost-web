@@ -25,11 +25,11 @@ import {
 
 const primary = [
   { label: "Overview", href: "/admin", icon: LayoutDashboard },
-  { label: "Briefs", href: "/admin/briefs", icon: Megaphone },
-  { label: "Submissions", href: "/admin/submissions", icon: ClipboardCheck },
+  { label: "Tasks", href: "/admin/briefs", icon: Megaphone },
+  { label: "Posts", href: "/admin/submissions", icon: ClipboardCheck },
   { label: "Creators", href: "/admin/creators", icon: Users },
-  { label: "Payouts", href: "/admin/payouts", icon: Wallet },
-  { label: "Analytics", href: "/admin/analytics", icon: BarChart3 },
+  { label: "Pay", href: "/admin/payouts", icon: Wallet },
+  { label: "Stats", href: "/admin/analytics", icon: BarChart3 },
 ];
 const secondary = [
   { label: "Settings", href: "/admin/settings", icon: Settings },
@@ -81,7 +81,7 @@ function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
             Beta · v0.4
           </span>
           <span className="text-[11px] text-black/55">
-            Test briefs are paid out
+            Test tasks pay real money
           </span>
         </div>
       </div>
@@ -147,22 +147,22 @@ function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
           <div className="relative flex items-center gap-2">
             <Sparkles className="h-3.5 w-3.5 text-[#ffb076]" />
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#b3a4ff]">
-              Quick post
+              Quick add
             </p>
           </div>
           <p className="relative mt-1.5 text-[12px] leading-snug text-white">
-            Need content fast? Drop a brief from your phone in under 60s.
+            Need posts fast? Add a new task in under 60 seconds.
           </p>
           <Link
             href="/admin/briefs/new"
             className="relative mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-white py-2 text-[12px] font-bold text-[#0e0a1f] transition hover:bg-white/90"
           >
-            <Plus className="h-3.5 w-3.5" /> New brief
+            <Plus className="h-3.5 w-3.5" /> New task
           </Link>
         </div>
         <button className="mt-3 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-medium text-black/65 transition hover:bg-black/[0.04] hover:text-black">
           <LogOut className="h-[18px] w-[18px]" />
-          Sign out
+          Log out
         </button>
       </div>
     </div>
@@ -192,7 +192,7 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
         <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-black/45" />
         <input
           type="text"
-          placeholder="Search briefs, creators, submissions…"
+          placeholder="Search tasks, creators, posts…"
           className="h-10 w-full rounded-full border border-black/[0.06] bg-white pl-11 pr-4 text-[13px] text-ink placeholder-black/40 outline-none transition focus:border-[#7B3FE4]/30 focus:ring-2 focus:ring-[#7B3FE4]/15"
         />
         <kbd className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-black/10 bg-[#fbf9f7] px-1.5 py-0.5 text-[10px] font-medium text-black/45 xl:inline-block">
@@ -205,7 +205,7 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
         className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0e0a1f] px-4 py-2 text-[12.5px] font-semibold text-white transition hover:bg-[#2c1d57] sm:inline-flex"
       >
         <Plus className="h-3.5 w-3.5" />
-        <span className="hidden md:inline">Post a brief</span>
+        <span className="hidden md:inline">New task</span>
         <span className="md:hidden">New</span>
       </Link>
 
@@ -225,7 +225,7 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
         </span>
         <span className="hidden flex-col items-start whitespace-nowrap leading-tight xl:flex">
           <span className="text-[12.5px] font-semibold">Adam Dayan</span>
-          <span className="text-[10.5px] text-black/45">Owner · Tier admin</span>
+          <span className="text-[10.5px] text-black/45">Owner · Admin</span>
         </span>
         <ChevronDown className="hidden h-3.5 w-3.5 text-black/45 xl:block" />
       </button>

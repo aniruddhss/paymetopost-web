@@ -39,7 +39,7 @@ const stats = [
     sparkColor: "#ff7a2a",
   },
   {
-    label: "Pending payout",
+    label: "Pending pay",
     value: "$642",
     delta: "Mon",
     trend: "neutral" as const,
@@ -49,7 +49,7 @@ const stats = [
     sparkColor: "#0e0a1f",
   },
   {
-    label: "Live briefs",
+    label: "Open tasks",
     value: "07",
     delta: "+2",
     trend: "up" as const,
@@ -59,7 +59,7 @@ const stats = [
     sparkColor: "#0e0a1f",
   },
   {
-    label: "$ / 1k likes",
+    label: "Pay per 1k likes",
     value: "$2.40",
     delta: "−$0.18",
     trend: "down" as const,
@@ -72,14 +72,14 @@ const stats = [
 
 const navPrimary = [
   { label: "Overview", icon: LayoutDashboard, active: true },
-  { label: "Browse Briefs", icon: Compass },
-  { label: "My Submissions", icon: ClipboardList },
+  { label: "Browse Tasks", icon: Compass },
+  { label: "My Posts", icon: ClipboardList },
   { label: "Earnings", icon: Wallet },
-  { label: "Performance", icon: TrendingUp },
+  { label: "Stats", icon: TrendingUp },
 ];
 const navSecondary = [
   { label: "Settings", icon: Settings },
-  { label: "Help center", icon: LifeBuoy },
+  { label: "Help", icon: LifeBuoy },
 ];
 
 function MiniSparkline({ data, color }: { data: number[]; color: string }) {
@@ -143,7 +143,7 @@ function VelocityRing() {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <p className="text-[7px] font-bold uppercase tracking-wider text-[#8a8a92]">
-          Of $1k
+          Of $1k goal
         </p>
         <p
           className="text-[22px] font-extrabold leading-none tracking-tight text-[#0e0a1f]"
@@ -152,7 +152,7 @@ function VelocityRing() {
           72%
         </p>
         <p className="mt-0.5 text-[8px] text-[#5b5b62]">
-          <b className="text-[#1f9a4d]">$720</b> banked
+          <b className="text-[#1f9a4d]">$720</b> earned
         </p>
       </div>
     </div>
@@ -262,13 +262,13 @@ export function DashboardMock() {
             <div className="relative ml-auto w-full max-w-[240px]">
               <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-[#8a8a92]" />
               <div className="flex h-7 w-full items-center rounded-full border border-black/[0.06] bg-white pl-7 pr-2 text-[10px] text-[#8a8a92]">
-                Search briefs, hashtags…
+                Search tasks…
               </div>
             </div>
 
             <button className="hidden items-center gap-1 rounded-full bg-[#0e0a1f] px-2.5 py-1.5 text-[9.5px] font-semibold text-white sm:inline-flex">
               <Plus className="h-2.5 w-2.5" />
-              New submission
+              New post
             </button>
 
             <div className="relative grid h-7 w-7 shrink-0 place-items-center rounded-full border border-black/[0.06] bg-white">
@@ -304,8 +304,8 @@ export function DashboardMock() {
                   Welcome back, Lassy 👋
                 </h1>
                 <p className="mt-1 text-[11px] text-[#5b5b62]">
-                  You have <b className="text-[#0e0a1f]">3 active briefs</b>{" "}
-                  earning engagement right now.
+                  You have <b className="text-[#0e0a1f]">3 active tasks</b>{" "}
+                  earning right now.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -313,7 +313,7 @@ export function DashboardMock() {
                   <Filter className="h-2.5 w-2.5" /> Last 30 days
                 </button>
                 <button className="inline-flex items-center gap-1 rounded-full bg-[#ff7a2a] px-2.5 py-1 text-[10px] font-semibold text-white">
-                  <Sparkles className="h-2.5 w-2.5" /> Find new briefs
+                  <Sparkles className="h-2.5 w-2.5" /> Find new tasks
                 </button>
               </div>
             </div>
@@ -377,17 +377,17 @@ export function DashboardMock() {
                 <div className="relative grid grid-cols-[1.2fr_1fr] gap-3">
                   <div className="flex flex-col">
                     <span className="inline-flex w-fit items-center gap-1 rounded-full bg-[#ff7a2a]/15 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.14em] text-[#ffb076]">
-                      <Flame className="h-2 w-2" /> Brief of the day
+                      <Flame className="h-2 w-2" /> Top task today
                     </span>
                     <h2
                       className="mt-2 text-[15px] font-extrabold leading-[1.1] md:text-[17px]"
                       style={{ fontFamily: "var(--font-display)" }}
                     >
-                      Recreate the &quot;3-second pet pause&quot; trend.
+                      Make a 3-second pet pause video
                     </h2>
                     <p className="mt-1.5 text-[10px] leading-snug text-white/70">
-                      Top performers earn{" "}
-                      <b className="text-[#ffb076]">$0.05/like</b> with a cap of{" "}
+                      Top creators earn{" "}
+                      <b className="text-[#ffb076]">$0.05 per like</b>, up to{" "}
                       <b className="text-[#ffb076]">$1,400</b>.
                     </p>
 
@@ -406,10 +406,10 @@ export function DashboardMock() {
 
                     <div className="mt-3 flex items-center gap-2">
                       <button className="inline-flex items-center gap-1 rounded-full bg-[#ff7a2a] px-3 py-1.5 text-[10px] font-bold text-white">
-                        Accept & start <ChevronRight className="h-2.5 w-2.5" />
+                        Start now <ChevronRight className="h-2.5 w-2.5" />
                       </button>
                       <button className="inline-flex items-center gap-1 rounded-full border border-white/20 px-3 py-1.5 text-[10px] font-semibold text-white">
-                        <Play className="h-2.5 w-2.5" /> Examples
+                        <Play className="h-2.5 w-2.5" /> See examples
                       </button>
                     </div>
                   </div>
@@ -449,13 +449,13 @@ export function DashboardMock() {
                 <div className="flex items-start justify-between">
                   <div>
                     <p className="text-[8.5px] font-bold uppercase tracking-[0.14em] text-[#8a8a92]">
-                      Weekly velocity
+                      This week
                     </p>
                     <h3
                       className="mt-0.5 text-[13px] font-extrabold tracking-tight text-[#0e0a1f]"
                       style={{ fontFamily: "var(--font-display)" }}
                     >
-                      Earnings on auto-pilot
+                      Your weekly earnings
                     </h3>
                   </div>
                   <span className="grid h-6 w-6 place-items-center rounded-full bg-[#ff7a2a]/10 text-[#ff7a2a]">
@@ -467,7 +467,7 @@ export function DashboardMock() {
                   <VelocityRing />
                   <div className="min-w-0 flex-1">
                     <p className="text-[8px] font-bold uppercase tracking-wider text-[#8a8a92]">
-                      Live last hour
+                      Last hour
                     </p>
                     <p
                       className="mt-0.5 text-[18px] font-extrabold tracking-tight text-[#0e0a1f]"
@@ -476,14 +476,14 @@ export function DashboardMock() {
                       +1,284
                     </p>
                     <p className="text-[8.5px] text-[#5b5b62]">
-                      likes across briefs
+                      likes across tasks
                     </p>
 
                     <div className="mt-2 space-y-1">
                       {[
                         { t: "Cat Video", v: "+612" },
-                        { t: "Plant GRWM", v: "+418" },
-                        { t: "POV reaction", v: "+254" },
+                        { t: "Plant get-ready", v: "+418" },
+                        { t: "Reaction video", v: "+254" },
                       ].map((r) => (
                         <div key={r.t} className="flex items-center gap-1.5">
                           <span className="h-1 w-1 rounded-full bg-[#ff7a2a]" />

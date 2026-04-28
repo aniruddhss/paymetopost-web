@@ -33,19 +33,19 @@ export function AboutUs() {
           <ClipReveal
             as="h2"
             inView
-            text={"A managed network\nfor content that performs"}
+            text={"Simple paid tasks\nfor approved creators"}
             className="mt-6 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           />
           <p className="mt-6 max-w-[520px] text-[15px] leading-relaxed text-[#5b5b62]">
-            Paymetopost connects approved creators with campaigns on TikTok
-            and Instagram. You post on your own channels, and your earnings are tied to
-            real views and engagement.
+            Paymetopost gives approved creators simple paid tasks on TikTok and
+            Instagram. You post on your own account. You earn money based on real
+            views and likes.
           </p>
           <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-[#5b5b62]">
-            Brands and admins stay in control with clear briefs, approval checks, fraud
-            review, and weekly payouts. It is a simple system for creators and a
-            reliable one for teams.
+            Our admin team posts every task and checks every post. You see clear
+            rules and fair pay before you start. Pay arrives every week. Simple for
+            creators. Safe for everyone.
           </p>
           <a
             href="#how"
@@ -69,7 +69,7 @@ export function AboutUs() {
           <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] shadow-[0_30px_60px_-30px_rgba(20,12,8,0.35)]">
             <img
               src="/influencer (4).jpg"
-              alt="Creator filming short-form content with a phone and ring light"
+              alt="Creator filming a paid task on a phone"
               className="h-full w-full object-cover"
               loading="lazy"
             />
@@ -77,7 +77,7 @@ export function AboutUs() {
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-[#0e0a1f] backdrop-blur">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#ff4f7d]" />
-                Filming a paid brief
+                Filming a paid task
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0e0a1f]/85 px-3 py-1.5 text-[11px] font-bold text-white backdrop-blur">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#ffb076]" />

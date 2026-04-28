@@ -35,7 +35,7 @@ const tabs: { id: Tab; label: string; icon: typeof Building2; desc: string }[] =
     id: "workspace",
     label: "Workspace",
     icon: Building2,
-    desc: "Brand, locale, defaults",
+    desc: "Logo, name, defaults",
   },
   {
     id: "billing",
@@ -43,24 +43,24 @@ const tabs: { id: Tab; label: string; icon: typeof Building2; desc: string }[] =
     icon: CreditCard,
     desc: "Cards, invoices, limits",
   },
-  { id: "team", label: "Team & roles", icon: Users, desc: "Seats and permissions" },
+  { id: "team", label: "Team", icon: Users, desc: "Members and roles" },
   {
     id: "notifications",
-    label: "Notifications",
+    label: "Alerts",
     icon: Bell,
-    desc: "Email & in-app alerts",
+    desc: "Email and in-app alerts",
   },
   {
     id: "security",
     label: "Security",
     icon: Lock,
-    desc: "SSO, 2FA, sessions",
+    desc: "Login, 2FA, sessions",
   },
   {
     id: "integrations",
-    label: "Integrations",
+    label: "Connected apps",
     icon: Webhook,
-    desc: "API keys & webhooks",
+    desc: "API keys and webhooks",
   },
 ];
 
@@ -118,7 +118,7 @@ export default function AdminSettings() {
             Settings
           </h1>
           <p className="mt-1 text-[13px] text-black/55">
-            Manage your workspace, billing, team, and integrations.
+            Set up your workspace, billing, team and connected apps.
           </p>
         </div>
         <button className="inline-flex items-center gap-1.5 rounded-full bg-[#0e0a1f] px-5 py-2.5 text-[13px] font-extrabold text-white transition hover:bg-[#2c1d57]">
@@ -274,15 +274,15 @@ function WorkspacePanel() {
   return (
     <>
       <Card
-        title="Brand & identity"
-        desc="How your workspace appears to creators in briefs."
+        title="Logo & name"
+        desc="How your workspace shows to creators on tasks."
         icon={Building2}
       >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Field label="Workspace name">
             <input className={inputCls} defaultValue="Bassline Studio" />
           </Field>
-          <Field label="Display handle" hint="Visible to creators on briefs">
+          <Field label="Display handle" hint="Shows to creators on tasks">
             <input className={inputCls} defaultValue="@basslinestudio" />
           </Field>
           <Field label="Website">
@@ -314,7 +314,7 @@ function WorkspacePanel() {
 
       <Card
         title="Defaults"
-        desc="Applied to every new brief unless overridden."
+        desc="Used for every new task unless changed."
         icon={SettingsIcon}
       >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -326,7 +326,7 @@ function WorkspacePanel() {
               <option>AUD</option>
             </select>
           </Field>
-          <Field label="Default like-window">
+          <Field label="Default like-counting time">
             <select className={inputCls} defaultValue="48h">
               <option>24h</option>
               <option>48h</option>
@@ -340,7 +340,7 @@ function WorkspacePanel() {
               <option>London (UTC+1)</option>
             </select>
           </Field>
-          <Field label="Auto-pause when budget hits">
+          <Field label="Stop tasks when budget hits">
             <select className={inputCls} defaultValue="100">
               <option>80%</option>
               <option>90%</option>
@@ -375,7 +375,7 @@ function BillingPanel({
               $499<span className="text-[12px] text-black/55">/mo</span>
             </p>
             <p className="mt-1 text-[11px] text-black/55">
-              Up to 10 reviewers · 250 briefs/mo
+              Up to 10 reviewers · 250 tasks/mo
             </p>
           </div>
           <div className="rounded-xl border border-black/10 bg-white p-4">
@@ -384,7 +384,7 @@ function BillingPanel({
               $99<span className="text-[12px] text-black/55">/mo</span>
             </p>
             <p className="mt-1 text-[11px] text-black/55">
-              2 reviewers · 25 briefs/mo
+              2 reviewers · 25 tasks/mo
             </p>
           </div>
           <div className="rounded-xl border border-black/10 bg-white p-4">
@@ -424,10 +424,10 @@ function BillingPanel({
 
       <Card title="Spending limits" icon={Lock}>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <Field label="Monthly budget cap">
+          <Field label="Monthly budget max">
             <input className={inputCls} defaultValue="$25,000" />
           </Field>
-          <Field label="Daily ceiling">
+          <Field label="Daily max">
             <input className={inputCls} defaultValue="$1,500" />
           </Field>
         </div>
@@ -472,7 +472,7 @@ function TeamPanel({
     <>
       <Card
         title="Members"
-        desc="4 of 10 seats used on the Studio plan."
+        desc="4 of 10 spots used on the Studio plan."
         icon={Users}
       >
         <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -552,38 +552,38 @@ function NotificationsPanel() {
     a?: keyof typeof prefs;
   }[] = [
     {
-      title: "New submissions",
-      desc: "Ping every time a creator uploads.",
+      title: "New posts",
+      desc: "Get notified when a creator uploads.",
       e: "submissionEmail",
       a: "submissionApp",
     },
     {
-      title: "Payout events",
-      desc: "Batch released, holds, KYC issues.",
+      title: "Pay events",
+      desc: "When a group is sent, on hold, or has ID issues.",
       e: "payoutEmail",
       a: "payoutApp",
     },
     {
-      title: "Daily digest",
+      title: "Daily summary",
       desc: "9:00 AM summary of yesterday's stats.",
       e: "digest",
     },
     {
       title: "Flagged content",
-      desc: "Trust & safety auto-flags.",
+      desc: "Posts our system flagged for safety.",
       e: "flagged",
     },
     {
-      title: "Creator joins",
-      desc: "When a new creator signs up to your briefs.",
+      title: "New creator joins",
+      desc: "When a new creator signs up.",
       e: "creatorJoin",
     },
   ];
 
   return (
     <Card
-      title="Notification preferences"
-      desc="Choose how you'd like to be notified."
+      title="Alert settings"
+      desc="Pick how you want to be told."
       icon={Bell}
     >
       <div className="grid grid-cols-[1fr_80px_80px] border-b border-black/[0.06] pb-2 text-[10.5px] font-bold uppercase tracking-wider text-black/45">
@@ -621,7 +621,7 @@ function SecurityPanel() {
   const [sso, setSso] = useState(false);
   return (
     <>
-      <Card title="Authentication" icon={Shield}>
+      <Card title="Login" icon={Shield}>
         <div className="flex flex-col gap-3">
           <div className="flex items-center gap-3 rounded-xl border border-black/[0.06] bg-[#f8f6f4] p-3.5">
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#1f9a4d]/15 text-[#1f9a4d]">
@@ -629,10 +629,10 @@ function SecurityPanel() {
             </span>
             <div className="flex-1">
               <p className="text-[13px] font-semibold">
-                Two-factor authentication
+                Two-factor login
               </p>
               <p className="text-[11.5px] text-black/55">
-                Required for all admin sessions.
+                Required for all admin logins.
               </p>
             </div>
             <Toggle checked={tfa} onChange={setTfa} />
@@ -649,7 +649,7 @@ function SecurityPanel() {
             </div>
             <Toggle checked={sso} onChange={setSso} />
           </div>
-          <Field label="Force re-login window">
+          <Field label="Ask to log in again every">
             <select className={inputCls} defaultValue="14d">
               <option>1d</option>
               <option>7d</option>
@@ -660,7 +660,7 @@ function SecurityPanel() {
         </div>
       </Card>
 
-      <Card title="Active sessions" desc="3 active in the last 24h">
+      <Card title="Active sessions" desc="3 active in the last 24 hours">
         <div className="overflow-hidden rounded-xl border border-black/[0.06]">
           {[
             {
@@ -704,7 +704,7 @@ function SecurityPanel() {
               </div>
               {!s.cur && (
                 <button className="text-[11.5px] font-semibold text-[#ff4f7d] hover:underline">
-                  Revoke
+                  Log out
                 </button>
               )}
             </div>
@@ -728,7 +728,7 @@ function IntegrationsPanel({
     <>
       <Card
         title="API keys"
-        desc="Use these to integrate Paymetopost with your stack."
+        desc="Use these to connect Paymetopost to your own tools."
         icon={KeyRound}
       >
         <div className="flex items-center gap-2 rounded-xl border border-black/[0.06] bg-[#f8f6f4] px-3.5 py-3">
@@ -754,11 +754,11 @@ function IntegrationsPanel({
           </button>
         </div>
         <button className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#7B3FE4] hover:underline">
-          <Plus className="h-3.5 w-3.5" /> Generate new key
+          <Plus className="h-3.5 w-3.5" /> Make a new key
         </button>
       </Card>
 
-      <Card title="Webhooks" desc="POST events to your endpoints." icon={Webhook}>
+      <Card title="Webhooks" desc="Send events to your own URLs." icon={Webhook}>
         <div className="overflow-x-auto rounded-xl border border-black/[0.06]">
           <div className="min-w-[560px]">
           {[
@@ -809,10 +809,10 @@ function IntegrationsPanel({
       <Card title="Connected apps">
         <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
           {[
-            { name: "Slack", desc: "Submissions to #content-ops", on: true },
-            { name: "Notion", desc: "Sync briefs to a database", on: true },
+            { name: "Slack", desc: "Posts to #content-ops", on: true },
+            { name: "Notion", desc: "Sync tasks to a database", on: true },
             { name: "Zapier", desc: "5,000+ automations", on: false },
-            { name: "Stripe", desc: "Payment infrastructure", on: true },
+            { name: "Stripe", desc: "Payments", on: true },
           ].map((c) => (
             <div
               key={c.name}

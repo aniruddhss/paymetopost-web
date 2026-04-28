@@ -40,7 +40,7 @@ const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 const stats = [
   {
-    label: "Spend this week",
+    label: "Spent this week",
     value: "$4,820",
     delta: "+12.3%",
     trend: "up",
@@ -48,7 +48,7 @@ const stats = [
     color: "from-[#7B3FE4] to-[#ff4f7d]",
   },
   {
-    label: "Likes generated",
+    label: "Total likes",
     value: "1.84M",
     delta: "+22%",
     trend: "up",
@@ -56,11 +56,11 @@ const stats = [
     color: "from-[#b07bff] to-[#7B3FE4]",
   },
   {
-    label: "Avg cost / 1k likes",
+    label: "Cost per 1k likes",
     value: "$2.62",
     delta: "−$0.18",
     trend: "down",
-    sub: "target: $2.50",
+    sub: "goal: $2.50",
     color: "from-[#6cc6ff] to-[#41abff]",
   },
   {
@@ -78,7 +78,7 @@ const queue = [
     id: "S-2049",
     creator: "@thedoglife",
     avatar: "TD",
-    brief: "Funny pet voiceover trend",
+    brief: "Funny pet voiceover",
     platform: "TikTok",
     submittedAt: "2m ago",
     status: "pending",
@@ -88,17 +88,17 @@ const queue = [
     id: "S-2048",
     creator: "@morningritual",
     avatar: "MR",
-    brief: "Aesthetic GRWM short",
+    brief: "Get-ready short video",
     platform: "Instagram",
     submittedAt: "14m ago",
     status: "pending",
-    flag: "Possible reposted clip",
+    flag: "May be a re-posted clip",
   },
   {
     id: "S-2047",
     creator: "@quickrecipes",
     avatar: "QR",
-    brief: "Cooking dupe in 60 seconds",
+    brief: "60-second cooking video",
     platform: "Instagram",
     submittedAt: "32m ago",
     status: "pending",
@@ -108,7 +108,7 @@ const queue = [
     id: "S-2046",
     creator: "@reactqueen",
     avatar: "RQ",
-    brief: "POV reaction to viral clip",
+    brief: "Reaction to a popular clip",
     platform: "TikTok",
     submittedAt: "1h ago",
     status: "approved",
@@ -119,31 +119,31 @@ const queue = [
 const liveBriefs = [
   {
     id: 1,
-    title: "Funny pet voiceover trend",
+    title: "Funny pet voiceover",
     fill: 9,
     total: 24,
     spent: 247,
     budget: 650,
     likes: "412k",
     cpl: "$0.59 / 1k",
-    badge: "Trending",
+    badge: "Popular",
     badgeColor: "bg-[#ff4f7d]/15 text-[#ff4f7d]",
   },
   {
     id: 3,
-    title: "Aesthetic GRWM short",
+    title: "Get-ready short video",
     fill: 4,
     total: 18,
     spent: 218,
     budget: 1200,
     likes: "210k",
     cpl: "$1.04 / 1k",
-    badge: "Best match",
+    badge: "Best fit",
     badgeColor: "bg-[#1f9a4d]/15 text-[#1f9a4d]",
   },
   {
     id: 5,
-    title: "Cooking dupe in 60 seconds",
+    title: "60-second cooking video",
     fill: 3,
     total: 15,
     spent: 145,
@@ -165,34 +165,27 @@ export default function AdminOverview() {
 
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7B3FE4]/25 bg-[#7B3FE4]/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#7B3FE4]">
-              <Sparkles className="h-3 w-3" /> Admin console
-            </span>
             <h1
-              className="mt-3 text-[clamp(2rem,3.4vw,2.8rem)] font-extrabold leading-[1.05] text-ink"
+              className="text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-none text-ink"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Good morning, Adam.
-              <br />
-              <span className="text-[#7B3FE4]">12 submissions</span> are waiting
-              for review.
+              Overview
             </h1>
-            <p className="mt-3 max-w-xl text-[13.5px] leading-relaxed text-black/60">
-              Keep your creators flowing — drop fresh briefs, approve good
-              content, and watch your cost-per-like trend down.
+            <p className="mt-2 max-w-xl text-[13.5px] leading-relaxed text-black/60">
+              Hi Adam. <b className="text-[#7B3FE4]">12 posts</b> are waiting for review.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <Link
                 href="/admin/briefs/new"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#0e0a1f] px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#2c1d57]"
               >
-                <Plus className="h-3.5 w-3.5" /> Post a new brief
+                <Plus className="h-3.5 w-3.5" /> Add a new task
               </Link>
               <Link
                 href="/admin/submissions"
                 className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-5 py-2.5 text-[13px] font-semibold text-ink transition hover:bg-black/[0.03]"
               >
-                <ClipboardCheck className="h-3.5 w-3.5" /> Review queue
+                <ClipboardCheck className="h-3.5 w-3.5" /> Review posts
               </Link>
             </div>
           </div>
@@ -215,7 +208,7 @@ export default function AdminOverview() {
                 Live
               </p>
               <p className="mt-1 text-[36px] font-extrabold leading-none text-ink">7</p>
-              <p className="mt-1 text-[11px] text-black/55">briefs running</p>
+              <p className="mt-1 text-[11px] text-black/55">tasks running</p>
               <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#1f9a4d]/15 px-2 py-0.5 text-[10px] font-bold text-[#1f9a4d] ring-1 ring-[#1f9a4d]/20">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#1f9a4d]" />
                 healthy
@@ -272,7 +265,7 @@ export default function AdminOverview() {
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#7B3FE4]/10 text-[#7B3FE4]">
               <Megaphone className="h-4 w-4" />
             </span>
-            <h2 className="text-[16px] font-bold text-ink">Live briefs</h2>
+            <h2 className="text-[16px] font-bold text-ink">Live tasks</h2>
             <Link
               href="/admin/briefs"
               className="ml-auto inline-flex items-center gap-1 text-[11.5px] font-semibold text-black/55 hover:text-ink"
@@ -308,7 +301,7 @@ export default function AdminOverview() {
                   <div className="mt-3 grid grid-cols-2 gap-3">
                     <div>
                       <p className="text-[10px] uppercase tracking-wider text-black/45">
-                        Slots
+                        Spots
                       </p>
                       <p className="mt-0.5 text-[12px] font-semibold">
                         {b.fill}/{b.total}
@@ -345,8 +338,8 @@ export default function AdminOverview() {
           <div className="hidden md:block">
             <div className="flex flex-col">
               <div className="grid grid-cols-[1.4fr_110px_130px_90px_44px] gap-2 border-b border-black/[0.07] pb-2 text-[10.5px] font-bold uppercase tracking-[0.14em] text-black/40">
-                <span>Brief</span>
-                <span>Slots</span>
+                <span>Task</span>
+                <span>Spots</span>
                 <span>Spent</span>
                 <span>CPL</span>
                 <span></span>
@@ -396,7 +389,7 @@ export default function AdminOverview() {
                     <Link
                       href={`/admin/briefs/${b.id}`}
                       className="grid h-8 w-8 place-items-center rounded-full border border-black/10 bg-black/[0.04] text-black/70 transition hover:text-ink"
-                      aria-label="Open brief"
+                      aria-label="Open task"
                     >
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
@@ -413,9 +406,9 @@ export default function AdminOverview() {
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#7B3FE4]/15 text-[#7B3FE4]">
               <ClipboardCheck className="h-4 w-4" />
             </span>
-            <h2 className="text-[16px] font-bold text-ink">Review queue</h2>
+            <h2 className="text-[16px] font-bold text-ink">Posts to review</h2>
             <span className="ml-auto rounded-full bg-[#ff4f7d]/15 px-2 py-0.5 text-[10.5px] font-bold text-[#ff7a9c]">
-              {queue.filter((q) => q.status === "pending").length} pending
+              {queue.filter((q) => q.status === "pending").length} waiting
             </span>
           </div>
 
@@ -478,7 +471,7 @@ export default function AdminOverview() {
             href="/admin/submissions"
             className="mt-4 inline-flex w-full items-center justify-center gap-1 rounded-full border border-black/10 bg-black/[0.04] py-2 text-[12px] font-semibold text-ink transition hover:bg-black/[0.08]"
           >
-            Open full review queue <ArrowUpRight className="h-3 w-3" />
+            See all posts to review <ArrowUpRight className="h-3 w-3" />
           </Link>
         </div>
       </section>
@@ -494,10 +487,10 @@ export default function AdminOverview() {
           </span>
           <p className="mt-3 text-[14.5px] font-bold text-ink">Creators</p>
           <p className="mt-1 text-[12.5px] leading-snug text-black/55">
-            Browse who&apos;s active, who&apos;s flagged, and tier eligibility.
+            See who&apos;s active, who&apos;s flagged, and who can level up.
           </p>
           <span className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-semibold text-black/65 group-hover:text-ink">
-            Manage roster <ArrowUpRight className="h-3 w-3" />
+            Manage creators <ArrowUpRight className="h-3 w-3" />
           </span>
         </Link>
         <Link
@@ -507,12 +500,12 @@ export default function AdminOverview() {
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#1f9a4d]/15 text-[#1f9a4d]">
             <Wallet className="h-5 w-5" />
           </span>
-          <p className="mt-3 text-[14.5px] font-bold text-ink">Payouts</p>
+          <p className="mt-3 text-[14.5px] font-bold text-ink">Pay creators</p>
           <p className="mt-1 text-[12.5px] leading-snug text-black/55">
-            $1,240 ready to release across 38 creators this batch.
+            $1,240 ready to send to 38 creators in this batch.
           </p>
           <span className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-semibold text-black/65 group-hover:text-ink">
-            Run payout batch <ArrowUpRight className="h-3 w-3" />
+            Send pay <ArrowUpRight className="h-3 w-3" />
           </span>
         </Link>
         <div className="rounded-2xl border border-[#7B3FE4]/20 bg-[#7B3FE4]/[0.06] p-5">
@@ -520,13 +513,13 @@ export default function AdminOverview() {
             <Hourglass className="h-5 w-5" />
           </span>
           <p className="mt-3 text-[14.5px] font-bold text-[#ffb076]">
-            QA threshold alert
+            Review delay alert
           </p>
           <p className="mt-1 text-[12.5px] leading-snug text-black/65">
-            <span className="font-bold text-ink">3 briefs</span> have been in review for &gt;48h. Auto-release scheduled in 6h.
+            <span className="font-bold text-ink">3 tasks</span> have been waiting more than 48 hours. Auto-approve in 6 hours.
           </p>
           <button className="mt-3 inline-flex items-center gap-1 rounded-full bg-black/[0.08] px-3 py-1.5 text-[11.5px] font-semibold text-ink transition hover:bg-black/[0.14]">
-            Investigate
+            Take a look
           </button>
         </div>
       </section>
@@ -537,10 +530,10 @@ export default function AdminOverview() {
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#ff4f7d]/15 text-[#ff4f7d]">
             <Heart className="h-4 w-4" />
           </span>
-          <h2 className="text-[16px] font-bold text-ink">Recently posted briefs</h2>
+          <h2 className="text-[16px] font-bold text-ink">Recently added tasks</h2>
         </div>
         <p className="text-[12.5px] text-black/55">
-          Quick recap of the last few briefs you&apos;ve published.
+          A quick recap of the last few tasks you&apos;ve added.
         </p>
       </section>
     </div>

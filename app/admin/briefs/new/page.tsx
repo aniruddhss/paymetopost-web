@@ -46,14 +46,14 @@ const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 const STEPS = [
   { id: 1, label: "Type & basics", icon: Sparkles },
-  { id: 2, label: "Brief details", icon: ListChecks },
-  { id: 3, label: "Pay & quantity", icon: DollarSign },
-  { id: 4, label: "Examples & assets", icon: ImageIcon },
-  { id: 5, label: "Review & publish", icon: Send },
+  { id: 2, label: "Task details", icon: ListChecks },
+  { id: 3, label: "Pay & how many", icon: DollarSign },
+  { id: 4, label: "Examples & files", icon: ImageIcon },
+  { id: 5, label: "Review & post", icon: Send },
 ];
 
 type Form = {
-  type: "Posting" | "Account mgmt";
+  type: "Post a video" | "Run an account";
   platform: "TikTok" | "Instagram" | "Both";
   title: string;
   brand: string;
@@ -75,7 +75,7 @@ type Form = {
 };
 
 const initial: Form = {
-  type: "Posting",
+  type: "Post a video",
   platform: "TikTok",
   title: "",
   brand: "",
@@ -152,17 +152,16 @@ export default function NewBriefPage() {
             href="/admin/briefs"
             className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-black/55 transition hover:text-ink"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> All briefs
+            <ArrowLeft className="h-3.5 w-3.5" /> All tasks
           </Link>
           <h1
             className="mt-2 text-[clamp(1.6rem,2.6vw,2.2rem)] font-extrabold leading-[1.05]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Post a new brief
+            Add a new task
           </h1>
           <p className="mt-1 text-[13px] text-black/55">
-            Creators see this exactly as you write it. Be vivid, specific, and
-            direct.
+            Creators see this exactly how you write it. Be clear and to the point.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -170,7 +169,7 @@ export default function NewBriefPage() {
             onClick={() => setShowPreview(true)}
             className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.04] px-4 py-2 text-[12.5px] font-semibold text-ink transition hover:bg-black/[0.08]"
           >
-            <Eye className="h-3.5 w-3.5" /> Preview as creator
+            <Eye className="h-3.5 w-3.5" /> See as creator
           </button>
           <button className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.04] px-4 py-2 text-[12.5px] font-semibold text-ink transition hover:bg-black/[0.08]">
             <Save className="h-3.5 w-3.5" /> Save draft
@@ -230,9 +229,9 @@ export default function NewBriefPage() {
             >
               {step === 1 && (
                 <div className="flex flex-col gap-5">
-                  <Field label="Brief type" required>
+                  <Field label="Task type" required>
                     <div className="grid gap-2 sm:grid-cols-2">
-                      {(["Posting", "Account mgmt"] as const).map((t) => {
+                      {(["Post a video", "Run an account"] as const).map((t) => {
                         const active = form.type === t;
                         return (
                           <button
@@ -246,12 +245,12 @@ export default function NewBriefPage() {
                           >
                             <span
                               className={`grid h-8 w-8 place-items-center rounded-lg ${
-                                t === "Posting"
+                                t === "Post a video"
                                   ? "bg-[#ff4f7d]/20 text-[#ff7a9c]"
                                   : "bg-[#7B3FE4]/20 text-[#b07bff]"
                               }`}
                             >
-                              {t === "Posting" ? (
+                              {t === "Post a video" ? (
                                 <Heart className="h-4 w-4" />
                               ) : (
                                 <Users className="h-4 w-4" />
@@ -260,9 +259,9 @@ export default function NewBriefPage() {
                             <div>
                               <p className="text-[13.5px] font-bold">{t}</p>
                               <p className="mt-0.5 text-[11.5px] text-black/55">
-                                {t === "Posting"
-                                  ? "Existing creators post on their page. Pay per like."
-                                  : "Anyone manages a fresh account. Pay monthly retainer."}
+                                {t === "Post a video"
+                                  ? "Creators post on their own page. Pay per like."
+                                  : "Anyone runs a fresh account for monthly pay."}
                               </p>
                             </div>
                             {active && (
@@ -299,35 +298,35 @@ export default function NewBriefPage() {
                     </div>
                   </Field>
 
-                  <Field label="Brief title" required hint="What creators see first — keep it punchy.">
+                  <Field label="Task title" required hint="What creators see first — keep it short and clear.">
                     <input
                       value={form.title}
                       onChange={(e) => update("title", e.target.value)}
-                      placeholder="e.g. Funny pet voiceover trend"
+                      placeholder="e.g. Funny pet voiceover"
                       className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                     />
                   </Field>
 
                   <div className="grid gap-4 md:grid-cols-2">
-                    <Field label="Brand / Client">
+                    <Field label="Tag (internal)">
                       <input
                         value={form.brand}
                         onChange={(e) => update("brand", e.target.value)}
-                        placeholder="e.g. PetParade Co."
+                        placeholder="e.g. Spring 2026 batch"
                         className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                       />
                     </Field>
-                    <Field label="Submission window">
+                    <Field label="Time to post">
                       <input
                         value={form.duration}
                         onChange={(e) => update("duration", e.target.value)}
-                        placeholder="e.g. 36h, 48h, Ongoing"
+                        placeholder="e.g. 36h, 48h, Open"
                         className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                       />
                     </Field>
                   </div>
 
-                  <Field label="Niches" hint="Pick all that apply — used for creator matching.">
+                  <Field label="Topics" hint="Pick all that fit — used to match creators.">
                     <div className="flex flex-wrap gap-2">
                       {NICHE_OPTIONS.map((n) => {
                         const active = form.niches.includes(n);
@@ -361,28 +360,28 @@ export default function NewBriefPage() {
               {step === 2 && (
                 <div className="flex flex-col gap-5">
                   <Field
-                    label="Brief summary"
+                    label="Task summary"
                     required
-                    hint="2-3 punchy sentences describing the creative direction."
+                    hint="2-3 short, clear sentences about what you want."
                   >
                     <textarea
                       value={form.summary}
                       onChange={(e) => update("summary", e.target.value)}
                       rows={4}
-                      placeholder="We want short, snappy POV-style videos where you give your pet a funny inner-monologue voiceover…"
+                      placeholder="We want short funny videos where you give your pet a silly inner-voice voiceover…"
                       className="w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 py-3 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                     />
                     <button className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#7B3FE4]/30 bg-[#7B3FE4]/[0.06] px-3 py-1 text-[10.5px] font-semibold text-[#ffb076] transition hover:bg-[#7B3FE4]/15">
-                      <Wand2 className="h-3 w-3" /> Improve with AI
+                      <Wand2 className="h-3 w-3" /> Make better with AI
                     </button>
                   </Field>
 
                   <ListField
-                    label="Requirements"
+                    label="Rules"
                     icon={ListChecks}
                     iconColor="text-white"
                     iconBg="bg-[#0e0a1f]"
-                    placeholder="e.g. Vertical 9:16, 12-24 seconds long"
+                    placeholder="e.g. Vertical video, 12 to 24 seconds long"
                     values={form.requirements}
                     onChange={(v) => update("requirements", v)}
                   />
@@ -402,13 +401,13 @@ export default function NewBriefPage() {
                       icon={XCircle}
                       iconColor="text-[#ff9bb3]"
                       iconBg="bg-[#ff4f7d]/15"
-                      placeholder="No paid ads / boosted posts"
+                      placeholder="No paid ads or boosted posts"
                       values={form.dontList}
                       onChange={(v) => update("dontList", v)}
                     />
                   </div>
 
-                  <Field label="Required hashtags" hint="Comma-separated. Tap a chip to remove.">
+                  <Field label="Hashtags to use" hint="Comma-separated. Tap a chip to remove.">
                     <ChipInput
                       values={form.hashtags}
                       onChange={(v) => update("hashtags", v)}
@@ -418,11 +417,11 @@ export default function NewBriefPage() {
                   </Field>
 
                   <ListField
-                    label="Suggested hooks"
+                    label="Hook ideas"
                     icon={Lightbulb}
                     iconColor="text-[#ffb076]"
                     iconBg="bg-[#7B3FE4]/15"
-                    placeholder='POV: my dog finally tells me what he really thinks…'
+                    placeholder='e.g. "My dog finally tells me what he really thinks…"'
                     values={form.hooks}
                     onChange={(v) => update("hooks", v)}
                   />
@@ -431,7 +430,7 @@ export default function NewBriefPage() {
                     <input
                       value={form.audio}
                       onChange={(e) => update("audio", e.target.value)}
-                      placeholder="Original — please use your own voice"
+                      placeholder="Original — use your own voice"
                       className="h-11 w-full rounded-xl border border-black/10 bg-[#f8f6f4] px-4 text-[13.5px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/50 focus:ring-2 focus:ring-[#7B3FE4]/20"
                     />
                   </Field>
@@ -440,24 +439,24 @@ export default function NewBriefPage() {
 
               {step === 3 && (
                 <div className="flex flex-col gap-5">
-                  <Field label="Pay model" required>
+                  <Field label="How to pay" required>
                     <div className="grid gap-2 sm:grid-cols-3">
                       {(
                         [
                           {
                             id: "per-like",
                             label: "Per like",
-                            desc: "Best for posting briefs",
+                            desc: "Best for post-a-video tasks",
                           },
                           {
                             id: "monthly",
-                            label: "Monthly retainer",
-                            desc: "Best for account mgmt",
+                            label: "Monthly pay",
+                            desc: "Best for run-an-account tasks",
                           },
                           {
                             id: "flat",
-                            label: "Flat fee",
-                            desc: "Test or one-off briefs",
+                            label: "Fixed pay",
+                            desc: "For test or one-off tasks",
                           },
                         ] as const
                       ).map((m) => {
@@ -498,7 +497,7 @@ export default function NewBriefPage() {
                       </div>
                     </Field>
                     {form.payMode === "per-like" && (
-                      <Field label="Cap per video" required>
+                      <Field label="Max per video" required>
                         <div className="relative">
                           <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[13px] text-black/45">
                             $
@@ -512,7 +511,7 @@ export default function NewBriefPage() {
                         </div>
                       </Field>
                     )}
-                    <Field label="Videos / creators needed" required>
+                    <Field label="How many videos / creators" required>
                       <input
                         type="number"
                         min={1}
@@ -525,7 +524,7 @@ export default function NewBriefPage() {
                     </Field>
                   </div>
 
-                  <Field label="Min audience required">
+                  <Field label="Min followers needed">
                     <input
                       value={form.followersMin}
                       onChange={(e) => update("followersMin", e.target.value)}
@@ -539,13 +538,13 @@ export default function NewBriefPage() {
                     <div className="flex items-center gap-2">
                       <Sparkles className="h-4 w-4 text-[#ffb076]" />
                       <p className="text-[11px] font-bold uppercase tracking-wider text-[#ffb076]">
-                        Cost projection
+                        Cost guess
                       </p>
                     </div>
                     <div className="mt-3 grid gap-3 sm:grid-cols-3">
                       <div>
                         <p className="text-[10.5px] uppercase tracking-wider text-black/45">
-                          Max possible spend
+                          Most you might spend
                         </p>
                         <p className="mt-1 text-[24px] font-extrabold leading-none">
                           ${estimate.max.toLocaleString()}
@@ -553,13 +552,13 @@ export default function NewBriefPage() {
                       </div>
                       <div>
                         <p className="text-[10.5px] uppercase tracking-wider text-black/45">
-                          Equivalent CPL
+                          Cost per 1k likes
                         </p>
                         <p className="mt-1 text-[16px] font-bold">{estimate.cpl}</p>
                       </div>
                       <div>
                         <p className="text-[10.5px] uppercase tracking-wider text-black/45">
-                          Est. likes generated
+                          Likes you may get
                         </p>
                         <p className="mt-1 text-[16px] font-bold">
                           {form.payMode === "per-like" && parseFloat(form.pay) > 0
@@ -575,8 +574,8 @@ export default function NewBriefPage() {
               {step === 4 && (
                 <div className="flex flex-col gap-5">
                   <Field
-                    label="Reference examples"
-                    hint="Drop screenshots or paste URLs. 3-6 examples convert best."
+                    label="Example videos"
+                    hint="Drop screenshots or paste links. 3 to 6 examples work best."
                   >
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                       {form.examples.map((e) => (
@@ -630,7 +629,7 @@ export default function NewBriefPage() {
                     </div>
                   </Field>
 
-                  <Field label="Brief assets" hint="PDFs, brand guides, logo packs.">
+                  <Field label="Task files" hint="PDFs, brand kits, logos.">
                     <button className="flex w-full items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-black/15 bg-[#f8f6f4] py-8 text-black/65 transition hover:border-[#7B3FE4]/40 hover:bg-[#7B3FE4]/[0.04] hover:text-[#7B3FE4]">
                       <Upload className="h-5 w-5" />
                       <div className="text-left">
@@ -668,7 +667,7 @@ export default function NewBriefPage() {
               </button>
             ) : (
               <button className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#1f9a4d] to-[#9bdc63] px-5 py-2 text-[12.5px] font-extrabold text-[#0a0716] transition hover:opacity-95">
-                <Send className="h-3.5 w-3.5" /> Publish brief
+                <Send className="h-3.5 w-3.5" /> Post task
               </button>
             )}
           </div>
@@ -859,23 +858,23 @@ function ReviewSummary({
         <div className="flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4 text-[#1f9a4d]" />
           <p className="text-[12.5px] font-bold text-[#1f9a4d]">
-            Looks good — ready to publish
+            Looks good — ready to post
           </p>
         </div>
         <p className="mt-1 text-[12px] text-black/65">
-          Once published, creators see this in their feed within 60 seconds.
+          When you post, creators will see this in their feed within 60 seconds.
         </p>
       </div>
 
       <div className="rounded-2xl border border-black/[0.07] bg-white p-5">
         <Row label="Type" value={`${form.type} · ${form.platform}`} />
         <Row label="Title" value={form.title || "—"} />
-        <Row label="Brand" value={form.brand || "—"} />
+        <Row label="Tag" value={form.brand || "—"} />
         <Row
-          label="Niches"
+          label="Topics"
           value={form.niches.length ? form.niches.join(", ") : "—"}
         />
-        <Row label="Pay model" value={form.payMode} />
+        <Row label="How to pay" value={form.payMode} />
         <Row
           label="Pay"
           value={`$${form.pay} ${
@@ -887,20 +886,20 @@ function ReviewSummary({
           }`}
         />
         {form.payMode === "per-like" && (
-          <Row label="Cap" value={`$${form.cap} per video`} />
+          <Row label="Max" value={`$${form.cap} per video`} />
         )}
         <Row label="Videos needed" value={String(form.videosNeeded)} />
         <Row
-          label="Max budget"
+          label="Most you might spend"
           value={`$${estimate.max.toLocaleString()}`}
           highlight
         />
-        <Row label="Window" value={form.duration} />
+        <Row label="Time to post" value={form.duration} />
         <Row
           label="Hashtags"
           value={form.hashtags.length ? form.hashtags.join(" ") : "—"}
         />
-        <Row label="Examples" value={`${form.examples.length} attached`} />
+        <Row label="Examples" value={`${form.examples.length} added`} />
       </div>
     </div>
   );
@@ -969,10 +968,10 @@ function BriefPreview({
           {form.type}
         </p>
         <p className="mt-0.5 text-[14px] font-bold leading-tight">
-          {form.title || "Your brief title appears here"}
+          {form.title || "Your task title goes here"}
         </p>
         <p className="mt-2 line-clamp-3 text-[11.5px] leading-relaxed text-black/55">
-          {form.summary || "Your summary will preview here as creators see it."}
+          {form.summary || "Your summary will show here just like creators see it."}
         </p>
 
         <div className="mt-3 flex items-end justify-between">
@@ -982,15 +981,15 @@ function BriefPreview({
             </p>
             <p className="text-[10px] text-black/45">
               {form.payMode === "per-like"
-                ? `per like · $${form.cap} cap`
+                ? `per like · max $${form.cap}`
                 : form.payMode === "monthly"
                 ? "per month"
-                : "flat fee"}
+                : "fixed pay"}
             </p>
           </div>
           <div className="text-right">
             <p className="text-[10px] uppercase tracking-wider text-black/45">
-              Max spend
+              Most spend
             </p>
             <p className="text-[12.5px] font-bold">
               ${estimate.max.toLocaleString()}
@@ -999,7 +998,7 @@ function BriefPreview({
         </div>
 
         <button className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-full bg-white py-2 text-[11.5px] font-bold text-[#0e0a1f]">
-          <Eye className="h-3 w-3" /> View brief
+          <Eye className="h-3 w-3" /> See task
         </button>
       </div>
     </div>

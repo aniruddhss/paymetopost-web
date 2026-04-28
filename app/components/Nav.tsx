@@ -61,7 +61,7 @@ export function Nav() {
             href="/signup"
             className="hidden sm:inline-flex items-center rounded-full bg-[#7056fe] px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_22px_-10px_rgba(112,86,254,0.6)] transition hover:bg-[#5e44f0]"
           >
-            Apply Now
+            Sign Up
           </a>
           <button
             aria-label="Toggle menu"
@@ -103,7 +103,7 @@ export function Nav() {
                 onClick={() => setOpen(false)}
                 className="inline-flex w-full items-center justify-center rounded-full bg-[#7056fe] px-4 py-2.5 text-[14px] font-semibold text-white"
               >
-                Apply Now
+                Sign Up
               </a>
             </li>
           </ul>

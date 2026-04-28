@@ -23,17 +23,17 @@ const perks = [
   {
     icon: Wallet,
     title: "Paid per like",
-    body: "Earn directly from the engagement your content drives.",
+    body: "Earn money from every like your post gets.",
   },
   {
     icon: ShieldCheck,
-    title: "Verified brands only",
-    body: "Every brief is reviewed before it lands in your feed.",
+    title: "Approved tasks only",
+    body: "Our admin team checks every task before you see it.",
   },
   {
     icon: TrendingUp,
-    title: "Beta payout boost",
-    body: "Top testers unlock a 1.5x multiplier each week.",
+    title: "Bonus pay in beta",
+    body: "Top creators earn 1.5x extra each week during beta.",
   },
 ];
 
@@ -136,8 +136,8 @@ export function AuthForm({ mode }: { mode: Mode }) {
             </span>
           </h1>
           <p className="mt-4 max-w-md text-[14px] leading-relaxed text-white/70">
-            Sign in to grab fresh briefs, track your likes-to-cash rate, and watch
-            your payout meter climb in real time.
+            Sign in to find new tasks, post on your account, and see your weekly
+            pay grow.
           </p>
 
           {/* Floating brief preview card */}
@@ -153,15 +153,15 @@ export function AuthForm({ mode }: { mode: Mode }) {
               </span>
               <div className="flex-1">
                 <p className="text-[12.5px] font-bold">Funny pet voiceover</p>
-                <p className="text-[11px] text-white/55">TikTok · trending</p>
+                <p className="text-[11px] text-white/55">TikTok · popular task</p>
               </div>
               <span className="inline-flex items-center gap-1 rounded-full bg-[#1f9a4d]/25 px-2 py-0.5 text-[10px] font-bold text-[#9bf2bf] ring-1 ring-[#1f9a4d]/40">
                 <Flame className="h-2.5 w-2.5" /> Live
               </span>
             </div>
             <div className="mt-3 flex items-center justify-between text-[11px]">
-              <span className="text-white/55">Earning</span>
-              <span className="font-bold text-[#ffb076]">$0.04 / like</span>
+              <span className="text-white/55">You earn</span>
+              <span className="font-bold text-[#ffb076]">$0.04 per like</span>
             </div>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
               <motion.div
@@ -171,7 +171,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                 className="h-full rounded-full bg-gradient-to-r from-[#ffb076] to-[#ff4f7d]"
               />
             </div>
-            <p className="mt-2 text-[10.5px] text-white/50">9 / 24 slots filled</p>
+            <p className="mt-2 text-[10.5px] text-white/50">9 of 24 spots taken</p>
           </motion.div>
 
           <ul className="mt-6 grid gap-2.5">
@@ -238,12 +238,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
             className="mt-3 text-[28px] font-extrabold leading-[1.1] text-[#0e0a1f] sm:text-[32px]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            {isSignup ? "Start earning today." : "Sign in to your dashboard."}
+            {isSignup ? "Start earning today." : "Log in to your dashboard."}
           </h2>
           <p className="mt-2 text-[13.5px] text-[#5b5b62]">
             {isSignup
-              ? "It takes under a minute. No credit card needed."
-              : "Pick up where you left off — your briefs are waiting."}
+              ? "Takes less than a minute. No card needed."
+              : "Welcome back. Your tasks are waiting."}
           </p>
 
           {/* OAuth buttons (visual only) */}
@@ -381,11 +381,11 @@ export function AuthForm({ mode }: { mode: Mode }) {
               {submitting ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  {isSignup ? "Creating your account…" : "Signing in…"}
+                  {isSignup ? "Creating your account…" : "Logging in…"}
                 </>
               ) : (
                 <>
-                  {isSignup ? "Create account" : "Sign in"}
+                  {isSignup ? "Create account" : "Log in"}
                   <ArrowRight className="h-4 w-4" />
                 </>
               )}
@@ -400,7 +400,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                   href="/login"
                   className="font-bold text-[#7B3FE4] hover:underline"
                 >
-                  Sign in
+                  Log in
                 </Link>
               </>
             ) : (
@@ -420,7 +420,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           <div className="mt-5 flex items-center gap-3">
             <span className="h-px flex-1 bg-black/[0.08]" />
             <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#8a8a92]">
-              Internal
+              Admin only
             </span>
             <span className="h-px flex-1 bg-black/[0.08]" />
           </div>
