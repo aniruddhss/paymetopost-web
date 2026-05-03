@@ -159,56 +159,38 @@ export function WhyChooseUs() {
           <ClipReveal
             as="h2"
             inView
-            text={"Simple, safe,\nand clear for everyone"}
+            text={"Clear, performance-based\nearnings"}
             className="mt-6 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           />
-          <p className="mt-5 max-w-[560px] text-[15px] leading-relaxed text-[#5b5b62]">
-            Approved creators only. Clear rules for every task. Weekly pay that
-            is easy to follow.
-          </p>
 
-          <ul className="mt-8 flex flex-col">
-            {features.map((f, i) => {
-              const isActive = i === active;
-              return (
-                <li
-                  key={f.title}
-                  onClick={() => setActive(i)}
-                  className={`cursor-pointer border-b border-black/10 transition-colors duration-200 ${
-                    isActive ? `${f.bgColor} rounded-2xl ring-1 ${f.ringColor} mt-2 mb-2 p-5 border-b-0` : "py-4 hover:bg-black/[0.02] px-2 rounded-xl border-b border-transparent"
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <p className={`font-bold transition-all duration-200 ${isActive ? "text-[15px] text-[#0e0a1f]" : "text-[17px] text-[#0e0a1f] font-medium"}`}>
-                      {f.title}
-                    </p>
-                    <motion.div
-                      animate={{ rotate: isActive ? 180 : 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                    >
-                      <ChevronDown className="h-5 w-5 text-gray-400" />
-                    </motion.div>
-                  </div>
-                  <AnimatePresence initial={false}>
-                    {isActive && f.body && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="overflow-hidden"
-                      >
-                        <p className="mt-2.5 text-[14px] leading-relaxed text-[#5b5b62]">
-                          {f.body}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="mt-10 overflow-hidden rounded-[24px] border border-black/5 bg-white shadow-sm">
+            <div className="grid grid-cols-2 bg-[#fafafa] border-b border-black/5 p-5">
+              <p className="font-bold text-[#888] text-[13px] uppercase tracking-wider">Normal Posting</p>
+              <p className="font-bold text-[#7B3FE4] text-[13px] uppercase tracking-wider">Paymetopost</p>
+            </div>
+            
+            <div className="grid grid-cols-2 border-b border-black/5 p-5">
+              <p className="text-[15px] text-[#5b5b62] pr-4">Unpredictable income</p>
+              <p className="text-[15px] font-semibold text-[#0e0a1f] flex items-center gap-2">
+                <span className="text-[#2e7d32]">✓</span> Paid per like
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-2 border-b border-black/5 p-5">
+              <p className="text-[15px] text-[#5b5b62] pr-4">No clear payout</p>
+              <p className="text-[15px] font-semibold text-[#0e0a1f] flex items-center gap-2">
+                <span className="text-[#2e7d32]">✓</span> Fixed rates upfront
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 p-5 bg-[#fcfaff]">
+              <p className="text-[15px] text-[#5b5b62] pr-4">Hard to estimate earnings</p>
+              <p className="text-[15px] font-semibold text-[#0e0a1f] flex items-center gap-2">
+                <span className="text-[#2e7d32]">✓</span> Earnings scale with performance
+              </p>
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

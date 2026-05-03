@@ -8,43 +8,43 @@ const testimonials = [
   {
     id: 0,
     name: "Maya Johnson",
-    role: "Short Video Creator",
-    body: "I was approved fast. My first task was clear from the start. I knew what to post and how I would get paid.",
+    role: "TikTok Creator",
+    body: "“I made $430 from my first 2 posts.”",
     avatar: "https://randomuser.me/api/portraits/women/32.jpg",
   },
   {
     id: 1,
     name: "Jordan Lee",
     role: "Video Creator",
-    body: "Paymetopost is easy to use. I pick a task, post on my account, and see everything in one place.",
+    body: "“I finally have consistent income from content.”",
     avatar: "https://randomuser.me/api/portraits/men/44.jpg",
   },
   {
     id: 2,
     name: "Priya Shah",
-    role: "Fashion Creator",
-    body: "I can see how much I will earn before I start. This saves me a lot of time when I pick a task.",
+    role: "Short-form Creator",
+    body: "“I know exactly how much I’ll earn before I post.”",
     avatar: "https://randomuser.me/api/portraits/women/55.jpg",
   },
   {
     id: 3,
     name: "Daniel Rivera",
     role: "Fitness Creator",
-    body: "I get paid every week. I can plan my work with real income, not random invoices.",
+    body: "“I made $430 from my first 2 posts.”",
     avatar: "https://randomuser.me/api/portraits/men/68.jpg",
   },
   {
     id: 4,
     name: "Emma Lewis",
-    role: "Admin Team Lead",
-    body: "The content quality is better because we approve creators first. Tasks run smoothly and are easy to manage.",
+    role: "Lifestyle Creator",
+    body: "“I finally have consistent income from content.”",
     avatar: "https://randomuser.me/api/portraits/women/62.jpg",
   },
   {
     id: 5,
     name: "Noah Kim",
-    role: "Marketing Manager",
-    body: "The platform is simple to scale. Clear tasks, easy submissions, and good tracking.",
+    role: "Vlogger",
+    body: "“I know exactly how much I’ll earn before I post.”",
     avatar: "https://randomuser.me/api/portraits/men/75.jpg",
   },
 ];
@@ -78,7 +78,7 @@ export function Testimonials() {
           <ClipReveal
             as="h2"
             inView
-            text={"What creators are saying"}
+            text={"Real results from creators"}
             className="mt-6 text-[clamp(2rem,4.5vw,3.5rem)] font-extrabold leading-[1.1] tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           />

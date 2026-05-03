@@ -33,20 +33,33 @@ export function AboutUs() {
           <ClipReveal
             as="h2"
             inView
-            text={"Simple paid tasks\nfor approved creators"}
+            text={"Turn content into\npredictable income"}
             className="mt-6 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           />
-          <p className="mt-6 max-w-[520px] text-[15px] leading-relaxed text-[#5b5b62]">
-            Paymetopost gives approved creators simple paid tasks on TikTok and
-            Instagram. You post on your own account. You earn money based on real
-            views and likes.
-          </p>
-          <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-[#5b5b62]">
-            Our admin team posts every task and checks every post. You see clear
-            rules and fair pay before you start. Pay arrives every week. Simple for
-            creators. Safe for everyone.
-          </p>
+          <ul className="mt-8 flex flex-col gap-4">
+            {[
+              "Know your pay before posting",
+              "Earn directly from performance",
+              "Build consistent income from content",
+            ].map((item, i) => (
+              <motion.li
+                key={i}
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 + i * 0.1 }}
+                className="flex items-center gap-3 text-[16px] font-medium text-[#5b5b62]"
+              >
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-[#e8f5e9] text-[#2e7d32]">
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                {item}
+              </motion.li>
+            ))}
+          </ul>
           <a
             href="#how"
             className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[#7B3FE4] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(123,63,228,0.6)] transition hover:bg-[#6a30d1]"

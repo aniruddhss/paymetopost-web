@@ -85,21 +85,13 @@ export function HowItWorks() {
           <ClipReveal
             as="h2"
             inView
-            text={"From sign up to pay\nin three easy steps"}
+            text={"Create. Post. Get paid."}
             className="mt-6 text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold leading-[1] tracking-tighter text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           />
-          <motion.p
-            variants={fadeUp}
-            custom={0}
-            className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#5b5b62]"
-          >
-Pick a task you like. Post it on your own account. Get paid every week
-            after we check your post.
-          </motion.p>
         </motion.div>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Card 1 — Pick tasks */}
           <motion.div
             initial="hidden"
@@ -107,18 +99,19 @@ Pick a task you like. Post it on your own account. Get paid every week
             viewport={{ once: true, margin: "-80px" }}
             variants={fadeUp}
             custom={0}
-            className="group relative flex flex-col items-center gap-7 overflow-hidden rounded-[32px] bg-[#fff5f6] p-8 px-6 shadow-sm"
+            className="group relative flex min-h-[420px] flex-col items-center gap-7 overflow-hidden rounded-[32px] bg-[#fff5f6] p-10 px-8 shadow-sm"
           >
             <h3
-              className="text-center text-[26px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
+              className="text-center text-[28px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Pick a task
-              <br />
-              you like
+              Step 1: Pick a task
             </h3>
+            <p className="text-[15px] text-center text-[#5b5b62] z-10 -mt-5 max-w-[280px]">
+              Choose from content ideas with clear rules and payout rates.
+            </p>
 
-            <div className="relative mt-4 flex w-full flex-col items-center justify-center h-[260px] z-10">
+            <div className="relative mt-2 flex w-full flex-col items-center justify-center h-[260px] z-10">
               
               {taskCards.map((card, i) => {
                 // Calculate position relative to active index
@@ -141,16 +134,16 @@ Pick a task you like. Post it on your own account. Get paid every week
                     key={card.id}
                     animate={{ y: yPos, scale, opacity, zIndex }}
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                    className={`absolute flex flex-row items-center gap-4 rounded-2xl p-4 shadow-sm w-[95%] bg-white ${isActive ? 'border border-[#7B3FE4] shadow-xl' : 'backdrop-blur-md border border-white/40 bg-white/60'}`}
+                    className={`absolute flex w-[95%] max-w-[350px] flex-row items-center gap-4 rounded-2xl p-5 shadow-sm bg-white ${isActive ? 'border border-[#7B3FE4] shadow-xl' : 'backdrop-blur-md border border-white/40 bg-white/60'}`}
                   >
-                    <div className={`shrink-0 ${isActive ? 'h-12 w-12' : 'h-10 w-10'}`}>
+                    <div className={`shrink-0 ${isActive ? 'h-14 w-14' : 'h-11 w-11'}`}>
                       {card.icon}
                     </div>
 
                     {!card.isSkeleton ? (
                       <div className="flex flex-col justify-center flex-1 min-w-0">
                         <div className="flex items-center justify-between mb-1">
-                          <p className={`font-bold text-[#0e0a1f] truncate ${isActive ? 'text-[14px]' : 'text-[12px]'}`}>
+                          <p className={`font-bold text-[#0e0a1f] truncate ${isActive ? 'text-[15px]' : 'text-[13px]'}`}>
                             {card.title}
                           </p>
                           <div className={`flex items-center gap-1 text-[#888] transition-opacity duration-300 ${isActive ? 'opacity-100' : 'opacity-0'}`}>
@@ -159,7 +152,7 @@ Pick a task you like. Post it on your own account. Get paid every week
                           </div>
                         </div>
                         <div className="flex items-center justify-between">
-                          <p className={`text-[#666] truncate pr-2 ${isActive ? 'text-[11px]' : 'text-[10px]'}`}>
+                          <p className={`text-[#666] truncate pr-2 ${isActive ? 'text-[12px]' : 'text-[10px]'}`}>
                             {card.desc}
                           </p>
                           <span className={`rounded-full bg-[#dff7e3] px-2.5 py-1 text-[10px] font-bold text-[#1f9a4d] whitespace-nowrap transition-opacity duration-300 ${isActive ? 'opacity-100' : 'opacity-0'}`}>
@@ -201,31 +194,32 @@ Pick a task you like. Post it on your own account. Get paid every week
             viewport={{ once: true, margin: "-80px" }}
             variants={fadeUp}
             custom={1}
-            className="group relative flex flex-col items-center gap-7 overflow-hidden rounded-[32px] bg-[#f6fde5]/80 p-8 shadow-sm"
+            className="group relative flex min-h-[420px] flex-col items-center gap-7 overflow-hidden rounded-[32px] bg-[#f6fde5]/80 p-10 shadow-sm"
           >
             <h3
-              className="text-center text-[26px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
+              className="text-center text-[28px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Post on your
-              <br />
-              own account
+              Step 2: Post on your account
             </h3>
+            <p className="text-[15px] text-center text-[#5b5b62] z-10 -mt-5 max-w-[280px]">
+              Create and publish content in your own style.
+            </p>
 
-            <div className="relative mt-4 flex w-full flex-col items-center justify-center h-[260px] z-10">
+            <div className="relative mt-2 flex w-full flex-col items-center justify-center h-[260px] z-10">
               
                {/* Background stacked cards */}
                <motion.div 
                  initial={{ rotate: 0, scale: 0.8 }}
                  whileInView={{ rotate: 12, scale: 1 }}
                  transition={{ duration: 0.6 }}
-                 className="absolute top-12 right-6 h-[160px] w-[210px] rounded-2xl bg-[#c579ff] shadow-sm ring-1 ring-black/5" 
+                 className="absolute top-12 right-[15%] h-[160px] w-[210px] rounded-2xl bg-[#c579ff] shadow-sm ring-1 ring-black/5" 
                />
                <motion.div 
                  initial={{ rotate: 0, scale: 0.8 }}
                  whileInView={{ rotate: -8, scale: 1 }}
                  transition={{ duration: 0.6, delay: 0.1 }}
-                 className="absolute top-10 left-6 h-[170px] w-[220px] rounded-2xl bg-[#ffdf6b] shadow-md ring-1 ring-black/5" 
+                 className="absolute top-10 left-[15%] h-[170px] w-[220px] rounded-2xl bg-[#ffdf6b] shadow-md ring-1 ring-black/5" 
                />
 
                {/* Foreground polaroid */}
@@ -260,25 +254,26 @@ Pick a task you like. Post it on your own account. Get paid every week
             </div>
           </motion.div>
 
-          {/* Card 3 — Submit & track */}
+          {/* Card 3 — Earn per like */}
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
             variants={fadeUp}
             custom={2}
-            className="group relative flex flex-col items-center gap-7 overflow-hidden rounded-[32px] bg-[#f4f2ff] pt-8 shadow-sm"
+            className="group relative flex min-h-[420px] flex-col items-center gap-7 overflow-hidden rounded-[32px] bg-[#f4f2ff] px-8 pt-10 shadow-sm"
           >
             <h3
-              className="text-center px-8 text-[26px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
+              className="text-center px-8 text-[28px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Send the post and
-              <br />
-              get paid weekly
+              Step 3: Get paid
             </h3>
+            <p className="text-[15px] text-center text-[#5b5b62] z-10 -mt-5 max-w-[280px]">
+              Get paid based on likes and engagement.
+            </p>
 
-            <div className="relative w-full h-[260px] flex items-end">
+            <div className="relative flex h-[260px] w-full items-end">
               
               {/* Background grid lines */}
               <div className="absolute inset-0 top-10 flex flex-col justify-between pb-8">
@@ -319,8 +314,8 @@ Pick a task you like. Post it on your own account. Get paid every week
                 >
                    {/* Tooltip */}
                    <div className="absolute bottom-6 bg-white rounded-xl shadow-sm px-4 py-2 border border-black/5 flex flex-col items-center z-20" style={{ boxShadow: '0 8px 30px rgba(0,0,0,0.06)' }}>
-                     <p className="text-[10px] text-[#666] font-medium whitespace-nowrap">This week you earned</p>
-                     <p className="text-[18px] font-bold text-[#0e0a1f] whitespace-nowrap mt-0.5 tracking-tight">$2,986 AUD</p>
+                     <p className="text-[10px] text-[#666] font-medium whitespace-nowrap">Your likes grew!</p>
+                     <p className="text-[18px] font-bold text-[#0e0a1f] whitespace-nowrap mt-0.5 tracking-tight">+ $430</p>
                    </div>
                    
                    {/* Vertical Line */}
@@ -333,6 +328,7 @@ Pick a task you like. Post it on your own account. Get paid every week
 
             </div>
           </motion.div>
+
         </div>
       </div>
     </section>
