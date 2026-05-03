@@ -17,54 +17,54 @@ import {
 
 const faqs = [
   {
-    q: "How are pay-per-like earnings calculated?",
-    a: "Each posting brief sets a fixed rate per like (e.g. $0.04). Once your post passes QA, every like earns you that rate up to the brief's payout cap. Likes are tracked from the platform's official API every 60 seconds.",
+    q: "How is my pay-per-like money worked out?",
+    a: "Each post-a-video task has a fixed price per like (for example $0.04). Once your post passes review, you earn that price for every like, up to the task's max amount. We check likes from the platform every 60 seconds.",
   },
   {
-    q: "When do payouts release?",
-    a: "Payouts auto-release every Monday for any brief that has crossed its 7-day measurement window. You can also request an early release once your balance is over $50.",
+    q: "When do I get paid?",
+    a: "Pay is sent every Monday for any task that has finished its 7-day like count. You can also ask for an early send once you have over $50 in your balance.",
   },
   {
-    q: "What's the difference between Posting and Account management briefs?",
-    a: "Posting briefs are individual content drops paid per like with a cap. Account management briefs are recurring monthly contracts where you fully run a brand's social handle in exchange for a flat retainer + engagement bonuses.",
+    q: "How does the pay work?",
+    a: "Every task pays you per like, and some tasks also pay extra per view. Both stack on the same post. You can also earn a one-time speed bonus if you hit a target (like 50,000 likes in 10 hours). There's no monthly or fixed-fee tasks — only performance-based pay.",
   },
   {
-    q: "Why was my submission rejected?",
-    a: "Submissions can be rejected for: missing brief tags, audio not matching brief, watermark from another platform, or content that violates the brand's safety filter. You'll always get a written reason and one free re-submit.",
+    q: "Why was my post rejected?",
+    a: "Posts can be rejected if they miss the task tags, use the wrong audio, have a watermark from another platform, or do not follow the safety rules. You will always get a clear reason and one free chance to fix and re-send.",
   },
   {
-    q: "What changes during the beta?",
-    a: "We're refining payout speed, brief matching, and the brief composer. As a thank-you for testing, you keep every dollar you earn AND we cover withdrawal fees through v1.0.",
+    q: "What is special about this early phase?",
+    a: "We are still improving pay speed, task matching, and the post tools. To say thanks for testing, you keep every dollar you earn AND we cover all the fees when you take your money out.",
   },
   {
-    q: "Can I delete a draft submission?",
-    a: "Yes — open the draft from the Submissions tab and choose 'Discard'. Drafts older than 30 days are auto-deleted.",
+    q: "Can I delete a draft post?",
+    a: "Yes — open the draft from My Posts and choose 'Delete'. Drafts older than 30 days are deleted on their own.",
   },
 ];
 
 const topics = [
   {
     icon: Heart,
-    title: "Briefs & submissions",
-    body: "Accepting briefs, submitting posts, QA process.",
+    title: "Tasks & posts",
+    body: "Taking tasks, sending posts, and review steps.",
     color: "from-[#ff7a9c] to-[#ff4f7d]",
   },
   {
     icon: Wallet,
-    title: "Payouts",
-    body: "How likes turn into dollars, withdrawal options, taxes.",
+    title: "Getting paid",
+    body: "How likes turn into money, ways to take it out, taxes.",
     color: "from-[#ffc15c] to-[#ff7a2a]",
   },
   {
     icon: Shield,
     title: "Account & safety",
-    body: "2FA, privacy, content rights, brand disputes.",
+    body: "2-step login, privacy, content rules, problems.",
     color: "from-[#b07bff] to-[#7B3FE4]",
   },
   {
     icon: Sparkles,
-    title: "Beta program",
-    body: "What we're testing, perks, and how to send feedback.",
+    title: "Early access",
+    body: "What we are testing, perks, and how to send feedback.",
     color: "from-[#9bdc63] to-[#1f9a4d]",
   },
 ];
@@ -75,21 +75,18 @@ export default function HelpPage() {
   return (
     <div className="flex flex-col gap-8">
       {/* Hero search */}
-      <section className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#fff1e8] via-[#ffe0cf] to-[#fce6ec] p-10">
+      <section className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#fff1e8] via-[#ffe0cf] to-[#fce6ec] p-6 sm:p-8 md:p-10">
         <div className="pointer-events-none absolute -top-20 right-10 h-60 w-60 rounded-full bg-[#ff7a2a]/30 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-10 h-60 w-60 rounded-full bg-[#7B3FE4]/20 blur-3xl" />
         <div className="relative max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#ff5b00]">
-            <Sparkles className="h-3 w-3" /> Help center
-          </span>
           <h1
-            className="mt-3 text-[clamp(1.8rem,3vw,2.6rem)] font-extrabold leading-[1.05] tracking-tight text-[#0e0a1f]"
+            className="text-[clamp(1.8rem,3vw,2.6rem)] font-extrabold leading-none tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            What can we help you with today?
+            Help
           </h1>
           <p className="mt-2 text-[13.5px] text-[#5b5b62]">
-            Average response time during beta:{" "}
+            We usually reply in{" "}
             <b className="text-[#0e0a1f]">under 4 hours</b>.
           </p>
 
@@ -97,10 +94,10 @@ export default function HelpPage() {
             <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#8a8a92]" />
             <input
               type="text"
-              placeholder="Try ‘how do likes turn into dollars’"
-              className="h-14 w-full rounded-full border border-black/[0.06] bg-white pl-14 pr-32 text-[14px] outline-none transition focus:border-[#7B3FE4]/30 focus:ring-2 focus:ring-[#7B3FE4]/10"
+              placeholder="Try ‘how do likes turn into money’"
+              className="h-14 w-full rounded-full border border-black/[0.06] bg-white pl-14 pr-24 text-[14px] outline-none transition focus:border-[#7B3FE4]/30 focus:ring-2 focus:ring-[#7B3FE4]/10 sm:pr-32"
             />
-            <button className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-[#0e0a1f] px-5 py-2.5 text-[12.5px] font-bold text-white">
+            <button className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-[#0e0a1f] px-3 py-2 text-[11.5px] font-bold text-white sm:px-5 sm:py-2.5 sm:text-[12.5px]">
               Search
             </button>
           </div>
@@ -123,7 +120,7 @@ export default function HelpPage() {
               <p className="mt-3 text-[14.5px] font-bold text-[#0e0a1f]">{t.title}</p>
               <p className="mt-1 text-[12px] leading-relaxed text-[#5b5b62]">{t.body}</p>
               <span className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#7B3FE4] opacity-0 transition group-hover:opacity-100">
-                Browse articles <ArrowUpRight className="h-3 w-3" />
+                See guides <ArrowUpRight className="h-3 w-3" />
               </span>
             </a>
           );
@@ -138,7 +135,7 @@ export default function HelpPage() {
               className="text-[18px] font-extrabold tracking-tight text-[#0e0a1f]"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Frequently asked
+              Common questions
             </h3>
             <span className="text-[10.5px] text-[#8a8a92]">{faqs.length} answers</span>
           </div>
@@ -182,10 +179,10 @@ export default function HelpPage() {
               className="mt-3 text-[18px] font-extrabold leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Talk to a human now.
+              Talk to a real person now.
             </p>
             <p className="mt-1.5 text-[12px] text-white/70">
-              Beta testers get priority support, weekdays 9am–9pm PT.
+              We reply faster on weekdays from 9am to 9pm PT.
             </p>
             <button className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#ff7a2a] py-2.5 text-[12.5px] font-bold text-white hover:bg-[#ff5b00]">
               Start chat
@@ -203,7 +200,7 @@ export default function HelpPage() {
               creators@paymetopost.beta
             </p>
             <p className="mt-1 text-[11.5px] text-[#5b5b62]">
-              Avg reply: ~3h during beta.
+              Usually replies in about 3 hours.
             </p>
           </div>
 
@@ -213,9 +210,9 @@ export default function HelpPage() {
             </span>
             <ul className="mt-3 space-y-2 text-[12.5px]">
               {[
-                "Picking briefs that match your audience",
-                "Writing hooks that hit 30k likes",
-                "Avoiding the top 5 QA rejections",
+                "How to pick tasks that fit your audience",
+                "Writing hooks that get 30k likes",
+                "Top 5 reasons posts get rejected (and how to avoid them)",
               ].map((g) => (
                 <li key={g}>
                   <a

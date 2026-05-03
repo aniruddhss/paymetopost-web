@@ -13,6 +13,7 @@ import {
   BarChart3,
   Settings,
   ShieldCheck,
+  LifeBuoy,
   LogOut,
   Search,
   Bell,
@@ -21,17 +22,20 @@ import {
   Menu,
   X,
   Sparkles,
+  Mail,
 } from "lucide-react";
 
 const primary = [
   { label: "Overview", href: "/admin", icon: LayoutDashboard },
-  { label: "Briefs", href: "/admin/briefs", icon: Megaphone },
-  { label: "Submissions", href: "/admin/submissions", icon: ClipboardCheck },
+  { label: "Tasks", href: "/admin/briefs", icon: Megaphone },
+  { label: "Posts", href: "/admin/submissions", icon: ClipboardCheck },
   { label: "Creators", href: "/admin/creators", icon: Users },
-  { label: "Payouts", href: "/admin/payouts", icon: Wallet },
-  { label: "Analytics", href: "/admin/analytics", icon: BarChart3 },
+  { label: "Outreach", href: "/admin/outreach", icon: Mail },
+  { label: "Pay", href: "/admin/payouts", icon: Wallet },
+  { label: "Stats", href: "/admin/analytics", icon: BarChart3 },
 ];
 const secondary = [
+  { label: "Support", href: "/admin/support", icon: LifeBuoy },
   { label: "Settings", href: "/admin/settings", icon: Settings },
   { label: "Trust & safety", href: "/admin/trust", icon: ShieldCheck },
 ];
@@ -81,7 +85,7 @@ function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
             Beta · v0.4
           </span>
           <span className="text-[11px] text-black/55">
-            Test briefs are paid out
+            Test tasks pay real money
           </span>
         </div>
       </div>
@@ -147,22 +151,22 @@ function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
           <div className="relative flex items-center gap-2">
             <Sparkles className="h-3.5 w-3.5 text-[#ffb076]" />
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#b3a4ff]">
-              Quick post
+              Quick add
             </p>
           </div>
           <p className="relative mt-1.5 text-[12px] leading-snug text-white">
-            Need content fast? Drop a brief from your phone in under 60s.
+            Need posts fast? Add a new task in under 60 seconds.
           </p>
           <Link
             href="/admin/briefs/new"
             className="relative mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-white py-2 text-[12px] font-bold text-[#0e0a1f] transition hover:bg-white/90"
           >
-            <Plus className="h-3.5 w-3.5" /> New brief
+            <Plus className="h-3.5 w-3.5" /> New task
           </Link>
         </div>
         <button className="mt-3 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-medium text-black/65 transition hover:bg-black/[0.04] hover:text-black">
           <LogOut className="h-[18px] w-[18px]" />
-          Sign out
+          Log out
         </button>
       </div>
     </div>
@@ -171,7 +175,7 @@ function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
 
 function Topbar({ onMenu }: { onMenu: () => void }) {
   return (
-    <header className="admin-topbar sticky top-0 z-40 flex items-center gap-2 border-b border-black/[0.06] bg-[#fbf9f7]/90 px-4 py-3 text-ink backdrop-blur-xl md:gap-3 md:px-10 md:py-4">
+    <header className="admin-topbar sticky top-0 z-40 flex items-center gap-2 border-b border-black/[0.06] bg-[#fbf9f7]/90 px-4 py-3 text-ink backdrop-blur-xl md:gap-3 md:px-8 md:py-4 lg:px-10">
       <button
         onClick={onMenu}
         aria-label="Open menu"
@@ -180,32 +184,33 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
         <Menu className="h-4 w-4" />
       </button>
 
-      <div className="hidden items-center gap-2 rounded-full border border-[#7B3FE4]/20 bg-[#7B3FE4]/[0.06] px-3 py-1.5 lg:inline-flex">
-        <span className="grid h-5 w-5 place-items-center rounded-full bg-[#7B3FE4] text-[10px] font-black text-white">
+      <div className="hidden min-w-0 shrink items-center gap-2 rounded-full border border-[#7B3FE4]/20 bg-[#7B3FE4]/[0.06] px-3 py-1.5 xl:inline-flex">
+        <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#7B3FE4] text-[10px] font-black text-white">
           A
         </span>
-        <span className="text-[12px] font-semibold">Admin · Bassline ops</span>
-        <span className="text-[12px] text-black/45">· 3 reviewers online</span>
+        <span className="truncate whitespace-nowrap text-[12px] font-semibold">Admin · Bassline ops</span>
+        <span className="hidden whitespace-nowrap text-[12px] text-black/45 2xl:inline">· 3 reviewers online</span>
       </div>
 
-      <div className="relative ml-auto w-full max-w-[360px]">
+      <div className="relative ml-auto w-full min-w-0 max-w-[360px] lg:max-w-[280px] xl:max-w-[360px]">
         <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-black/45" />
         <input
           type="text"
-          placeholder="Search briefs, creators, submissions…"
+          placeholder="Search tasks, creators, posts…"
           className="h-10 w-full rounded-full border border-black/[0.06] bg-white pl-11 pr-4 text-[13px] text-ink placeholder-black/40 outline-none transition focus:border-[#7B3FE4]/30 focus:ring-2 focus:ring-[#7B3FE4]/15"
         />
-        <kbd className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-black/10 bg-[#fbf9f7] px-1.5 py-0.5 text-[10px] font-medium text-black/45 sm:inline-block">
+        <kbd className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-black/10 bg-[#fbf9f7] px-1.5 py-0.5 text-[10px] font-medium text-black/45 xl:inline-block">
           ⌘ K
         </kbd>
       </div>
 
       <Link
         href="/admin/briefs/new"
-        className="hidden items-center gap-1.5 rounded-full bg-[#0e0a1f] px-4 py-2 text-[12.5px] font-semibold text-white transition hover:bg-[#2c1d57] sm:inline-flex"
+        className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0e0a1f] px-4 py-2 text-[12.5px] font-semibold text-white transition hover:bg-[#2c1d57] sm:inline-flex"
       >
         <Plus className="h-3.5 w-3.5" />
-        Post a brief
+        <span className="hidden md:inline">New task</span>
+        <span className="md:hidden">New</span>
       </Link>
 
       <button
@@ -218,15 +223,15 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
         </span>
       </button>
 
-      <button className="flex items-center gap-2 rounded-full border border-black/[0.06] bg-white py-1 pl-1 pr-3 transition hover:bg-black/[0.03]">
-        <span className="grid h-8 w-8 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-[#832BFF] to-[#607CE9] text-[12px] font-bold text-white">
+      <button className="flex shrink-0 items-center gap-2 rounded-full border border-black/[0.06] bg-white py-1 pl-1 pr-2 transition hover:bg-black/[0.03] xl:pr-3">
+        <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-[#832BFF] to-[#607CE9] text-[12px] font-bold text-white">
           AD
         </span>
-        <span className="hidden flex-col items-start leading-tight md:flex">
+        <span className="hidden flex-col items-start whitespace-nowrap leading-tight xl:flex">
           <span className="text-[12.5px] font-semibold">Adam Dayan</span>
-          <span className="text-[10.5px] text-black/45">Owner · Tier admin</span>
+          <span className="text-[10.5px] text-black/45">Owner · Admin</span>
         </span>
-        <ChevronDown className="hidden h-3.5 w-3.5 text-black/45 md:block" />
+        <ChevronDown className="hidden h-3.5 w-3.5 text-black/45 xl:block" />
       </button>
     </header>
   );

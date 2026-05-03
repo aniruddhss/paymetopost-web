@@ -33,7 +33,7 @@ export function CtaBanner() {
             <ClipReveal
               as="h2"
               inView
-              text={"Start Earning From Your\nCreativity Today"}
+              text={"Start earning\nfrom your content"}
               className="text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-white"
               style={{ fontFamily: "var(--font-display)" }}
             />
@@ -42,10 +42,9 @@ export function CtaBanner() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-              className="mt-5 max-w-md text-[14px] leading-relaxed text-white/85"
-            >
-              Join thousands of creators getting paid instantly for the content they
-              already love to make. No barriers, no delays — just real earnings, your way.
+              className="mt-5 max-w-md text-[16px] leading-relaxed text-white/85"
+              >
+              Turn your posts into real income.
             </motion.p>
             <motion.a
               initial={{ opacity: 0, y: 20 }}
@@ -53,9 +52,9 @@ export function CtaBanner() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.55 }}
               href="/signup"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#0e0a1f] px-6 py-3 text-[14px] font-semibold text-white transition hover:bg-black"
-            >
-              Get Started Now
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#0e0a1f] px-8 py-4 text-[15px] font-semibold text-white transition hover:bg-black"
+              >
+              Sign up
             </motion.a>
           </div>
 

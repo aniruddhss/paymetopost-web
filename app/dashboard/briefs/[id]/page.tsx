@@ -30,8 +30,12 @@ import {
   UploadCloud,
   Download,
   Send,
+  Eye,
+  Gift,
+  Calculator,
+  TrendingUp,
 } from "lucide-react";
-import { getBrief } from "../data";
+import { getBrief, type Brief } from "../data";
 
 const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -77,7 +81,7 @@ export default function BriefDetailPage({
           href="/dashboard/briefs"
           className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#5b5b62] transition hover:text-[#0e0a1f]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back to all briefs
+          <ArrowLeft className="h-3.5 w-3.5" /> Back to all tasks
         </Link>
         <div className="flex items-center gap-2">
           <button
@@ -85,7 +89,7 @@ export default function BriefDetailPage({
             className={`grid h-9 w-9 place-items-center rounded-full border border-black/[0.06] bg-white transition ${
               bookmarked ? "text-[#ff7a2a]" : "text-[#5b5b62] hover:text-[#0e0a1f]"
             }`}
-            aria-label="Save brief"
+            aria-label="Save task"
           >
             <Bookmark className="h-4 w-4" fill={bookmarked ? "currentColor" : "none"} />
           </button>
@@ -143,7 +147,7 @@ export default function BriefDetailPage({
                 <span className="text-white/50">· {brief.brandTagline}</span>
               </div>
               <div className="inline-flex items-center gap-1 rounded-full bg-[#1f9a4d]/20 px-3 py-1 text-[11px] font-bold text-[#9bf2bf] ring-1 ring-[#1f9a4d]/30">
-                <ShieldCheck className="h-3 w-3" /> Verified brand
+                <ShieldCheck className="h-3 w-3" /> Approved task
               </div>
             </div>
           </div>
@@ -176,10 +180,7 @@ export default function BriefDetailPage({
             <div className="mt-5">
               <div className="flex items-center justify-between text-[11px] text-white/60">
                 <span className="inline-flex items-center gap-1.5">
-                  <Users className="h-3 w-3" /> Creator slots
-                </span>
-                <span className="font-semibold text-white">
-                  {brief.videosClaimed} / {brief.videosNeeded} taken
+                  <Users className="h-3 w-3" /> Creator spots
                 </span>
               </div>
               <div className="mt-1.5 flex gap-1">
@@ -195,7 +196,7 @@ export default function BriefDetailPage({
                 ))}
               </div>
               <p className="mt-2 text-[11px] text-white/50">
-                {brief.videosNeeded - brief.videosClaimed} slots left · {fillPct}% filled
+                {fillPct}% filled
               </p>
             </div>
 
@@ -210,16 +211,16 @@ export default function BriefDetailPage({
             >
               {accepted ? (
                 <>
-                  <CheckCircle2 className="h-4 w-4" /> Brief accepted — see in submissions
+                  <CheckCircle2 className="h-4 w-4" /> Task taken — see in My Tasks
                 </>
               ) : (
                 <>
-                  <Flame className="h-4 w-4" /> Apply to this brief
+                  <Flame className="h-4 w-4" /> Take this task
                 </>
               )}
             </button>
             <p className="mt-2 text-center text-[10.5px] text-white/45">
-              Applying reserves a slot for 24h. Submit your post within {brief.duration}.
+              Taking the task holds your spot for 24 hours. Post your video within {brief.duration}.
             </p>
           </div>
         </div>
@@ -235,19 +236,19 @@ export default function BriefDetailPage({
             color: "text-[#1f9a4d] bg-[#1f9a4d]/10",
           },
           {
-            label: "Submission window",
+            label: "Time to post",
             value: brief.duration,
             icon: Hourglass,
             color: "text-[#ff7a2a] bg-[#ff7a2a]/10",
           },
           {
-            label: "Min audience",
+            label: "Min followers",
             value: brief.followersMin,
             icon: Users,
             color: "text-[#7B3FE4] bg-[#7B3FE4]/10",
           },
           {
-            label: "Payout window",
+            label: "When you get paid",
             value: brief.payoutWindow,
             icon: Calendar,
             color: "text-[#41abff] bg-[#41abff]/10",
@@ -275,6 +276,9 @@ export default function BriefDetailPage({
         })}
       </section>
 
+      {/* Pay breakdown — transparent earnings calculator */}
+      <PayBreakdown brief={brief} />
+
       {/* Two column body */}
       <section className="grid gap-6 lg:grid-cols-[1.55fr_1fr]">
         <div className="flex flex-col gap-6">
@@ -298,7 +302,7 @@ export default function BriefDetailPage({
                 ))}
               </div>
               <button className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[11.5px] font-semibold text-[#0e0a1f]">
-                <PlayCircle className="h-3.5 w-3.5" /> Watch brief video
+                <PlayCircle className="h-3.5 w-3.5" /> Watch task video
               </button>
             </div>
           </div>
@@ -309,14 +313,14 @@ export default function BriefDetailPage({
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#0e0a1f] text-white">
                 <ListChecks className="h-4 w-4" />
               </span>
-              <h2 className="text-[18px] font-bold text-[#0e0a1f]">Task requirements</h2>
+              <h2 className="text-[18px] font-bold text-[#0e0a1f]">Task rules</h2>
               <span className="ml-auto rounded-full bg-[#7B3FE4]/10 px-2.5 py-0.5 text-[10.5px] font-bold text-[#7B3FE4]">
-                {Object.values(checks).filter(Boolean).length}/{brief.requirements.length} checked
+                {Object.values(checks).filter(Boolean).length}/{brief.requirements.length} done
               </span>
             </div>
             <p className="mb-3 text-[12.5px] text-[#5b5b62]">
-              Tick each item once your post meets the criteria — every box must be
-              checked for a valid submission.
+              Tick each rule once your post follows it. All boxes must be
+              ticked before you send your post.
             </p>
             <ul className="grid gap-2.5">
               {brief.requirements.map((r, i) => {
@@ -401,15 +405,15 @@ export default function BriefDetailPage({
                 <h3 className="text-[15px] font-bold text-[#0e0a1f]">Assets</h3>
               </div>
               <p className="mb-3 text-[12px] text-[#5b5b62]">
-                Logo pack, brand audio and reference materials.
+                Logo, audio and helper files for this task.
               </p>
               <button className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-black/15 bg-[#fbf9f7] px-4 py-3 text-[12.5px] font-semibold text-[#0e0a1f] transition hover:border-[#7B3FE4]/40 hover:bg-[#7B3FE4]/[0.04]">
-                <Download className="h-3.5 w-3.5" /> Download Logo &amp; Audio
+                <Download className="h-3.5 w-3.5" /> Download logo &amp; audio
               </button>
               <ul className="mt-3 grid gap-1.5 text-[11.5px] text-[#5b5b62]">
-                <li>· creative-brief.pdf · 240 KB</li>
+                <li>· task-details.pdf · 240 KB</li>
                 <li>· logo-pack.zip · 1.4 MB</li>
-                <li>· brand-audio.mp3 · 820 KB</li>
+                <li>· audio.mp3 · 820 KB</li>
               </ul>
             </div>
 
@@ -420,19 +424,19 @@ export default function BriefDetailPage({
                   <UploadCloud className="h-4 w-4" />
                 </span>
                 <h3 className="text-[15px] font-bold text-[#0e0a1f]">
-                  Submit your work
+                  Send your post
                 </h3>
               </div>
               {!accepted ? (
                 <p className="rounded-xl bg-[#fbf9f7] px-3 py-3 text-[12px] text-[#5b5b62]">
-                  Apply to this brief to unlock the submission form.
+                  Take this task to unlock the submit form.
                 </p>
               ) : submitted ? (
                 <div className="flex items-start gap-2 rounded-xl border border-[#1f9a4d]/30 bg-[#1f9a4d]/[0.06] px-3 py-3 text-[12.5px] text-[#1f9a4d]">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>
-                    Submitted for review — you&apos;ll get a notification when it&apos;s
-                    approved (usually within 24h).
+                    Sent for review — you will get a message once it is
+                    approved (usually within 24 hours).
                   </span>
                 </div>
               ) : (
@@ -462,10 +466,10 @@ export default function BriefDetailPage({
                     type="submit"
                     className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7B3FE4] to-[#5e2bbd] text-[13px] font-bold text-white transition hover:opacity-95"
                   >
-                    <Send className="h-4 w-4" /> Submit for review
+                    <Send className="h-4 w-4" /> Send for review
                   </button>
                   <p className="text-[10.5px] text-[#8a8a92]">
-                    Make sure every requirement above is checked off before submitting.
+                    Make sure every rule above is checked before sending.
                   </p>
                 </form>
               )}
@@ -480,7 +484,7 @@ export default function BriefDetailPage({
                   <Star className="h-4 w-4" />
                 </span>
                 <h2 className="text-[18px] font-bold text-[#0e0a1f]">
-                  Reference examples
+                  Examples
                 </h2>
               </div>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
@@ -579,7 +583,7 @@ export default function BriefDetailPage({
             <div className="mb-3 flex items-center gap-2">
               <Hash className="h-4 w-4 text-[#7B3FE4]" />
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a8a92]">
-                Required hashtags
+                Hashtags to use
               </p>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -610,13 +614,13 @@ export default function BriefDetailPage({
             <div className="mb-3 flex items-center gap-2">
               <FileText className="h-4 w-4 text-[#0e0a1f]" />
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a8a92]">
-                Brief assets
+                Task files
               </p>
             </div>
             <ul className="grid gap-2 text-[12.5px] text-[#1a1a1c]">
               {[
-                "creative-brief.pdf",
-                "brand-guidelines.pdf",
+                "task-details.pdf",
+                "style-guide.pdf",
                 "logo-pack.zip",
               ].map((file) => (
                 <li
@@ -634,13 +638,13 @@ export default function BriefDetailPage({
 
           <div className="rounded-[20px] bg-gradient-to-br from-[#0e0a1f] to-[#2c1d57] p-5 text-white">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#b3a4ff]">
-              Beta perk
+              Speed bonus
             </p>
             <p className="mt-1 text-[13px] leading-snug">
-              Submit within{" "}
-              <span className="font-bold text-[#ffb076]">12h</span> of accepting and
-              we&apos;ll boost your payout by{" "}
-              <span className="font-bold text-[#ffb076]">1.5x</span> on the first 5k
+              Post within{" "}
+              <span className="font-bold text-[#ffb076]">12 hours</span> of taking the task and
+              we will pay you{" "}
+              <span className="font-bold text-[#ffb076]">1.5x</span> on your first 5,000
               likes.
             </p>
           </div>
@@ -666,9 +670,266 @@ export default function BriefDetailPage({
             accepted ? "bg-[#1f9a4d] text-white" : "bg-[#0e0a1f] text-white"
           }`}
         >
-          {accepted ? "Accepted ✓" : "Apply to brief"}
+          {accepted ? "Taken ✓" : "Take task"}
         </button>
       </div>
+    </div>
+  );
+}
+
+// ────────────────────────────────────────────────────────────────────────
+// PayBreakdown — transparent earnings calculator on every task detail page.
+// Shows: per-like rate, per-view rate, base earnings, optional bonus,
+// and total potential earnings.
+// ────────────────────────────────────────────────────────────────────────
+function PayBreakdown({ brief }: { brief: Brief }) {
+  // Fall back to parsing the pay string for older briefs that don't yet
+  // declare explicit perLikeRate / perViewRate.
+  const perLike =
+    brief.perLikeRate ?? (brief.payNote === "per like" ? parseFloat(brief.pay.replace("$", "")) || 0 : 0);
+  const perView = brief.perViewRate ?? 0;
+  const proj = brief.projection ?? { likes: 8000, views: 160000 };
+  const cap = brief.capAmount ?? Number.POSITIVE_INFINITY;
+
+  const [likes, setLikes] = useState(proj.likes);
+  const [views, setViews] = useState(proj.views);
+
+  const likesEarn = likes * perLike;
+  const viewsEarn = views * perView;
+  const baseRaw = likesEarn + viewsEarn;
+  const baseCapped = Math.min(baseRaw, cap);
+  const cappedHit = baseRaw > cap;
+
+  const bonusHits =
+    !!brief.bonus &&
+    (brief.bonus.metric === "likes" ? likes : views) >= brief.bonus.threshold;
+  const bonusAmount = bonusHits ? brief.bonus!.amount : 0;
+
+  const total = baseCapped + bonusAmount;
+
+  const fmt = (n: number) =>
+    `$${n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+  return (
+    <section className="rounded-[24px] border border-black/[0.06] bg-white p-6">
+      <div className="mb-4 flex items-center gap-2">
+        <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#1f9a4d]/10 text-[#1f9a4d]">
+          <Calculator className="h-4 w-4" />
+        </span>
+        <h2 className="text-[18px] font-bold text-[#0e0a1f]">How your pay is worked out</h2>
+      </div>
+      <p className="mb-5 text-[12.5px] text-[#5b5b62]">
+        Move the sliders to see what you could earn at different like / view
+        counts. We pay base + bonus when the rules are met.
+      </p>
+
+      {/* Rate chips */}
+      <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <RateChip
+          label="Per like"
+          value={perLike > 0 ? `$${perLike.toFixed(3).replace(/0$/, "")}` : "—"}
+          icon={Heart}
+          color="text-[#ff4f7d] bg-[#ff4f7d]/10"
+        />
+        <RateChip
+          label="Per view"
+          value={perView > 0 ? `$${perView.toFixed(4).replace(/0+$/, "")}` : "—"}
+          icon={Eye}
+          color="text-[#41abff] bg-[#41abff]/10"
+        />
+        <RateChip
+          label="Max per video"
+          value={cap === Number.POSITIVE_INFINITY ? "No cap" : `$${cap}`}
+          icon={ShieldCheck}
+          color="text-[#7B3FE4] bg-[#7B3FE4]/10"
+        />
+      </div>
+
+      {/* Sliders */}
+      <div className="grid gap-4 md:grid-cols-2">
+        <SliderRow
+          label="Likes"
+          icon={Heart}
+          value={likes}
+          min={0}
+          max={Math.max(100000, proj.likes * 4)}
+          step={500}
+          onChange={setLikes}
+          format={(n) => n.toLocaleString()}
+          accent="#ff4f7d"
+        />
+        <SliderRow
+          label="Views"
+          icon={Eye}
+          value={views}
+          min={0}
+          max={Math.max(2000000, proj.views * 4)}
+          step={5000}
+          onChange={setViews}
+          format={(n) => n.toLocaleString()}
+          accent="#41abff"
+        />
+      </div>
+
+      {/* Calculation rows */}
+      <div className="mt-6 overflow-hidden rounded-2xl border border-black/[0.06] bg-[#fbf9f7]">
+        <CalcRow
+          label={`Likes earnings (${likes.toLocaleString()} × $${perLike})`}
+          value={fmt(likesEarn)}
+        />
+        {perView > 0 && (
+          <CalcRow
+            label={`Views earnings (${views.toLocaleString()} × $${perView})`}
+            value={fmt(viewsEarn)}
+          />
+        )}
+        <CalcRow
+          label={cappedHit ? `Base earnings (capped at ${fmt(cap)})` : "Base earnings"}
+          value={fmt(baseCapped)}
+          strong
+        />
+        {brief.bonus && (
+          <CalcRow
+            label={
+              <span className="flex items-center gap-1.5">
+                <Gift className="h-3.5 w-3.5 text-[#ff7a2a]" />
+                Bonus: {brief.bonus.threshold.toLocaleString()} {brief.bonus.metric}{" "}
+                within {brief.bonus.withinHours}h
+              </span>
+            }
+            value={
+              bonusHits ? (
+                <span className="text-[#1f9a4d]">+{fmt(bonusAmount)}</span>
+              ) : (
+                <span className="text-[#8a8a92]">Not yet</span>
+              )
+            }
+          />
+        )}
+      </div>
+
+      {/* Total */}
+      <div className="mt-4 flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#0e0a1f] to-[#2c1d57] p-5 text-white">
+        <div>
+          <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-white/55">
+            Total potential earnings
+          </p>
+          <p
+            className="mt-1 text-[28px] font-extrabold leading-none tracking-tight"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            {fmt(total)}
+          </p>
+        </div>
+        <div className="hidden text-right sm:block">
+          <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9bf2bf]">
+            <TrendingUp className="h-3 w-3" /> Base + bonus
+          </p>
+          <p className="mt-1 text-[11px] text-white/55">
+            We update this every 24h after you post.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function RateChip({
+  label,
+  value,
+  icon: Icon,
+  color,
+}: {
+  label: string;
+  value: string;
+  icon: React.ComponentType<{ className?: string }>;
+  color: string;
+}) {
+  return (
+    <div className="flex items-center gap-3 rounded-2xl border border-black/[0.06] bg-white p-3">
+      <span className={`grid h-9 w-9 place-items-center rounded-lg ${color}`}>
+        <Icon className="h-4 w-4" />
+      </span>
+      <div>
+        <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#8a8a92]">
+          {label}
+        </p>
+        <p className="text-[16px] font-extrabold text-[#0e0a1f]">{value}</p>
+      </div>
+    </div>
+  );
+}
+
+function SliderRow({
+  label,
+  icon: Icon,
+  value,
+  min,
+  max,
+  step,
+  onChange,
+  format,
+  accent,
+}: {
+  label: string;
+  icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  onChange: (n: number) => void;
+  format: (n: number) => string;
+  accent: string;
+}) {
+  return (
+    <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
+      <div className="flex items-center justify-between">
+        <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#5b5b62]">
+          <Icon className="h-3.5 w-3.5" style={{ color: accent }} /> {label}
+        </span>
+        <span className="text-[14px] font-extrabold text-[#0e0a1f]">
+          {format(value)}
+        </span>
+      </div>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => onChange(parseInt(e.target.value, 10))}
+        className="mt-3 w-full accent-[var(--c)]"
+        style={{ ['--c' as string]: accent }}
+      />
+      <div className="mt-1 flex justify-between text-[10.5px] text-[#8a8a92]">
+        <span>{format(min)}</span>
+        <span>{format(max)}</span>
+      </div>
+    </div>
+  );
+}
+
+function CalcRow({
+  label,
+  value,
+  strong,
+}: {
+  label: React.ReactNode;
+  value: React.ReactNode;
+  strong?: boolean;
+}) {
+  return (
+    <div
+      className={`flex items-center justify-between border-b border-black/[0.05] px-4 py-3 last:border-b-0 ${
+        strong ? "bg-white" : ""
+      }`}
+    >
+      <span className={`text-[12.5px] ${strong ? "font-bold text-[#0e0a1f]" : "text-[#5b5b62]"}`}>
+        {label}
+      </span>
+      <span className={`text-[13.5px] ${strong ? "font-extrabold text-[#0e0a1f]" : "font-semibold text-[#1a1a1c]"}`}>
+        {value}
+      </span>
     </div>
   );
 }

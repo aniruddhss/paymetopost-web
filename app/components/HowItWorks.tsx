@@ -27,10 +27,10 @@ const taskCards = [
         <svg viewBox="0 0 24 24" fill="white" className="w-5 h-5"><path d="M18.9 2H22L15 9.5 23.2 22H16.8l-5-6.5L6.1 22H3l7.5-8L2.8 2h6.5l4.5 5.9L18.9 2z"/></svg>
       </div>
     ),
-    title: "Twitter Post",
-    time: "4 hours Old",
-    desc: "Promote new aesthetic",
-    tag: "Trending",
+    title: "Short Video",
+    time: "Open now",
+    desc: "Make a short video for the task",
+    tag: "Open",
     isSkeleton: false,
   },
   {
@@ -38,10 +38,10 @@ const taskCards = [
     icon: (
       <div className="h-full w-full rounded-[10px] bg-gradient-to-br from-[#fd8451] to-[#ff5252]" />
     ),
-    title: "Cat Video Challenge",
-    time: "2 days Old",
-    desc: "Create engaging cat content",
-    tag: "Best Match",
+    title: "Product Review",
+    time: "New today",
+    desc: "Make a simple review video",
+    tag: "High pay",
     isSkeleton: false,
   },
   {
@@ -51,10 +51,10 @@ const taskCards = [
         <svg viewBox="0 0 24 24" fill="white" className="w-5 h-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17.5 19c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5zM6.5 19c-2.5 0-4.5-2-4.5-4.5S4 10 6.5 10c2.5 0 4.5 2 4.5 4.5S9 19 6.5 19zM12 11c-2.5 0-4.5-2-4.5-4.5S9.5 2 12 2s4.5 2 4.5 4.5-2 4.5-4.5 4.5z"/></svg>
       </div>
     ),
-    title: "Vlog Reaction",
-    time: "Just now",
-    desc: "Record a quick reaction",
-    tag: "High Pay",
+    title: "Post and Earn",
+    time: "Live now",
+    desc: "Post the link and get paid",
+    tag: "Weekly pay",
     isSkeleton: false,
   }
 ];
@@ -85,13 +85,13 @@ export function HowItWorks() {
           <ClipReveal
             as="h2"
             inView
-            text={"Earn Faster With a System\nThat Works For You"}
+            text={"Create. Post. Get paid."}
             className="mt-6 text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold leading-[1] tracking-tighter text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           />
         </motion.div>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Card 1 — Pick tasks */}
           <motion.div
             initial="hidden"
@@ -99,18 +99,19 @@ export function HowItWorks() {
             viewport={{ once: true, margin: "-80px" }}
             variants={fadeUp}
             custom={0}
-            className="group relative flex flex-col items-center gap-7 overflow-hidden rounded-[32px] bg-[#fff5f6] p-8 px-6 shadow-sm"
+            className="group relative flex min-h-[420px] flex-col items-center gap-7 overflow-hidden rounded-[32px] bg-[#fff5f6] p-10 px-8 shadow-sm"
           >
             <h3
-              className="text-center text-[26px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
+              className="text-center text-[28px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Pick your tasks that
-              <br />
-              suits you
+              Step 1: Pick a task
             </h3>
+            <p className="text-[15px] text-center text-[#5b5b62] z-10 -mt-5 max-w-[280px]">
+              Choose from content ideas with clear rules and payout rates.
+            </p>
 
-            <div className="relative mt-4 flex w-full flex-col items-center justify-center h-[260px] z-10">
+            <div className="relative mt-2 flex w-full flex-col items-center justify-center h-[260px] z-10">
               
               {taskCards.map((card, i) => {
                 // Calculate position relative to active index
@@ -133,16 +134,16 @@ export function HowItWorks() {
                     key={card.id}
                     animate={{ y: yPos, scale, opacity, zIndex }}
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                    className={`absolute flex flex-row items-center gap-4 rounded-2xl p-4 shadow-sm w-[95%] bg-white ${isActive ? 'border border-[#7B3FE4] shadow-xl' : 'backdrop-blur-md border border-white/40 bg-white/60'}`}
+                    className={`absolute flex w-[95%] max-w-[350px] flex-row items-center gap-4 rounded-2xl p-5 shadow-sm bg-white ${isActive ? 'border border-[#7B3FE4] shadow-xl' : 'backdrop-blur-md border border-white/40 bg-white/60'}`}
                   >
-                    <div className={`shrink-0 ${isActive ? 'h-12 w-12' : 'h-10 w-10'}`}>
+                    <div className={`shrink-0 ${isActive ? 'h-14 w-14' : 'h-11 w-11'}`}>
                       {card.icon}
                     </div>
 
                     {!card.isSkeleton ? (
                       <div className="flex flex-col justify-center flex-1 min-w-0">
                         <div className="flex items-center justify-between mb-1">
-                          <p className={`font-bold text-[#0e0a1f] truncate ${isActive ? 'text-[14px]' : 'text-[12px]'}`}>
+                          <p className={`font-bold text-[#0e0a1f] truncate ${isActive ? 'text-[15px]' : 'text-[13px]'}`}>
                             {card.title}
                           </p>
                           <div className={`flex items-center gap-1 text-[#888] transition-opacity duration-300 ${isActive ? 'opacity-100' : 'opacity-0'}`}>
@@ -151,7 +152,7 @@ export function HowItWorks() {
                           </div>
                         </div>
                         <div className="flex items-center justify-between">
-                          <p className={`text-[#666] truncate pr-2 ${isActive ? 'text-[11px]' : 'text-[10px]'}`}>
+                          <p className={`text-[#666] truncate pr-2 ${isActive ? 'text-[12px]' : 'text-[10px]'}`}>
                             {card.desc}
                           </p>
                           <span className={`rounded-full bg-[#dff7e3] px-2.5 py-1 text-[10px] font-bold text-[#1f9a4d] whitespace-nowrap transition-opacity duration-300 ${isActive ? 'opacity-100' : 'opacity-0'}`}>
@@ -193,31 +194,32 @@ export function HowItWorks() {
             viewport={{ once: true, margin: "-80px" }}
             variants={fadeUp}
             custom={1}
-            className="group relative flex flex-col items-center gap-7 overflow-hidden rounded-[32px] bg-[#f6fde5]/80 p-8 shadow-sm"
+            className="group relative flex min-h-[420px] flex-col items-center gap-7 overflow-hidden rounded-[32px] bg-[#f6fde5]/80 p-10 shadow-sm"
           >
             <h3
-              className="text-center text-[26px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
+              className="text-center text-[28px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Create Content That
-              <br />
-              Captivates and Converts
+              Step 2: Post on your account
             </h3>
+            <p className="text-[15px] text-center text-[#5b5b62] z-10 -mt-5 max-w-[280px]">
+              Create and publish content in your own style.
+            </p>
 
-            <div className="relative mt-4 flex w-full flex-col items-center justify-center h-[260px] z-10">
+            <div className="relative mt-2 flex w-full flex-col items-center justify-center h-[260px] z-10">
               
                {/* Background stacked cards */}
                <motion.div 
                  initial={{ rotate: 0, scale: 0.8 }}
                  whileInView={{ rotate: 12, scale: 1 }}
                  transition={{ duration: 0.6 }}
-                 className="absolute top-12 right-6 h-[160px] w-[210px] rounded-2xl bg-[#c579ff] shadow-sm ring-1 ring-black/5" 
+                 className="absolute top-12 right-[15%] h-[160px] w-[210px] rounded-2xl bg-[#c579ff] shadow-sm ring-1 ring-black/5" 
                />
                <motion.div 
                  initial={{ rotate: 0, scale: 0.8 }}
                  whileInView={{ rotate: -8, scale: 1 }}
                  transition={{ duration: 0.6, delay: 0.1 }}
-                 className="absolute top-10 left-6 h-[170px] w-[220px] rounded-2xl bg-[#ffdf6b] shadow-md ring-1 ring-black/5" 
+                 className="absolute top-10 left-[15%] h-[170px] w-[220px] rounded-2xl bg-[#ffdf6b] shadow-md ring-1 ring-black/5" 
                />
 
                {/* Foreground polaroid */}
@@ -252,25 +254,26 @@ export function HowItWorks() {
             </div>
           </motion.div>
 
-          {/* Card 3 — Submit & track */}
+          {/* Card 3 — Earn per like */}
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
             variants={fadeUp}
             custom={2}
-            className="group relative flex flex-col items-center gap-7 overflow-hidden rounded-[32px] bg-[#f4f2ff] pt-8 shadow-sm"
+            className="group relative flex min-h-[420px] flex-col items-center gap-7 overflow-hidden rounded-[32px] bg-[#f4f2ff] px-8 pt-10 shadow-sm"
           >
             <h3
-              className="text-center px-8 text-[26px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
+              className="text-center px-8 text-[28px] font-bold leading-[1.2] text-[#0e0a1f] z-10"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Submit and track your
-              <br />
-              earnings instantly
+              Step 3: Get paid
             </h3>
+            <p className="text-[15px] text-center text-[#5b5b62] z-10 -mt-5 max-w-[280px]">
+              Get paid based on likes and engagement.
+            </p>
 
-            <div className="relative w-full h-[260px] flex items-end">
+            <div className="relative flex h-[260px] w-full items-end">
               
               {/* Background grid lines */}
               <div className="absolute inset-0 top-10 flex flex-col justify-between pb-8">
@@ -311,8 +314,8 @@ export function HowItWorks() {
                 >
                    {/* Tooltip */}
                    <div className="absolute bottom-6 bg-white rounded-xl shadow-sm px-4 py-2 border border-black/5 flex flex-col items-center z-20" style={{ boxShadow: '0 8px 30px rgba(0,0,0,0.06)' }}>
-                      <p className="text-[10px] text-[#666] font-medium whitespace-nowrap">Your Earnings</p>
-                      <p className="text-[18px] font-bold text-[#0e0a1f] whitespace-nowrap mt-0.5 tracking-tight">$2,986.000</p>
+                     <p className="text-[10px] text-[#666] font-medium whitespace-nowrap">Your likes grew!</p>
+                     <p className="text-[18px] font-bold text-[#0e0a1f] whitespace-nowrap mt-0.5 tracking-tight">+ $430</p>
                    </div>
                    
                    {/* Vertical Line */}
@@ -325,6 +328,7 @@ export function HowItWorks() {
 
             </div>
           </motion.div>
+
         </div>
       </div>
     </section>

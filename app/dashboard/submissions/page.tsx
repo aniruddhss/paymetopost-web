@@ -31,9 +31,9 @@ const statusMeta: Record<
   { label: string; color: string; icon: React.ComponentType<{ className?: string }> }
 > = {
   draft: { label: "Draft", color: "bg-black/[0.06] text-[#5b5b62]", icon: CircleDot },
-  review: { label: "QA review", color: "bg-[#7B3FE4]/10 text-[#7B3FE4]", icon: Hourglass },
+  review: { label: "Under review", color: "bg-[#7B3FE4]/10 text-[#7B3FE4]", icon: Hourglass },
   earning: { label: "Earning", color: "bg-[#ff7a2a]/10 text-[#ff7a2a]", icon: Heart },
-  paid: { label: "Paid out", color: "bg-[#1f9a4d]/10 text-[#1f9a4d]", icon: CheckCircle2 },
+  paid: { label: "Paid", color: "bg-[#1f9a4d]/10 text-[#1f9a4d]", icon: CheckCircle2 },
   rejected: { label: "Rejected", color: "bg-[#ff4f7d]/10 text-[#ff4f7d]", icon: AlertCircle },
 };
 
@@ -53,7 +53,7 @@ const submissions: {
 }[] = [
   {
     id: "S-2049",
-    brief: "Cat Video Challenge",
+    brief: "Cat Video Task",
     cover: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400&q=70&auto=format&fit=crop",
     platform: "TikTok",
     status: "earning",
@@ -63,11 +63,11 @@ const submissions: {
     comments: 1820,
     payout: 420,
     submitted: "Apr 25",
-    eta: "2d left",
+    eta: "2 days left",
   },
   {
     id: "S-2048",
-    brief: "Plant care GRWM",
+    brief: "Plant get-ready video",
     cover: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=400&q=70&auto=format&fit=crop",
     platform: "Instagram",
     status: "paid",
@@ -81,7 +81,7 @@ const submissions: {
   },
   {
     id: "S-2047",
-    brief: "EDM screen recording",
+    brief: "Music screen recording",
     cover: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=70&auto=format&fit=crop",
     platform: "TikTok",
     status: "review",
@@ -91,7 +91,7 @@ const submissions: {
     comments: 0,
     payout: 0,
     submitted: "Apr 26",
-    eta: "Awaiting QA",
+    eta: "Waiting for review",
   },
   {
     id: "S-2046",
@@ -105,11 +105,11 @@ const submissions: {
     comments: 510,
     payout: 188,
     submitted: "Apr 24",
-    eta: "5d left",
+    eta: "5 days left",
   },
   {
     id: "S-2045",
-    brief: "Aesthetic GRWM short",
+    brief: "Get-ready short video",
     cover: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&q=70&auto=format&fit=crop",
     platform: "Instagram",
     status: "draft",
@@ -119,11 +119,11 @@ const submissions: {
     comments: 0,
     payout: 0,
     submitted: "—",
-    eta: "Save & submit",
+    eta: "Save & send",
   },
   {
     id: "S-2044",
-    brief: "POV reaction (v1)",
+    brief: "Reaction video (v1)",
     cover: "https://images.unsplash.com/photo-1496449903678-68ddcb189a24?w=400&q=70&auto=format&fit=crop",
     platform: "TikTok",
     status: "rejected",
@@ -133,7 +133,7 @@ const submissions: {
     comments: 0,
     payout: 0,
     submitted: "Apr 12",
-    eta: "Resubmit needed",
+    eta: "Needs to be re-sent",
   },
 ];
 
@@ -173,28 +173,26 @@ export default function SubmissionsPage() {
       {/* Header */}
       <section className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#8a8a92]">
-            My submissions
-          </p>
           <h1
-            className="mt-2 text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-[1] tracking-tight text-[#0e0a1f]"
+            className="text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-none tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Every post, every payout — in one feed.
+            My posts
           </h1>
+          <p className="mt-1.5 text-[14px] text-[#5b5b62]">All your posts and their status.</p>
         </div>
         <button className="inline-flex items-center gap-2 rounded-full bg-[#ff7a2a] px-5 py-2.5 text-[13px] font-bold text-white hover:bg-[#ff5b00]">
-          + Compose new submission
+          + New post
         </button>
       </section>
 
       {/* Mini stats */}
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
-          { label: "Currently earning", value: totals.earning, suffix: " posts", color: "from-[#fff1e8] to-[#ffe0cf]", fg: "text-[#ff5b00]" },
-          { label: "Pending payout", value: `$${totals.pending}`, color: "from-[#ece6ff] to-[#dccfff]", fg: "text-[#7B3FE4]" },
+          { label: "Now earning", value: totals.earning, suffix: " posts", color: "from-[#fff1e8] to-[#ffe0cf]", fg: "text-[#ff5b00]" },
+          { label: "Pending pay", value: `$${totals.pending}`, color: "from-[#ece6ff] to-[#dccfff]", fg: "text-[#7B3FE4]" },
           { label: "Total paid", value: `$${totals.paid}`, color: "from-[#e8f5d9] to-[#dbf0bf]", fg: "text-[#1f9a4d]" },
-          { label: "In review", value: totals.review, suffix: " posts", color: "from-[#fce6ec] to-[#fbd2dd]", fg: "text-[#ff4f7d]" },
+          { label: "Under review", value: totals.review, suffix: " posts", color: "from-[#fce6ec] to-[#fbd2dd]", fg: "text-[#ff4f7d]" },
         ].map((s) => (
           <div
             key={s.label}
@@ -301,7 +299,7 @@ export default function SubmissionsPage() {
                         />
                       </div>
                       <div className="mt-1.5 flex items-center justify-between text-[10.5px] text-[#5b5b62]">
-                        <span>{pct}% to payout cap</span>
+                        <span>{pct}% to max pay</span>
                         <span className="inline-flex items-center gap-1 text-[#1f9a4d]">
                           <TrendingUp className="h-3 w-3" /> ${s.payout} earned
                         </span>
@@ -313,7 +311,7 @@ export default function SubmissionsPage() {
 
               <div className="mt-3 flex items-center justify-between border-t border-black/[0.05] pt-3 text-[11.5px]">
                 <span className="text-[#8a8a92]">
-                  Submitted {s.submitted} · <b className="text-[#0e0a1f]">{s.eta}</b>
+                  Sent {s.submitted} · <b className="text-[#0e0a1f]">{s.eta}</b>
                 </span>
                 <button className="inline-flex items-center gap-1 font-semibold text-[#7B3FE4] hover:underline">
                   Open <ExternalLink className="h-3 w-3" />
@@ -326,7 +324,7 @@ export default function SubmissionsPage() {
 
       {filtered.length === 0 && (
         <p className="rounded-[20px] border border-dashed border-black/10 p-10 text-center text-[13px] text-[#8a8a92]">
-          No submissions match this filter yet.
+          No posts here yet.
         </p>
       )}
     </div>

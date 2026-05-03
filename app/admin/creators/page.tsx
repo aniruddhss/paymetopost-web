@@ -19,6 +19,7 @@ import {
   Clock,
   XCircle,
 } from "lucide-react";
+import { getRank, type Rank } from "../../lib/ranks";
 
 const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -51,7 +52,8 @@ type Creator = {
   completed: number;
   assigned: number;
   earned: string;
-  tier: 1 | 2 | 3;
+  rank: Rank;
+  trustScore: number;
   flagged: boolean;
   type: UserType;
   status: InviteStatus;
@@ -60,7 +62,7 @@ type Creator = {
   accent: string;
 };
 
-const TABS = ["All", "Existing", "Invited", "Flagged"] as const;
+const TABS = ["All", "Signed up", "Invited", "Flagged"] as const;
 type Tab = (typeof TABS)[number];
 
 const creators: Creator[] = [
@@ -75,7 +77,8 @@ const creators: Creator[] = [
     completed: 32,
     assigned: 0,
     earned: "$2,840",
-    tier: 2,
+    rank: "silver",
+    trustScore: 58,
     flagged: false,
     type: "existing",
     status: "active",
@@ -93,7 +96,8 @@ const creators: Creator[] = [
     completed: 21,
     assigned: 0,
     earned: "$1,920",
-    tier: 2,
+    rank: "silver",
+    trustScore: 52,
     flagged: false,
     type: "existing",
     status: "active",
@@ -111,7 +115,8 @@ const creators: Creator[] = [
     completed: 48,
     assigned: 2,
     earned: "$5,210",
-    tier: 1,
+    rank: "platinum",
+    trustScore: 94,
     flagged: false,
     type: "invited",
     status: "active",
@@ -130,7 +135,8 @@ const creators: Creator[] = [
     completed: 14,
     assigned: 0,
     earned: "$1,120",
-    tier: 3,
+    rank: "bronze",
+    trustScore: 28,
     flagged: false,
     type: "existing",
     status: "active",
@@ -148,7 +154,8 @@ const creators: Creator[] = [
     completed: 7,
     assigned: 0,
     earned: "$840",
-    tier: 1,
+    rank: "gold",
+    trustScore: 74,
     flagged: true,
     type: "existing",
     status: "active",
@@ -166,7 +173,8 @@ const creators: Creator[] = [
     completed: 90,
     assigned: 4,
     earned: "$960",
-    tier: 3,
+    rank: "bronze",
+    trustScore: 22,
     flagged: false,
     type: "invited",
     status: "active",
@@ -185,7 +193,8 @@ const creators: Creator[] = [
     completed: 0,
     assigned: 1,
     earned: "$0",
-    tier: 3,
+    rank: "bronze",
+    trustScore: 12,
     flagged: false,
     type: "invited",
     status: "pending",
@@ -204,7 +213,8 @@ const creators: Creator[] = [
     completed: 0,
     assigned: 2,
     earned: "$0",
-    tier: 2,
+    rank: "silver",
+    trustScore: 46,
     flagged: false,
     type: "invited",
     status: "pending",
@@ -223,7 +233,8 @@ const creators: Creator[] = [
     completed: 0,
     assigned: 0,
     earned: "$0",
-    tier: 3,
+    rank: "bronze",
+    trustScore: 8,
     flagged: false,
     type: "invited",
     status: "declined",
@@ -233,17 +244,11 @@ const creators: Creator[] = [
   },
 ];
 
-const tierStyles: Record<number, string> = {
-  1: "bg-gradient-to-r from-[#ffd166] to-[#7B3FE4] text-[#0a0716]",
-  2: "bg-[#7B3FE4]/15 text-[#5e2bbd] ring-1 ring-[#7B3FE4]/25",
-  3: "bg-black/[0.06] text-black/65 ring-1 ring-black/10",
-};
-
 const typeStyles: Record<UserType, { dot: string; chip: string; label: string }> = {
   existing: {
     dot: "bg-[#1f9a4d]",
     chip: "bg-[#1f9a4d]/10 text-[#1f6f3a] ring-1 ring-[#1f9a4d]/25",
-    label: "Existing",
+    label: "Signed up",
   },
   invited: {
     dot: "bg-[#7B3FE4]",
@@ -264,7 +269,7 @@ const statusStyles: Record<
   pending: {
     chip: "bg-[#ffb076]/15 text-[#b86a18] ring-1 ring-[#ffb076]/40",
     icon: Clock,
-    label: "Pending",
+    label: "Waiting",
   },
   declined: {
     chip: "bg-black/[0.05] text-black/55 ring-1 ring-black/10",
@@ -284,7 +289,7 @@ export default function AdminCreators() {
           ? true
           : tab === "Flagged"
             ? c.flagged
-            : tab === "Existing"
+            : tab === "Signed up"
               ? c.type === "existing"
               : c.type === "invited";
       const q = query.trim().toLowerCase();
@@ -318,8 +323,7 @@ export default function AdminCreators() {
             Creators
           </h1>
           <p className="mt-1 text-[13px] text-black/55">
-            Two rosters in one place — self‑signed creators picking briefs, and
-            invited creators on assigned tasks.
+            Two lists in one place — creators who signed up to take open tasks, and creators you invited for set tasks.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -336,25 +340,25 @@ export default function AdminCreators() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
           {
-            label: "Total creators",
+            label: "All creators",
             value: totals.total.toString(),
             icon: Users,
             tint: "text-[#7B3FE4]",
           },
           {
-            label: "Existing (self‑signup)",
+            label: "Signed up",
             value: totals.existing.toString(),
             icon: UserCheck,
             tint: "text-[#1f9a4d]",
           },
           {
-            label: "Invited (assigned)",
+            label: "Invited",
             value: totals.invited.toString(),
             icon: Send,
             tint: "text-[#7B3FE4]",
           },
           {
-            label: "Pending invites",
+            label: "Waiting on invites",
             value: totals.pending.toString(),
             icon: Clock,
             tint: "text-[#b86a18]",
@@ -390,12 +394,11 @@ export default function AdminCreators() {
               <UserCheck className="h-3.5 w-3.5 text-[#1f6f3a]" />
             </span>
             <p className="text-[12px] font-extrabold uppercase tracking-wider text-[#1f6f3a]">
-              Existing creators
+              Signed-up creators
             </p>
           </div>
           <p className="mt-1.5 text-[12.5px] leading-snug text-black/65">
-            Signed up themselves. Can browse the marketplace and accept any open
-            brief that matches their tier.
+            They signed up on their own. They can browse open tasks and take any one that fits their tier.
           </p>
         </div>
         <div className="rounded-2xl border border-[#7B3FE4]/20 bg-[#7B3FE4]/[0.05] p-4">
@@ -408,20 +411,19 @@ export default function AdminCreators() {
             </p>
           </div>
           <p className="mt-1.5 text-[12.5px] leading-snug text-black/65">
-            Onboarded by an admin. Only see the briefs they were assigned to and
-            cannot self‑apply.
+            You invited them. They only see the tasks you assigned and cannot take other tasks.
           </p>
         </div>
       </div>
 
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-3">
-        <div className="relative min-w-[260px] max-w-[420px] flex-1">
+        <div className="relative min-w-[200px] max-w-[420px] flex-1">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-black/45" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by name, handle, email, or platform…"
+            placeholder="Search by name, handle, email or platform…"
             className="h-11 w-full rounded-full border border-black/10 bg-[#f8f6f4] pl-11 pr-4 text-[13px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/40 focus:ring-2 focus:ring-[#7B3FE4]/20"
           />
         </div>
@@ -460,7 +462,7 @@ export default function AdminCreators() {
                 <th className="px-4 py-3">Type</th>
                 <th className="px-4 py-3">Platform</th>
                 <th className="px-4 py-3">Followers</th>
-                <th className="px-4 py-3">Tier</th>
+                <th className="px-4 py-3">Rank</th>
                 <th className="px-4 py-3">Tasks</th>
                 <th className="px-4 py-3">Earned</th>
                 <th className="px-4 py-3">Status</th>
@@ -474,6 +476,7 @@ export default function AdminCreators() {
                 const t = typeStyles[c.type];
                 const s = statusStyles[c.status];
                 const SIcon = s.icon;
+                const cRank = getRank(c.rank);
                 return (
                   <tr
                     key={c.id}
@@ -495,8 +498,8 @@ export default function AdminCreators() {
                             <p className="truncate font-semibold text-ink">
                               {c.name}
                             </p>
-                            {c.tier === 1 && (
-                              <Crown className="h-3 w-3 text-[#b86a18]" />
+                            {c.rank === "platinum" && (
+                              <Crown className="h-3 w-3 text-[#7B3FE4]" />
                             )}
                             {c.flagged ? (
                               <ShieldAlert className="h-3.5 w-3.5 text-[#ff4f7d]" />
@@ -531,21 +534,31 @@ export default function AdminCreators() {
                     </td>
                     <td className="px-4 py-3.5 font-semibold">{c.followers}</td>
                     <td className="px-4 py-3.5">
-                      <span
-                        className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-extrabold ${tierStyles[c.tier]}`}
-                      >
-                        Tier {c.tier}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[11px] font-extrabold ${cRank.swatch}`}
+                          aria-label={`${cRank.label} rank`}
+                          title={`${cRank.label} · trust ${c.trustScore}/100`}
+                        >
+                          {cRank.level}
+                        </span>
+                        <div className="min-w-0 leading-tight">
+                          <p className={`text-[11.5px] font-bold`} style={{ color: cRank.solid }}>
+                            {cRank.label}
+                          </p>
+                          <p className="text-[10px] text-black/45">{c.trustScore}/100</p>
+                        </div>
+                      </div>
                     </td>
                     <td className="px-4 py-3.5">
-                      <div className="flex items-baseline gap-1.5">
+                      <div className="flex items-baseline gap-1.5 whitespace-nowrap">
                         <span className="font-semibold text-ink">
                           {c.completed}
                         </span>
                         <span className="text-[10.5px] text-black/45">done</span>
-                        {c.type === "invited" && (
-                          <span className="ml-1 text-[10.5px] text-[#5e2bbd]">
-                            · {c.assigned} assigned
+                        {c.type === "invited" && c.assigned > 0 && (
+                          <span className="ml-1 rounded-full bg-[#7B3FE4]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#5e2bbd]">
+                            +{c.assigned}
                           </span>
                         )}
                       </div>
@@ -559,22 +572,22 @@ export default function AdminCreators() {
                         {s.label}
                       </span>
                     </td>
-                    <td className="px-4 py-3.5 text-[11.5px] text-black/55">
+                    <td className="px-4 py-3.5 text-[11.5px] text-black/55 whitespace-nowrap">
                       {c.joinedAt}
                     </td>
                     <td className="px-4 py-3.5">
-                      <div className="flex items-center justify-end gap-1.5">
+                      <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
                         {c.type === "invited" && c.status === "pending" ? (
                           <button className="rounded-full bg-[#7B3FE4] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#5e2bbd]">
                             Resend
                           </button>
                         ) : c.type === "invited" ? (
                           <button className="rounded-full bg-[#7B3FE4]/10 px-3 py-1.5 text-[11px] font-bold text-[#5e2bbd] transition hover:bg-[#7B3FE4]/20">
-                            Assign brief
+                            Give task
                           </button>
                         ) : (
                           <button className="rounded-full bg-black/[0.06] px-3 py-1.5 text-[11px] font-semibold text-ink transition hover:bg-black/[0.1]">
-                            Invite to brief
+                            Invite
                           </button>
                         )}
                         <button
@@ -600,7 +613,7 @@ export default function AdminCreators() {
                     colSpan={10}
                     className="px-5 py-16 text-center text-[13px] text-black/50"
                   >
-                    No creators match your filters.
+                    No creators match your search.
                   </td>
                 </tr>
               )}

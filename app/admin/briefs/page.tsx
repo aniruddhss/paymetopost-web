@@ -39,7 +39,7 @@ const STATUS_TABS = ["All", "Live", "Paused", "Draft", "Closed"] as const;
 type Row = {
   id: number;
   title: string;
-  type: "Posting" | "Account mgmt";
+  type: "Post a video";
   platform: "TikTok" | "Instagram";
   status: "Live" | "Paused" | "Draft" | "Closed";
   fill: number;
@@ -53,8 +53,8 @@ type Row = {
 const data: Row[] = [
   {
     id: 1,
-    title: "Funny pet voiceover trend",
-    type: "Posting",
+    title: "Funny pet voiceover",
+    type: "Post a video",
     platform: "TikTok",
     status: "Live",
     fill: 9,
@@ -66,8 +66,8 @@ const data: Row[] = [
   },
   {
     id: 3,
-    title: "Aesthetic GRWM short",
-    type: "Posting",
+    title: "Get-ready short video",
+    type: "Post a video",
     platform: "Instagram",
     status: "Live",
     fill: 4,
@@ -79,21 +79,21 @@ const data: Row[] = [
   },
   {
     id: 2,
-    title: "EDM clip channel — fresh account",
-    type: "Account mgmt",
+    title: "Acoustic cover · short clip",
+    type: "Post a video",
     platform: "TikTok",
     status: "Live",
     fill: 6,
     total: 30,
     spent: 720,
     budget: 7200,
-    cpl: "Retainer",
+    cpl: "$0.48 / 1k",
     postedAt: "1d ago",
   },
   {
     id: 5,
-    title: "Cooking dupe in 60 seconds",
-    type: "Posting",
+    title: "60-second cooking video",
+    type: "Post a video",
     platform: "Instagram",
     status: "Paused",
     fill: 3,
@@ -106,7 +106,7 @@ const data: Row[] = [
   {
     id: 9,
     title: "Tech unboxing — new launch",
-    type: "Posting",
+    type: "Post a video",
     platform: "TikTok",
     status: "Draft",
     fill: 0,
@@ -118,8 +118,8 @@ const data: Row[] = [
   },
   {
     id: 10,
-    title: "Holiday promo push",
-    type: "Posting",
+    title: "Holiday sale push",
+    type: "Post a video",
     platform: "Instagram",
     status: "Closed",
     fill: 12,
@@ -150,26 +150,26 @@ export default function AdminBriefs() {
             className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-extrabold leading-[1.05]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Briefs
+            Tasks
           </h1>
           <p className="mt-1 text-[13px] text-black/55">
-            Everything you&apos;ve posted. Pause, duplicate, or top up at any time.
+            Every task you&apos;ve added. Pause, copy, or add more pay any time.
           </p>
         </div>
         <Link
           href="/admin/briefs/new"
           className="inline-flex items-center gap-1.5 rounded-full bg-[#7B3FE4] px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#5e2bbd]"
         >
-          <Plus className="h-3.5 w-3.5" /> New brief
+          <Plus className="h-3.5 w-3.5" /> New task
         </Link>
       </div>
 
       {/* Filter row */}
       <div className="flex flex-wrap items-center gap-3">
-        <div className="relative flex-1 min-w-[260px] max-w-[420px]">
+        <div className="relative flex-1 min-w-[200px] max-w-[420px]">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-black/45" />
           <input
-            placeholder="Search briefs by title, brand, niche…"
+            placeholder="Search tasks by title or topic…"
             className="h-11 w-full rounded-full border border-black/10 bg-[#f8f6f4] pl-11 pr-4 text-[13px] text-ink placeholder-black/35 outline-none focus:border-[#7B3FE4]/40 focus:ring-2 focus:ring-[#7B3FE4]/20"
           />
         </div>
@@ -198,17 +198,99 @@ export default function AdminBriefs() {
         </button>
       </div>
 
-      {/* Table */}
-      <div className="overflow-hidden rounded-2xl border border-black/[0.07] bg-white">
+      {/* Mobile: stacked cards */}
+      <div className="flex flex-col gap-3 md:hidden">
+        {filtered.map((r) => {
+          const Icon = r.platform === "TikTok" ? Music2 : InstagramIcon;
+          const pct = r.total ? Math.round((r.fill / r.total) * 100) : 0;
+          return (
+            <div
+              key={r.id}
+              className="rounded-2xl border border-black/[0.07] bg-white p-4"
+            >
+              <div className="flex items-start gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#7B3FE4] to-[#ff4f7d] text-white">
+                  <Flame className="h-4 w-4" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <Link
+                    href={`/admin/briefs/${r.id}`}
+                    className="block truncate text-[13.5px] font-bold hover:underline"
+                  >
+                    {r.title}
+                  </Link>
+                  <p className="mt-0.5 inline-flex items-center gap-1 text-[10.5px] text-black/45">
+                    <Icon className="h-2.5 w-2.5" /> {r.platform} · {r.type}
+                  </p>
+                </div>
+                <RowMenu status={r.status} />
+              </div>
+
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <span
+                  className={`inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-bold ${statusStyles[r.status]}`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      r.status === "Live"
+                        ? "animate-pulse bg-[#1f9a4d]"
+                        : r.status === "Paused"
+                        ? "bg-[#ffc15c]"
+                        : "bg-black/35"
+                    }`}
+                  />
+                  {r.status}
+                </span>
+                <span className="text-[11px] text-black/45">{r.postedAt}</span>
+              </div>
+
+              <div className="mt-3 grid grid-cols-3 gap-3 border-t border-black/[0.05] pt-3 text-[11px]">
+                <div>
+                  <p className="text-[9.5px] font-bold uppercase tracking-wider text-black/40">
+                    Spots
+                  </p>
+                  <p className="mt-0.5 font-semibold text-ink">
+                    {r.fill}/{r.total}
+                  </p>
+                  <div className="mt-1 h-1 overflow-hidden rounded-full bg-black/[0.08]">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#ffb076] to-[#7B3FE4]"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                </div>
+                <div>
+                  <p className="text-[9.5px] font-bold uppercase tracking-wider text-black/40">
+                    Spent
+                  </p>
+                  <p className="mt-0.5 font-semibold text-ink">
+                    ${r.spent}
+                    <span className="text-black/45"> / ${r.budget}</span>
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[9.5px] font-bold uppercase tracking-wider text-black/40">
+                    CPL
+                  </p>
+                  <p className="mt-0.5 font-semibold text-[#0070cc]">{r.cpl}</p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Desktop: table */}
+      <div className="hidden overflow-hidden rounded-2xl border border-black/[0.07] bg-white md:block">
         <div className="overflow-x-auto">
           <div className="min-w-[840px]">
             <div className="grid grid-cols-[1.5fr_120px_120px_140px_140px_120px_60px] border-b border-black/[0.07] px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-black/45">
-              <span>Brief</span>
+              <span>Task</span>
               <span>Status</span>
-              <span>Slots</span>
+              <span>Spots</span>
               <span>Spent</span>
               <span>CPL</span>
-              <span>Posted</span>
+              <span>Added</span>
               <span></span>
             </div>
             {filtered.map((r) => {

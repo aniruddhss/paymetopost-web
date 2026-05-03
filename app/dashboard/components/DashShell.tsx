@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -12,6 +12,7 @@ import {
   TrendingUp,
   Settings,
   LifeBuoy,
+  Headphones,
   LogOut,
   Search,
   Bell,
@@ -19,22 +20,39 @@ import {
   ChevronDown,
   Menu,
   X,
+  Lock,
 } from "lucide-react";
+import { useUser, type UserType } from "./UserTypeContext";
+import { getRank } from "../../lib/ranks";
 
-const primary = [
+type NavLink = {
+  label: string;
+  href: string;
+  icon: typeof LayoutDashboard;
+  lockedFor?: UserType;
+};
+
+const primary: NavLink[] = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Browse Briefs", href: "/dashboard/briefs", icon: Compass },
-  { label: "My Submissions", href: "/dashboard/submissions", icon: ClipboardList },
+  {
+    label: "Browse Tasks",
+    href: "/dashboard/briefs",
+    icon: Compass,
+    lockedFor: "invited",
+  },
+  { label: "My Tasks", href: "/dashboard/submissions", icon: ClipboardList },
   { label: "Earnings", href: "/dashboard/earnings", icon: Wallet },
-  { label: "Performance", href: "/dashboard/performance", icon: TrendingUp },
+  { label: "Stats", href: "/dashboard/performance", icon: TrendingUp },
 ];
 const secondary = [
   { label: "Settings", href: "/dashboard/settings", icon: Settings },
-  { label: "Help center", href: "/dashboard/help", icon: LifeBuoy },
+  { label: "Support", href: "/dashboard/support", icon: Headphones },
+  { label: "Help", href: "/dashboard/help", icon: LifeBuoy },
 ];
 
 function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const { user } = useUser();
   return (
     <div className="flex h-full flex-col px-5 py-6">
       {/* Brand */}
@@ -64,7 +82,7 @@ function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
             Beta access
           </span>
           <span className="text-[11px] text-[#5b5b62]">
-            You still get paid for tests
+            You still get paid during beta
           </span>
         </div>
       </div>
@@ -78,6 +96,20 @@ function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
           const isActive =
             pathname === l.href ||
             (l.href !== "/dashboard" && pathname.startsWith(l.href));
+          const locked = l.lockedFor === user.userType;
+          if (locked) {
+            return (
+              <span
+                key={l.href}
+                title="Locked — invited creators only do their assigned tasks"
+                className="flex cursor-not-allowed items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-medium text-[#a8a8b0]"
+              >
+                <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
+                <span>{l.label}</span>
+                <Lock className="ml-auto h-3 w-3" />
+              </span>
+            );
+          }
           return (
             <Link
               key={l.href}
@@ -123,12 +155,14 @@ function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
       <div className="mt-auto pt-6">
         <div className="rounded-2xl bg-gradient-to-br from-[#0e0a1f] to-[#2c1d57] p-4 text-white">
           <p className="text-[12px] font-bold uppercase tracking-wider text-[#b3a4ff]">
-            Pro tip
+            Beta Bonus 
           </p>
           <p className="mt-1 text-[12.5px] leading-snug">
-            Submit briefs within{" "}
-            <span className="font-bold text-[#ffb076]">12h</span> for a 1.5x
-            engagement multiplier on your earnings.
+            Post within{" "}
+            <span className="font-bold text-[#ffb076]">12 hours</span> of going
+            live to unlock a{" "}
+            <span className="font-bold text-[#ffb076]">1.5x bonus</span> on your
+            earnings.
           </p>
         </div>
         <button className="mt-3 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-medium text-[#5b5b62] transition hover:bg-black/[0.04]">
@@ -141,8 +175,10 @@ function SidebarInner({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 function Topbar({ onMenu }: { onMenu: () => void }) {
+  const { user, setUserType } = useUser();
+  const rank = getRank(user.rank);
   return (
-    <header className="sticky top-0 z-40 flex items-center gap-2 border-b border-black/[0.06] bg-[#fbf9f7]/90 px-4 py-3 backdrop-blur-xl md:gap-3 md:px-10 md:py-4">
+    <header className="sticky top-0 z-40 flex items-center gap-2 border-b border-black/[0.06] bg-[#fbf9f7]/90 px-4 py-3 backdrop-blur-xl md:gap-3 md:px-8 md:py-4 lg:px-10">
       {/* Mobile menu button */}
       <button
         onClick={onMenu}
@@ -152,33 +188,54 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
         <Menu className="h-4 w-4 text-[#0e0a1f]" />
       </button>
 
-      <div className="hidden items-center gap-2 rounded-full border border-[#ff7a2a]/20 bg-[#ff7a2a]/[0.06] px-3 py-1.5 lg:inline-flex">
-        <span className="grid h-5 w-5 place-items-center rounded-full bg-[#ff7a2a] text-[10px] font-black text-white">
+      <div className="hidden min-w-0 shrink items-center gap-2 rounded-full border border-[#ff7a2a]/20 bg-[#ff7a2a]/[0.06] px-3 py-1.5 xl:inline-flex">
+        <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#ff7a2a] text-[10px] font-black text-white">
           β
         </span>
-        <span className="text-[12px] font-semibold text-[#0e0a1f]">
-          You&apos;re running Paymetopost Beta v0.4
+        <span className="truncate whitespace-nowrap text-[12px] font-semibold text-[#0e0a1f]">
+          Paymetopost Beta v0.4
         </span>
-        <span className="text-[12px] text-[#5b5b62]">
-          · Paid test briefs available
+        <span className="hidden whitespace-nowrap text-[12px] text-[#5b5b62] 2xl:inline">
+          · Paid tasks open now
         </span>
       </div>
 
-      <div className="relative ml-auto w-full max-w-[360px]">
+      {/* Demo: switch between user types so reviewers can see both flows */}
+      <div
+        className="hidden items-center gap-1 rounded-full border border-black/[0.06] bg-white p-1 lg:inline-flex"
+        title="Demo toggle"
+      >
+        {(["existing", "invited"] as const).map((t) => (
+          <button
+            key={t}
+            onClick={() => setUserType(t)}
+            className={`rounded-full px-3 py-1 text-[11px] font-semibold capitalize transition ${
+              user.userType === t
+                ? "bg-[#0e0a1f] text-white"
+                : "text-[#5b5b62] hover:text-[#0e0a1f]"
+            }`}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+
+      <div className="relative ml-auto w-full min-w-0 max-w-[360px] lg:max-w-[280px] xl:max-w-[360px]">
         <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a8a92]" />
         <input
           type="text"
-          placeholder="Search briefs, hashtags…"
+          placeholder="Search tasks…"
           className="h-10 w-full rounded-full border border-black/[0.06] bg-white pl-11 pr-4 text-[13px] outline-none transition focus:border-[#7B3FE4]/30 focus:ring-2 focus:ring-[#7B3FE4]/10"
         />
-        <kbd className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-black/10 bg-[#fbf9f7] px-1.5 py-0.5 text-[10px] font-medium text-[#8a8a92] sm:inline-block">
+        <kbd className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-black/10 bg-[#fbf9f7] px-1.5 py-0.5 text-[10px] font-medium text-[#8a8a92] xl:inline-block">
           ⌘ K
         </kbd>
       </div>
 
-      <button className="hidden items-center gap-1.5 rounded-full bg-[#0e0a1f] px-4 py-2 text-[12.5px] font-semibold text-white transition hover:bg-[#2c1d57] sm:inline-flex">
+      <button className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0e0a1f] px-4 py-2 text-[12.5px] font-semibold text-white transition hover:bg-[#2c1d57] sm:inline-flex">
         <Plus className="h-3.5 w-3.5" />
-        New submission
+        <span className="hidden md:inline">New post</span>
+        <span className="md:hidden">New</span>
       </button>
 
       <button
@@ -191,17 +248,27 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
         </span>
       </button>
 
-      <button className="flex items-center gap-2 rounded-full border border-black/[0.06] bg-white py-1 pl-1 pr-3 transition hover:bg-black/[0.03]">
-        <span className="grid h-8 w-8 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-[#ff7a2a] to-[#ff4f7d] text-[12px] font-bold text-white">
-          LC
-        </span>
-        <span className="hidden flex-col items-start leading-tight md:flex">
-          <span className="text-[12.5px] font-semibold text-[#0e0a1f]">
-            Lassy Chester
+      <button className="flex shrink-0 items-center gap-2 rounded-full border border-black/[0.06] bg-white py-1 pl-1 pr-2 transition hover:bg-black/[0.03] xl:pr-3">
+        <span className="relative grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-[#ff7a2a] to-[#ff4f7d] text-[12px] font-bold text-white">
+          {user.initials}
+          {/* Rank ring */}
+          <span
+            className={`pointer-events-none absolute -bottom-0.5 -right-0.5 grid h-3.5 w-3.5 place-items-center rounded-full text-[8px] font-extrabold ring-2 ring-white ${rank.swatch}`}
+            aria-label={`${rank.label} rank`}
+            title={`${rank.label} creator`}
+          >
+            {rank.level}
           </span>
-          <span className="text-[10.5px] text-[#8a8a92]">Creator · Tier 2</span>
         </span>
-        <ChevronDown className="hidden h-3.5 w-3.5 text-[#8a8a92] md:block" />
+        <span className="hidden flex-col items-start whitespace-nowrap leading-tight xl:flex">
+          <span className="text-[12.5px] font-semibold text-[#0e0a1f]">
+            {user.name}
+          </span>
+          <span className="text-[10.5px] text-[#8a8a92]">
+            {user.userType === "invited" ? "Invited creator" : `${rank.label} creator`}
+          </span>
+        </span>
+        <ChevronDown className="hidden h-3.5 w-3.5 text-[#8a8a92] xl:block" />
       </button>
     </header>
   );
@@ -210,11 +277,21 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
 export function DashShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
+  const { user } = useUser();
 
   // close drawer on route change
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  // Auto-route invited users away from Browse Tasks — they can only do
+  // tasks the admin assigned to them.
+  useEffect(() => {
+    if (user.userType === "invited" && pathname.startsWith("/dashboard/briefs")) {
+      router.replace("/dashboard/submissions");
+    }
+  }, [user.userType, pathname, router]);
 
   // lock body scroll when drawer is open
   useEffect(() => {

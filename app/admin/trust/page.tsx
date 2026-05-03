@@ -31,7 +31,7 @@ const stats = [
   {
     label: "Open flags",
     value: "12",
-    sub: "4 high priority",
+    sub: "4 important",
     icon: Flag,
     accent: "from-[#ff4f7d] to-[#ff8b3d]",
   },
@@ -43,9 +43,9 @@ const stats = [
     accent: "from-[#7B3FE4] to-[#607CE9]",
   },
   {
-    label: "Suspended creators",
+    label: "Banned creators",
     value: "7",
-    sub: "2 under appeal",
+    sub: "2 asking to come back",
     icon: UserX,
     accent: "from-[#ffc15c] to-[#ff8b3d]",
   },
@@ -66,58 +66,58 @@ const flags: {
 }[] = [
   {
     id: "F-2841",
-    type: "AI-generated",
+    type: "AI-made",
     creator: "@neonpulse",
     avatar: "NP",
-    brief: "Funny pet voiceover trend",
-    reason: "Voice & frame analysis suggests synthetic content",
+    brief: "Funny pet voiceover",
+    reason: "Voice and frame check shows likely AI-made content",
     severity: "high",
     age: "12m ago",
-    signals: ["Voice clone 92%", "Frame entropy low", "No face anchor"],
+    signals: ["Voice looks fake 92%", "Low frame detail", "No real face"],
   },
   {
     id: "F-2840",
-    type: "Engagement fraud",
+    type: "Fake likes",
     creator: "@quickrecipes",
     avatar: "QR",
-    brief: "Cooking dupe in 60 seconds",
-    reason: "Like velocity 18× baseline within 10m",
+    brief: "60-second cooking video",
+    reason: "Likes came in 18× faster than normal in 10 minutes",
     severity: "high",
     age: "34m ago",
-    signals: ["Bot likes 78%", "Geo cluster: VN", "New accounts 4d"],
+    signals: ["Bot likes 78%", "Same place: VN", "New accounts (4 days)"],
   },
   {
     id: "F-2839",
-    type: "Brand safety",
+    type: "Safety",
     creator: "@morningritual",
     avatar: "MR",
-    brief: "Aesthetic GRWM short",
-    reason: "Background music flagged for copyright claim",
+    brief: "Get-ready short video",
+    reason: "Background music has a copyright claim",
     severity: "med",
     age: "2h ago",
-    signals: ["DMCA match", "Audio fingerprint"],
+    signals: ["Copyright match", "Audio match"],
   },
   {
     id: "F-2838",
     type: "Duplicate post",
     creator: "@reactqueen",
     avatar: "RQ",
-    brief: "POV reaction to viral clip",
-    reason: "97% visual similarity to F-2792",
+    brief: "Reaction to a popular clip",
+    reason: "97% the same as F-2792",
     severity: "med",
     age: "5h ago",
-    signals: ["pHash match", "Same audio"],
+    signals: ["Image match", "Same audio"],
   },
   {
     id: "F-2837",
-    type: "Off-brief",
+    type: "Off task",
     creator: "@thedoglife",
     avatar: "LC",
-    brief: "Funny pet voiceover trend",
-    reason: "Tagged products not in brief allowlist",
+    brief: "Funny pet voiceover",
+    reason: "Tagged products are not on the allowlist for this task",
     severity: "low",
     age: "1d ago",
-    signals: ["Off-list product", "Disclosure missing"],
+    signals: ["Wrong product", "#ad missing"],
   },
 ];
 
@@ -134,38 +134,38 @@ const sevLabel: Record<Severity, string> = {
 
 const policies = [
   {
-    name: "AI-generated content",
-    desc: "Block uploads detected as synthetic voice or video.",
+    name: "AI-made content",
+    desc: "Block uploads that look like AI-made voice or video.",
     on: true,
     threshold: "85%",
   },
   {
-    name: "Engagement fraud",
-    desc: "Hold payouts when bot-like likes exceed threshold.",
+    name: "Fake likes",
+    desc: "Hold pay when bot-like likes go over the limit.",
     on: true,
     threshold: "30%",
   },
   {
     name: "Copyright music",
-    desc: "Auto-reject DMCA fingerprint matches.",
+    desc: "Auto-reject posts that match copyright audio.",
     on: true,
     threshold: "Strict",
   },
   {
-    name: "Duplicate detection",
-    desc: "Flag if visual similarity > threshold.",
+    name: "Duplicate check",
+    desc: "Flag if the post looks too similar to another.",
     on: true,
     threshold: "95%",
   },
   {
-    name: "Profanity & slurs",
-    desc: "Reject submissions containing flagged terms.",
+    name: "Bad words",
+    desc: "Reject posts that contain flagged words.",
     on: true,
     threshold: "Strict",
   },
   {
-    name: "Brand allowlist",
-    desc: "Reject products not in the brief's allowlist.",
+    name: "Allowlist only",
+    desc: "Reject products not on the task allowlist.",
     on: false,
     threshold: "Off",
   },
@@ -184,8 +184,8 @@ const audit = [
   {
     who: "System",
     avatar: "AI",
-    action: "Auto-suspended",
-    target: "@growthmagicx (5 fraud flags)",
+    action: "Auto-banned",
+    target: "@growthmagicx (5 fake-likes flags)",
     time: "1h ago",
     color: "#ff4f7d",
     icon: Ban,
@@ -193,8 +193,8 @@ const audit = [
   {
     who: "Adam Dayan",
     avatar: "AD",
-    action: "Tightened AI threshold to 85%",
-    target: "Policy: AI-generated",
+    action: "Made AI rule stricter (now 85%)",
+    target: "Rule: AI-made",
     time: "3h ago",
     color: "#7B3FE4",
     icon: ShieldCheck,
@@ -202,7 +202,7 @@ const audit = [
   {
     who: "Jin Park",
     avatar: "JP",
-    action: "Rejected submission",
+    action: "Rejected post",
     target: "F-2792 · @copycat",
     time: "5h ago",
     color: "#ff4f7d",
@@ -211,7 +211,7 @@ const audit = [
   {
     who: "System",
     avatar: "AI",
-    action: "Held payout",
+    action: "Held pay",
     target: "$540 · @quickrecipes",
     time: "Yesterday",
     color: "#ffc15c",
@@ -235,15 +235,15 @@ export default function AdminTrust() {
             Trust & safety
           </h1>
           <p className="mt-1 text-[13px] text-black/55">
-            Detect fraud, enforce policy, and protect creators & brands.
+            Catch fraud, enforce rules and keep creators and the platform safe.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-2 text-[12px] font-semibold text-black/70 transition hover:bg-black/[0.04]">
-            <ScanSearch className="h-3.5 w-3.5" /> Run audit scan
+            <ScanSearch className="h-3.5 w-3.5" /> Run check
           </button>
           <button className="inline-flex items-center gap-1.5 rounded-full bg-[#0e0a1f] px-5 py-2.5 text-[13px] font-extrabold text-white transition hover:bg-[#2c1d57]">
-            <ShieldCheck className="h-4 w-4" /> Policy center
+            <ShieldCheck className="h-4 w-4" /> Rules
           </button>
         </div>
       </div>
@@ -260,10 +260,10 @@ export default function AdminTrust() {
               Platform health · Excellent
             </p>
             <p className="mt-1 text-[18px] font-extrabold text-ink">
-              97.4% trusted submissions in the last 30 days
+              97.4% trusted posts in the last 30 days
             </p>
             <p className="text-[12px] text-black/55">
-              184 auto-blocked · 12 awaiting human review · 2.3% appeal rate
+              184 auto-blocked · 12 waiting for review · 2.3% asked to come back
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -310,13 +310,13 @@ export default function AdminTrust() {
               <ShieldAlert className="h-4 w-4" />
             </span>
             <div>
-              <h2 className="text-[15px] font-bold text-ink">Flag queue</h2>
+              <h2 className="text-[15px] font-bold text-ink">Things to review</h2>
               <p className="text-[11px] text-black/55">
-                Items awaiting human review · sorted by severity
+                Items waiting for review · most important first
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-1 rounded-full border border-black/10 bg-[#f8f6f4] p-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-full border border-black/10 bg-[#f8f6f4] p-1">
             {(["all", "high", "med", "low"] as const).map((t) => (
               <button
                 key={t}
@@ -404,7 +404,7 @@ export default function AdminTrust() {
           ))}
           {filtered.length === 0 && (
             <p className="py-8 text-center text-[12.5px] text-black/45">
-              All clear in this severity bucket. Nice work.
+              All clear here. Nice work.
             </p>
           )}
         </div>
@@ -419,7 +419,7 @@ export default function AdminTrust() {
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#7B3FE4]/15 text-[#7B3FE4]">
                 <FileWarning className="h-4 w-4" />
               </span>
-              <h2 className="text-[15px] font-bold text-ink">Active policies</h2>
+              <h2 className="text-[15px] font-bold text-ink">Active rules</h2>
             </div>
             <button className="text-[11.5px] font-semibold text-[#7B3FE4] hover:underline">
               Edit rules →
@@ -467,7 +467,7 @@ export default function AdminTrust() {
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#0070cc]/15 text-[#0070cc]">
                 <ScanSearch className="h-4 w-4" />
               </span>
-              <h2 className="text-[15px] font-bold text-ink">Audit log</h2>
+              <h2 className="text-[15px] font-bold text-ink">Activity log</h2>
             </div>
             <button className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#7B3FE4] hover:underline">
               Export <ExternalLink className="h-3 w-3" />
@@ -515,14 +515,14 @@ export default function AdminTrust() {
           </span>
           <div className="flex-1 min-w-[240px]">
             <p className="text-[13px] font-bold text-ink">
-              2 creators have open appeals
+              2 creators want to come back
             </p>
             <p className="text-[11.5px] text-black/55">
-              Median response SLA · 18h · Goal &lt; 24h
+              Average reply time · 18h · Goal &lt; 24h
             </p>
           </div>
           <button className="inline-flex items-center gap-1.5 rounded-full bg-[#0e0a1f] px-4 py-2 text-[12px] font-bold text-white transition hover:bg-[#2c1d57]">
-            Review appeals
+            Look at appeals
           </button>
         </div>
       </div>

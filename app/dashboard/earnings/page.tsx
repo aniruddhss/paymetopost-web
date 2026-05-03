@@ -26,16 +26,16 @@ const months = [
 const max = Math.max(...months.map((d) => d.posting + d.mgmt));
 
 const payouts = [
-  { brief: "Plant care GRWM", date: "Apr 25", amt: 300, method: "Stripe", status: "Paid" },
+  { brief: "Plant get-ready video", date: "Apr 25", amt: 300, method: "Stripe", status: "Paid" },
   { brief: "Pet pause v2", date: "Apr 22", amt: 184.5, method: "Stripe", status: "Paid" },
-  { brief: "EDM screen recording", date: "Apr 18", amt: 240, method: "Wise", status: "Paid" },
+  { brief: "Music screen recording", date: "Apr 18", amt: 240, method: "Wise", status: "Paid" },
   { brief: "Reaction to launch", date: "Apr 15", amt: 96, method: "Stripe", status: "Paid" },
-  { brief: "Cooking dupe", date: "Apr 10", amt: 158.4, method: "Wise", status: "Paid" },
+  { brief: "Cooking copycat", date: "Apr 10", amt: 158.4, method: "Wise", status: "Paid" },
   { brief: "Skincare reel", date: "Apr 4", amt: 212.6, method: "Stripe", status: "Paid" },
 ];
 
 const upcoming = [
-  { brief: "Cat Video Challenge", releases: "Mon Apr 29", amt: 420 },
+  { brief: "Cat Video Task", releases: "Mon Apr 29", amt: 420 },
   { brief: "Funny pet voiceover", releases: "Thu May 2", amt: 188 },
 ];
 
@@ -48,18 +48,16 @@ export default function EarningsPage() {
       {/* Header */}
       <section className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#8a8a92]">
-            Earnings
-          </p>
           <h1
-            className="mt-2 text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-[1] tracking-tight text-[#0e0a1f]"
+            className="text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-none tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Track every dollar your content earns.
+            My pay
           </h1>
+          <p className="mt-1.5 text-[14px] text-[#5b5b62]">What you have earned and what is coming next.</p>
         </div>
         <button className="inline-flex items-center gap-2 rounded-full bg-[#0e0a1f] px-5 py-2.5 text-[13px] font-bold text-white hover:bg-[#2c1d57]">
-          <ArrowDownToLine className="h-4 w-4" /> Withdraw funds
+          <ArrowDownToLine className="h-4 w-4" /> Get my pay
         </button>
       </section>
 
@@ -78,7 +76,7 @@ export default function EarningsPage() {
             <div className="flex items-center gap-2">
               <Wallet className="h-4 w-4 text-[#ffb076]" />
               <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/60">
-                Available balance
+                Money you can take out
               </span>
             </div>
             <p
@@ -88,19 +86,19 @@ export default function EarningsPage() {
               $2,343.50
             </p>
             <p className="mt-2 text-[12.5px] text-white/60">
-              Auto-payout every Monday · Next: <b className="text-[#ffb076]">Mon Apr 29</b>
+              We send pay every Monday · Next: <b className="text-[#ffb076]">Mon Apr 29</b>
             </p>
 
             <div className="mt-6 grid grid-cols-3 gap-3">
               {[
-                { label: "Lifetime earned", value: "$8,420", trend: "+18%" },
+                { label: "Total earned", value: "$8,420", trend: "+18%" },
                 { label: "This month", value: "$1,180", trend: "+24%" },
-                { label: "Avg / brief", value: "$214", trend: "+9%" },
+                { label: "Avg per task", value: "$214", trend: "+9%" },
               ].map((s) => (
                 <div key={s.label} className="rounded-2xl bg-white/[0.07] p-3 ring-1 ring-white/10">
                   <p className="text-[10px] uppercase tracking-wider text-white/50">{s.label}</p>
                   <p className="mt-1 text-[18px] font-extrabold tracking-tight">{s.value}</p>
-                  <p className="text-[10px] text-[#9bdc63]">{s.trend} vs last mo</p>
+                  <p className="text-[10px] text-[#9bdc63]">{s.trend} vs last month</p>
                 </div>
               ))}
             </div>
@@ -116,9 +114,9 @@ export default function EarningsPage() {
         >
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff7a2a]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#ff7a2a]">
-              <Clock className="h-3 w-3" /> Upcoming
+              <Clock className="h-3 w-3" /> Coming up
             </span>
-            <span className="text-[10.5px] text-[#8a8a92]">2 releases</span>
+            <span className="text-[10.5px] text-[#8a8a92]">2 payments</span>
           </div>
           <p
             className="mt-3 text-[28px] font-extrabold leading-none tracking-tight text-[#0e0a1f]"
@@ -126,7 +124,7 @@ export default function EarningsPage() {
           >
             ${upcomingTotal.toFixed(2)}
           </p>
-          <p className="text-[11.5px] text-[#5b5b62]">pending across active briefs</p>
+          <p className="text-[11.5px] text-[#5b5b62]">waiting from active tasks</p>
 
           <ul className="mt-4 space-y-2">
             {upcoming.map((u) => (
@@ -151,30 +149,30 @@ export default function EarningsPage() {
       </section>
 
       {/* Earnings chart */}
-      <section className="rounded-[24px] border border-black/[0.06] bg-white p-6">
+      <section className="rounded-[24px] border border-black/[0.06] bg-white p-6 pb-8">
         <div className="mb-5 flex items-end justify-between">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a8a92]">
-              Monthly breakdown
+              Each month
             </p>
             <h3
               className="mt-1 text-[20px] font-extrabold tracking-tight text-[#0e0a1f]"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Posting vs Account mgmt
+              Pay from likes vs pay from views
             </h3>
           </div>
           <div className="flex items-center gap-3 text-[11px]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#0e0a1f]" /> Posting
+              <span className="h-2.5 w-2.5 rounded-sm bg-[#0e0a1f]" /> Likes pay
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#ff7a2a]" /> Account mgmt
+              <span className="h-2.5 w-2.5 rounded-sm bg-[#ff7a2a]" /> Views pay
             </span>
           </div>
         </div>
 
-        <div className="grid grid-cols-6 items-end gap-3 h-[220px]">
+        <div className="grid grid-cols-6 items-end gap-3 h-[240px] pb-2">
           {months.map((m, i) => {
             const total = m.posting + m.mgmt;
             const hPosting = (m.posting / max) * 200;
@@ -212,7 +210,7 @@ export default function EarningsPage() {
                 className="text-[18px] font-extrabold tracking-tight text-[#0e0a1f]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Payout history
+                Past payments
               </h3>
               <p className="text-[11.5px] text-[#5b5b62]">
                 Total received: <b className="text-[#1f9a4d]">${total.toFixed(2)}</b>
@@ -247,7 +245,7 @@ export default function EarningsPage() {
         <div className="space-y-4">
           <div className="rounded-[24px] border border-black/[0.06] bg-white p-5">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a8a92]">
-              Payout methods
+              Pay methods
             </p>
             <h3
               className="mt-1 text-[16px] font-extrabold tracking-tight text-[#0e0a1f]"
@@ -290,19 +288,19 @@ export default function EarningsPage() {
 
           <div className="rounded-[24px] bg-gradient-to-br from-[#fff1e8] to-[#ffd9b8] p-5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#ff5b00]">
-              <Sparkles className="h-3 w-3" /> Beta perk
+              <Sparkles className="h-3 w-3" /> Free for now
             </span>
             <p
               className="mt-3 text-[16px] font-extrabold leading-tight text-[#0e0a1f]"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Zero withdrawal fees during beta.
+              No fees on getting your pay.
             </p>
             <p className="mt-2 text-[11.5px] text-[#5b5b62]">
-              Stripe & Wise transfers are 100% covered by us until v1.0 ships.
+              Stripe and Wise transfers are 100% on us during this early phase.
             </p>
             <button className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#0e0a1f] hover:underline">
-              Read perks <ArrowUpRight className="h-3 w-3" />
+              See more perks <ArrowUpRight className="h-3 w-3" />
             </button>
           </div>
         </div>

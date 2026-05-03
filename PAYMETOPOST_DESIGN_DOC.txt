@@ -1,0 +1,1229 @@
+================================================================================
+PAYMETOPOST — PRODUCT, UX & DESIGN DOCUMENTATION
+Project: Next.js 16 (App Router) prototype
+Tagline: "Get paid to post"
+Pitch:   Approved creators take simple "post-a-video" tasks (TikTok / Instagram)
+         and earn pay-per-like (+ optional per-view + speed bonus). Pay sent
+         every Monday. Admins create tasks, review posts, and release pay.
+================================================================================
+
+
+================================================================================
+0. TECH STACK
+================================================================================
+- Framework        Next.js 16.2.4 (App Router, RSC + "use client" islands)
+- React            19.2.4
+- Language         TypeScript 5
+- Styling          Tailwind CSS v4 (uses @theme + @utility in globals.css)
+- Animation        framer-motion 12 (page enters, ClipReveal text, bar growth)
+- Smooth scroll    lenis 1.3 (marketing only; disabled on app + mobile/touch)
+- Icons            lucide-react (system-wide)
+- Fonts (next/font/google):
+    Oswald            -> --font-display          (700, headlines, big numbers)
+    Instrument Sans   -> --font-instrument-sans  (default body sans)
+    Space Grotesk     -> --font-space-grotesk    (occasional accents)
+    Geist Mono        -> --font-geist-mono       (mono / code)
+- No backend. All data is mocked locally; auth "submit" routes to /dashboard
+  after a 600ms fake delay; user state persisted in localStorage key
+  "pmp.user.v1".
+
+
+================================================================================
+1. ROLES & ROUTES
+================================================================================
+
+Three audiences, three top-level surfaces. The marketing visitor is anonymous;
+creator and admin are gated behind /login + /signup (visual only — any submit
+proceeds).
+
+A) PUBLIC / MARKETING VISITOR
+   Route: /
+   Goal:  Convince a creator to sign up. Explain the model in plain words.
+   Layout: SmoothScrollProvider (lenis) wraps a single long landing page.
+
+B) CREATOR (dashboard role)
+   Routes:
+     /dashboard                 Overview / home
+     /dashboard/briefs          Browse open tasks (rank-gated; locked for
+                                "invited" users)
+     /dashboard/briefs/[id]     Task detail + accept + submit URL flow
+     /dashboard/submissions     "My posts" status (draft/review/earning/paid/
+                                rejected)
+     /dashboard/earnings        "My pay" wallet, monthly chart, payout history
+     /dashboard/performance     "Stats" — likes/views, rank meter, audience mix
+     /dashboard/settings        Profile, linked socials, notifs, security, payout
+     /dashboard/help            FAQ + contact (live chat / email / docs)
+     /dashboard/support         Ticketing inbox (creator side)
+
+   Two creator subtypes (selectable via demo toggle in topbar; persisted):
+     "existing" — full access, can browse all briefs (rank-gated)
+     "invited"  — admin-recruited; cannot browse. Forced to /dashboard/submissions.
+                  /dashboard/briefs auto-redirects them away.
+
+   Rank gating (lib/ranks.ts):
+     bronze   level 1   score 0–39
+     silver   level 2   score 40–69
+     gold     level 3   score 70–89
+     platinum level 4   score 90–100
+   Each brief has a minRank; if user.rank < minRank, the card shows a lock +
+   "Reach {Rank} to unlock". Perks scale (gold = +25% pay-per-like, platinum =
+   +40% + dedicated AM).
+
+C) ADMIN
+   Routes:
+     /admin                Overview (heartbeat dial, queues)
+     /admin/briefs         Tasks list (tabs: All / Live / Paused / Draft / Closed)
+     /admin/briefs/new     5-step task creation wizard
+     /admin/submissions    "Review posts" queue (Waiting/Approved/Rejected/Flagged)
+     /admin/creators       Creator directory (All / Signed up / Invited / Flagged)
+     /admin/outreach       Email recruitment campaigns (sequenced)
+     /admin/payouts        "Pay creators" — group payouts (queued/released/hold)
+     /admin/analytics      "Stats" (KPIs, weekly series, platform mix)
+     /admin/settings       Workspace / Billing / Team / Alerts / Security / API
+     /admin/support        Internal ticket inbox (admin side)
+     /admin/trust          Trust & safety (flags, policies, audit log)
+   Layout has data-admin-light="true" — switches to a glassy white theme via
+   CSS overrides in globals.css. Topbar is always visible. Robots: noindex.
+
+D) AUTH
+   Routes:
+     /login                AuthForm mode="login"
+     /signup               AuthForm mode="signup"
+   Both share a single component on a cream stage; submit pushes to /dashboard.
+   A small ADMIN ONLY card at the bottom links straight to /admin.
+
+
+================================================================================
+2. MARKETING (PUBLIC) SCREENS
+================================================================================
+
+ROUTE: /
+File: app/page.tsx
+Renders, in order: <Nav /> <Hero /> <HowItWorks /> <AboutUs /> <WhyChooseUs />
+                   <Testimonials /> <CtaBanner /> <SiteFooter />
+Body: cream background (#fbf9f9). Lenis smooth scroll active.
+
+----------------------------------------
+2.1 Nav (app/components/Nav.tsx)
+----------------------------------------
+- Floating pill-shaped white header, fixed top, max-w container.
+- Left: <Logo /> (gradient #832BFF→#607CE9 square + "Paymetopost" wordmark).
+- Center links (in-page anchors): Home, How It Works, About Us, Testimonials,
+  Contact Us. Lenis smooth-scrolls to the targets.
+- Right: "Log in" ghost (-> /login), "Sign Up" purple solid #7056fe (-> /signup).
+- Mobile (<lg): hamburger -> right drawer with same links + CTAs.
+
+----------------------------------------
+2.2 Hero (app/components/Hero.tsx)
+----------------------------------------
+Purpose: state value prop in 1 sentence and show a compressed dashboard preview.
+Visuals:
+  - Bloom backdrop: pink + peach + lavender radial blurs (bg-hero-bloom).
+  - Two stacked pill chips: "APPROVED CREATORS" / "SIMPLE TASKS · WEEKLY PAY".
+  - Headline (ClipReveal, line-by-line slide-up):
+        "Post content."
+        "Get paid weekly."
+  - Sub: "For approved creators only…" copy about pay-per-like.
+  - CTAs: "Sign Up" (purple #7056fe) → /signup ; "See Tasks" (ghost dark) →
+    /dashboard/briefs.
+  - <DashboardMock /> below (desktop only, hidden on mobile).
+
+----------------------------------------
+2.3 HowItWorks (app/components/HowItWorks.tsx)
+----------------------------------------
+Three explainer cards in a row (stack on mobile):
+  1) "Pick a task you like"   tint #fff5f6 (pink)
+     - Visual: stack of brief cards auto-cycling every ~2s
+       (cat / GRWM / cooking).
+  2) "Post on your own account" tint #f6fde5 (mint)
+     - Visual: polaroid + Instagram badge collage.
+  3) "Send the post and get paid weekly" tint #f4f2ff (lavender)
+     - Visual: purple #7B3FE4 mini line chart with tooltip
+       "$2,986 AUD this week".
+
+----------------------------------------
+2.4 AboutUs (app/components/AboutUs.tsx)
+----------------------------------------
+Two columns:
+  Left:  violet "About Us" pill, ClipReveal headline "Simple paid tasks for
+         approved creators", 2 short paragraphs, "See How It Works" CTA
+         (purple, jumps to #how-it-works).
+  Right: 4:5 aspect framed photo /influencer (4).jpg with two overlay pills:
+         "Filming a paid task" pulse chip (top-left) and "+$420 today" badge
+         (bottom-right).
+
+----------------------------------------
+2.5 WhyChooseUs (app/components/WhyChooseUs.tsx)
+----------------------------------------
+Two columns:
+  Left  collage: 3 creator photos (/influencer (1..3).jpg) + floating earnings
+        card titled "Cat Video Task" — "$0.05/like, $50–100, $500 max".
+  Right accordion of 5 expandable feature rows (only one open at a time):
+        - Only approved creators
+        - Clear tasks, clear pay
+        - Weekly pay, no chasing
+        - Built-in safety checks (AI dupes, fake likes, watermark)
+        - Simple stats to grow
+        Each closed row has a subtle pastel tint when closed.
+
+----------------------------------------
+2.6 Testimonials (app/components/Testimonials.tsx)
+----------------------------------------
+- Section bg #f7f4ef (warm cream).
+- Header: small chip + headline "Real creators, real cheques".
+- Marquee row (CSS animation pmp-marquee, 28s linear, infinite) of 6 cards:
+    Maya Johnson · Pet creator · 124k
+    Jordan Lee · Acoustic covers · 78k
+    Priya Shah · Beauty / GRWM · 96k
+    Daniel Rivera · Reaction · 210k
+    Emma Lewis · Cooking / dupes · 64k
+    Noah Kim · Music / DJ · 58k
+  Each card: avatar, name + handle + role tag, 5-star row, 2-3 sentence quote.
+- Marquee duplicates content for seamless wrap; aria-hidden on copy.
+
+----------------------------------------
+2.7 CtaBanner (app/components/CtaBanner.tsx)
+----------------------------------------
+Purple gradient (#7B3FE4 → #a06bff) full-bleed banner card.
+Left: ClipReveal headline "Ready to start earning every week?", short
+      sub-copy, dark "Sign Up" pill CTA (-> /signup).
+Right: 6-image staggered Unsplash collage of creators (animated fade+slide).
+
+----------------------------------------
+2.8 SiteFooter (app/components/SiteFooter.tsx)
+----------------------------------------
+- Top "Send us an email" marquee row with a purple #8A4DFF arrow circle.
+- 5 columns:
+    Explore       — Home, How It Works, About, Testimonials, Contact
+    For Creators  — Sign Up, See Tasks, See Earnings, Help
+    For Admins    — Admin Dashboard, Stats, Posts to Review, Safety
+    Contact       — hello@paymetopost.com
+    Follow Us     — YouTube, Instagram, LinkedIn, Link
+- Massive "PAYMETOPOST" wordmark (Oswald, edge-to-edge) tinted with the brand
+  gradient.
+- Bottom row: "© 2026 Paymetopost" + small admin console link.
+
+----------------------------------------
+2.9 DashboardMock (app/components/DashboardMock.tsx) — used inside Hero
+----------------------------------------
+Compressed faux-dashboard preview (NOT the real /dashboard):
+  - Sidebar with the 5 nav items
+  - Topbar: search field, Bell, avatar "LC"
+  - Greeting "Welcome back, Lassy 👋"
+  - 4 stat tiles (earned / pending / open tasks / pay/1k)
+  - Featured "Top task today" dark card (pet pause video)
+  - VelocityRing showing 72% of $1k weekly goal
+  - Live ticker "+1,284 likes last hour"
+
+
+================================================================================
+3. AUTH SCREENS
+================================================================================
+
+Files:
+  app/(auth)/layout.tsx               plain bg #fbf9f7 wrapper
+  app/(auth)/AuthForm.tsx             shared component, mode = "login" | "signup"
+  app/(auth)/login/page.tsx           <AuthForm mode="login" />
+                                      metadata "Sign in · Paymetopost"
+  app/(auth)/signup/page.tsx          <AuthForm mode="signup" />
+                                      metadata "Create account · Paymetopost"
+
+----------------------------------------
+3.1 AuthForm visual
+----------------------------------------
+Stage:
+  - Cream backdrop #f7f3ec with 3 radial blurs: peach, lavender, pink.
+  - Spotlight halo behind the form card.
+  - Scattered creator polaroid collage (12 hand-positioned Unsplash images,
+    rotated, with handles like @softgirldiary @nightset @kitchen.glow
+    @latenight.cuts @quickrecipes @doglife @studio.flux @goodmorning
+    @field.notes @city.signals @vibes.only @look.book).
+  - Top-left brand link, top-right small "12,400 creators posting today"
+    stack of 4 avatars.
+
+Center white form card (rounded-3xl, soft shadow):
+  - Violet pill chip: "Create your account" or "Welcome back".
+  - Oswald headline:  signup -> "Start earning"
+                      login  -> "Sign in"
+  - OAuth row: Google + Apple (visual only).
+  - Divider "or with email".
+  - Fields:
+      [signup only] Display name
+      Email
+      Password (with show/hide eye toggle)
+      [signup only] Terms checkbox
+  - Submit button: dark pill, ArrowRight icon, swaps to Loader2 spinner on
+    click, router.push('/dashboard') after 600ms.
+  - Bottom cross-link: "New here? Create an account" / "Already have one?
+    Sign in".
+
+ADMIN-ONLY card (bottom of viewport): violet, ShieldCheck icon, button that
+links straight to /admin (no real auth — demo).
+
+
+================================================================================
+4. CREATOR DASHBOARD SCREENS
+================================================================================
+
+Layout chain (app/dashboard/layout.tsx):
+  <UserTypeProvider>     // localStorage-backed user identity + rank/category
+    <DashShell>          // sidebar + topbar
+      {children}
+    </DashShell>
+  </UserTypeProvider>
+
+Default seed user: "Lassy Chester" (LC), userType "existing", trustScore 58,
+rank silver, category Pets, platform Both.
+
+----------------------------------------
+4.1 DashShell (app/dashboard/components/DashShell.tsx)
+----------------------------------------
+Sidebar (left, fixed on lg):
+  Brand          : Paymetopost logo
+  Beta v0.4 chip : tiny status pill
+  Primary nav (with lucide icons):
+    - Overview        /dashboard
+    - Browse Tasks    /dashboard/briefs        (locked icon for invited)
+    - My Tasks        /dashboard/submissions
+    - Earnings        /dashboard/earnings
+    - Stats           /dashboard/performance
+  Secondary nav:
+    - Settings        /dashboard/settings
+    - Support         /dashboard/support
+    - Help            /dashboard/help
+  Pro tip card at the bottom: "Submit within 12h for 1.5x bonus".
+
+Topbar (sticky, glassy):
+  - Mobile menu button
+  - Beta v0.4 chip
+  - DEMO TOGGLE: switches user.userType between "existing" / "invited"
+  - Search field with ⌘K hint
+  - "+ New post" pink/orange button
+  - Bell icon with red 3-badge
+  - Profile pill: avatar swatch ring tinted by user's rank gradient,
+    name + "Level X · {rank}".
+
+Behavior:
+  - On mount, if user.userType === "invited" and pathname starts with
+    /dashboard/briefs, useEffect redirects to /dashboard/submissions.
+
+----------------------------------------
+4.2 /dashboard — Overview
+File: app/dashboard/page.tsx (~936 lines)
+----------------------------------------
+Greeting block:
+  H1 "Home"
+  Sub: "Hi {firstName}. You have 3 active tasks earning right now."
+  Right-aligned rank chip: gradient swatch + "Level X · {rank} creator" +
+  "{points} pts to {nextRank}" with a mini gradient progress bar
+  (uses progressToNext(score) from lib/ranks.ts).
+
+Stat tiles (4):
+  - Total earned       $2,986       trend up
+  - Pending pay        $642.40      "Pays Mon"
+  - Open tasks         07
+  - Pay per 1k likes   $2.40        trend down
+
+Featured brief card: dark gradient card "Make a 3-second pet pause video"
+  with pet-image deck and CTA into the brief.
+
+EarningsVelocity (custom):
+  - 170×170 SVG ring at 72% of $1k weekly goal (peach gradient stroke).
+  - "+1,284 likes last hour" with breakdown rows
+    (Cat Video +612, Plant get-ready +418, Reaction +254).
+
+SubmissionPulseLane (custom):
+  - 3 row tracks for active submissions:
+      S-2049 Cat Video           TikTok    earning  (38,421 / 50,000)
+      S-2048 Plant get-ready     IG        paid +$300
+      S-2047 Music screen rec.   TikTok    review
+  - 4-stage funnel bars below: Draft / Under review / Earning likes / Paid
+    with animated colored fills.
+
+Available tasks grid (4 cards):
+  Funny pet voiceover (Popular), Acoustic cover (Trending),
+  Get-ready (Best for you), Reaction (New).
+  Each shows pay, cap, match %, platform icon, minRank lock if needed.
+
+Recent pay table: brief / date / amount / method / status (latest 6 rows).
+
+BriefMatchHeatmap (custom):
+  - 7-day × 4-row grid (TikTok / Reels / Pets / Get-ready).
+  - 5-color heat scale: #fbf9f7 → #ffe0cf → #ffb076 → #ff7a2a → #ff4f7d.
+
+----------------------------------------
+4.3 /dashboard/briefs — Browse Tasks
+File: app/dashboard/briefs/page.tsx
+----------------------------------------
+If user.userType === "invited"  =>  renders <BrowseLocked /> (locked-state UI).
+
+Otherwise:
+  Hero strip: dark gradient (#0e0a1f → #2c1d57) with peach + violet blooms.
+    H1 "Tasks", sub explaining match score, right-side "Open tasks now: N"
+    tile.
+
+  Platform tabs (the only top-level switcher):
+    Instagram | TikTok    each with count badge.
+
+  Search row: pill input with magnifying glass + "Filters" button (badge "3")
+    + view toggle Grid|List + spin-on-hover refresh button.
+
+  Popular categories chips (color-coded, with counts):
+    Pets 12, Beauty 8, Music 6, Food 5, Gaming 4, Travel 3.
+
+  Result count: "Showing N {platform} tasks".
+
+  Grid view (default): 1/2/3/4 cols responsive.
+    Each card:
+      - 160px cover image (Unsplash) with gradient veil
+      - Platform badge + accent badge ("Popular" / "Trending" / etc.)
+      - Title, brand line
+      - Pay (gradient text), per-like note, cap chip
+      - Match % chip
+      - "X of Y spots filled" mini bar
+      - If locked by rank: dashed border, lock icon overlay,
+        "Reach {Rank} to unlock" footer.
+      - Click -> /dashboard/briefs/{slug}
+  List view: dense row variant of the same card.
+
+----------------------------------------
+4.4 /dashboard/briefs/[id] — Brief detail
+File: app/dashboard/briefs/[id]/page.tsx (~935 lines)
+----------------------------------------
+Data: getBrief(id) from data.ts. notFound() if missing.
+Local state: openFaq, accepted, bookmarked, submitUrl, submitted, checks{}.
+
+Top bar: "← Back to all tasks" + Bookmark + Share buttons.
+
+Hero (dark gradient):
+  Left:  badges (Popular / platform / type), Oswald title, summary,
+         brand chip with brand initials gradient + "Approved task" green chip.
+  Right: glass summary card
+           Earn (gradient $$ text) + per-like note + cap
+           Match %
+           Slot fill bar (one segment per videosNeeded; filled = videosClaimed)
+           "{fillPct}% filled"
+
+Page body (uses Brief shape extensively):
+  - Requirements list (ListChecks) — must-do checks (interactive checkboxes
+    via state.checks).
+  - Do / Don't columns (CheckCircle2 / XCircle).
+  - Hooks list (Lightbulb) — suggested opening lines.
+  - Hashtags chips (Hash icon).
+  - Audio reference row (PlayCircle).
+  - Examples grid: brief.examples[] - thumbnail / creator / likes.
+  - Pay calculator (Calculator + TrendingUp):
+      perLikeRate, perViewRate, capAmount, projection (likes/views) ->
+      live "If you hit X likes you earn $Y".
+  - Bonus card (Gift) for the speed bonus rule (e.g., "+$50 if you hit 50k
+    likes within 10h").
+  - FAQ accordion (brief.faq[]).
+  - Sticky CTA: "Accept task" -> reveals "Paste your post URL" Send box
+    with Link2 / UploadCloud / Send -> sets submitted=true (success state).
+
+----------------------------------------
+4.5 /dashboard/submissions — My Posts
+File: app/dashboard/submissions/page.tsx
+----------------------------------------
+H1 "My posts" + "+ New post" peach button.
+
+Mini stats (4):
+  Now earning (count) | Pending pay $ | Total paid $ | Under review (count)
+  Each on a soft pastel gradient tile.
+
+Filter pills: All / Earning / Review / Paid / Drafts / Rejected.
+
+List of submissions (mock):
+  S-2049 Cat Video Task           TikTok     earning   38.4k/50k    +$420
+  S-2048 Plant get-ready video    Instagram  paid      25k/25k      +$300
+  S-2047 Music screen recording   TikTok     review    waiting
+  S-2046 Funny pet voiceover      TikTok     earning   14.6k/30k    +$188
+  S-2045 Get-ready short          Instagram  draft     "Save & send"
+  S-2044 Reaction video v1        TikTok     rejected  "Needs re-send"
+
+Each row: cover image, brief, platform icon, status pill (color-coded),
+likes progress bar, views, comments, payout, ETA, "Open post" external link.
+
+----------------------------------------
+4.6 /dashboard/earnings — My pay
+File: app/dashboard/earnings/page.tsx
+----------------------------------------
+H1 "My pay" + "Get my pay" black pill (ArrowDownToLine).
+
+Wallet hero (2/3 width on lg):
+  Dark gradient card. Wallet icon. "Money you can take out".
+  Big number $2,343.50. "We send pay every Monday · Next: Mon Apr 29".
+  3 inner stat chips: Total earned $8,420 +18% / This month $1,180 +24% /
+  Avg per task $214 +9%.
+
+Coming up card (1/3 width):
+  Peach "Coming up" chip. Total upcoming $$. List:
+    Cat Video Task        Mon Apr 29   +$420
+    Funny pet voiceover   Thu May 2    +$188
+
+Monthly chart (Nov–Apr, 6 bars):
+  Stacked: black "Likes pay" + peach "Views pay".
+  Bars animate height from 0 (framer-motion).
+
+Payout history table: 6 rows (brief / date / amount / Stripe|Wise / Paid).
+
+(Below): payment methods + tax forms placeholder rows (Stripe primary,
+Wise secondary, "Add bank account").
+
+----------------------------------------
+4.7 /dashboard/performance — Stats
+File: app/dashboard/performance/page.tsx
+----------------------------------------
+H1 "Stats" + range tabs (7d / 30d / 90d / All — 30d default).
+
+RankMeter component (uses user.trustScore):
+  Shows current rank gradient + next rank, points to next, full
+  rank ladder visualization.
+
+KPI tiles (4): Total likes 184.6k +22% | Total views 1.4M +18% |
+  Likes per view 8.4% +1.2pp | Posts approved 94% +3pp.
+
+Reach chart (2/3): SVG area+line, peach gradient fill, 7-day series,
+  "228k views, +28% vs last week".
+
+Audience donut (1/3): Pets 38% / Beauty 24% / Music 18% / Food 12% /
+  Other 8% — color-coded ring + legend.
+
+Top posts list (3): Pet pause v2, Cat Video Task, Plant get-ready —
+  cover, likes, views, $ earned.
+
+(Below): platform split, best posting hour heat strip, growth tips.
+
+----------------------------------------
+4.8 /dashboard/settings
+File: app/dashboard/settings/page.tsx
+----------------------------------------
+H1 "Settings" + sub.
+Side nav (5 sections, persists in local state):
+  My profile / Linked accounts / Notifications / Security / Pay & tax info.
+
+Profile: avatar (LC, peach→pink gradient) with Camera button + "Remove photo".
+  Fields: Display name, Username, Email, Phone, Bio. Cancel / Save.
+
+Linked accounts: TikTok @lassycats 124k (linked), Instagram @lassyc 41k
+  (linked), YouTube Shorts (Link button). Used for likes/views polling.
+
+Notifications: Toggles for newBriefs, likesMilestone, payouts, weeklyDigest,
+  sms.
+
+Security: 2FA toggle, password change, active sessions.
+
+Pay & tax info: Stripe / Wise primary, W-9 / W-8BEN forms.
+
+----------------------------------------
+4.9 /dashboard/help
+File: app/dashboard/help/page.tsx
+----------------------------------------
+Hero search: peach/pink gradient card with search input.
+4 topic cards (gradient icon tiles): Tasks & posts, Getting paid,
+  Account & safety, Early access.
+FAQ accordion (6 Qs): pay-per-like math, payout timing, dual pay model,
+  rejection reasons, beta perks (no fees), draft deletion.
+Right rail: dark "Live chat" card (orange "Start chat" button) +
+  Email card (creators@paymetopost.beta) + reply-time stat.
+
+----------------------------------------
+4.10 /dashboard/support
+File: app/dashboard/support/page.tsx
+----------------------------------------
+Two-pane ticket inbox.
+Left list: search + filter pills (all / open / in-progress / waiting /
+  resolved), each row shows status dot + subject + ticket id + last update +
+  unread badge.
+Right pane: thread view with creator + support replies, Paperclip, Send.
+Categories (5 with colored icons): Payouts & balance, Tasks & posts,
+  Account & login, Bug or glitch, Something else.
+"+" button opens new-ticket modal (subject, category, message, attach).
+Seed tickets:
+  TCK-1042 "Payout for last week didn't show up"      in-progress  high
+  TCK-1031 "Post rejected for watermark"              waiting      normal
+  TCK-0978 "2-step login isn't sending the code"      resolved     normal
+
+
+================================================================================
+5. ADMIN SCREENS
+================================================================================
+
+Layout chain (app/admin/layout.tsx):
+  <AdminShell>
+    {children}
+  </AdminShell>
+
+AdminShell sets data-admin-light="true" on its root, which activates the
+glassy "admin theme" overrides in globals.css:
+  - admin-sidebar / admin-topbar          translucent white surfaces
+  - admin-dropdown-surface                white with soft shadow
+  - admin-preview-card / admin-hero-card  white card with violet+blue radial
+                                          blooms ("admin-preview-overlay")
+
+Sidebar:
+  Brand "Paymetopost / ADMIN CONSOLE" + Beta v0.4 chip.
+  Primary: Overview / Tasks (/admin/briefs) / Posts (/admin/submissions) /
+           Creators / Outreach / Pay (/admin/payouts) / Stats (/admin/analytics).
+  Settings group: Support / Settings / Trust & safety.
+  "Quick add" gradient card linking to /admin/briefs/new.
+
+Topbar:
+  Search "tasks, creators, posts" / "+ New task" button / Bell with 7-badge /
+  Profile pill "Adam Dayan / Owner · Admin" with #832BFF→#607CE9 avatar.
+
+----------------------------------------
+5.1 /admin — Overview
+File: app/admin/page.tsx
+----------------------------------------
+Hero card (admin-hero-card with violet/blue blooms):
+  H1 "Overview". "Hi Adam. 12 posts are waiting for review."
+  CTAs: "Add a new task" (-> /admin/briefs/new), "Review posts"
+        (-> /admin/submissions).
+  Custom heartbeat clock dial: "Live · 7 tasks running · healthy" with an
+  animated breathing ring + tick marks + center pulse.
+
+Stat cards (4):
+  Spent $4,820 / Total likes 1.84M / Cost per 1k likes $2.62 /
+  Active creators 186.
+
+Pending submissions queue (rows with creator avatar/handle, brief, time,
+flags):
+  S-2049 @thedoglife          Funny pet voiceover     just now
+  S-2048 @morningritual       Plant get-ready         flagged (re-post +
+                                                              missing tag)
+  S-2047 @quickrecipes        60-second cooking       3 min ago
+  S-2046 @reactqueen          Reaction                approved
+
+Live briefs list: Funny pet voiceover, Get-ready short, 60-second cooking
+  with progress, $ spent / cap, status pill.
+
+Right rail: recent activity log + payout group ready chip.
+
+----------------------------------------
+5.2 /admin/briefs — Tasks list
+File: app/admin/briefs/page.tsx
+----------------------------------------
+Tabs: All / Live / Paused / Draft / Closed (counts).
+Search input + Filters button.
+Mobile = stacked cards; desktop = table with columns:
+  Title / status pill / videos filled / spent vs cap / per-like rate /
+  posted date / RowMenu (Pencil edit, Copy duplicate, Trash2 close).
+
+Sample rows (status colors: live=green, paused=amber, draft=gray, closed=red):
+  Funny pet voiceover    Live      9/24   $247/$650
+  Get-ready short        Live      4/18   $96/$540
+  Acoustic cover         Live      6/20
+  Cooking video          Paused
+  Tech unboxing          Draft
+  Holiday sale push      Closed
+
+----------------------------------------
+5.3 /admin/briefs/new — Task wizard
+File: app/admin/briefs/new/page.tsx (~1084 lines)
+----------------------------------------
+5-step left-rail wizard with progress indicator:
+
+  Step 1  Type & basics
+          Type radio (default "Post a video"), platform (TikTok | Instagram |
+          Both), title, brand name, niches multi-select chips:
+          Pets / Beauty / Music / Food / Gaming / Travel / Comedy / Lifestyle
+          / Tech / Fitness.
+
+  Step 2  Task details
+          Summary, Requirements list (add/remove rows), Do list, Don't list,
+          Hashtags chips, Hooks list (suggested openings), Audio link,
+          duration (default 36h).
+
+  Step 3  Pay & how many
+          perLikeRate (default $0.04), perViewRate (default $0.005),
+          cap (default $650), videosNeeded (default 24),
+          minRank (default bronze), followersMin,
+          BONUS toggle: enabled, metric (likes|views), threshold,
+          withinHours, amount  ("If hits X within Yh, +$Z").
+
+  Step 4  Examples & files
+          Add example links / thumbnails (id, src, likes, creator).
+          Upload reference files (visual only).
+
+  Step 5  Review & post
+          Read-only summary card + "Save draft" + "Publish task" CTAs.
+
+Right rail (sticky):
+  - "See as creator" preview card (mini brief card).
+  - Live estimate panel: max payout = videosNeeded × cap, $/1k likes cost,
+    expected total reach.
+
+----------------------------------------
+5.4 /admin/submissions — Review posts
+File: app/admin/submissions/page.tsx
+----------------------------------------
+H1 "Review posts" + sub: "Approve creators' posts to send their pay. If you
+don't act in 48 hours, posts auto-approve."
+
+Submission shape: id, creator, handle, avatar, brief, platform, postUrl,
+thumbnail, likes, views, submittedAt, flags[], status, notes.
+
+Tabs: Waiting / Approved / Rejected / Flagged (counts).
+
+Stats: "Avg time to review: 4m 12s".
+
+Seed:
+  S-2049 @thedoglife       Funny pet voiceover    12.4k likes
+  S-2048 @morningritual    Plant get-ready        flags: re-posted clip,
+                                                  missing hashtag
+  S-2047 @quickrecipes     60-sec cooking         21.8k likes
+  S-2046 @reactqueen       Reaction               approved
+
+Each row expands into a side detail panel: post thumbnail, open-on-platform
+link, flags list, "Approve" green / "Reject with reason" red / "Flag for
+trust review" purple, internal note input.
+
+----------------------------------------
+5.5 /admin/creators — Creators directory
+File: app/admin/creators/page.tsx
+----------------------------------------
+Tabs: All / Signed up / Invited / Flagged.
+
+Creator shape: name, handle, email, avatar initials, platform, followers,
+completed, assigned, earned, rank, trustScore, flagged, type
+(existing|invited), status (active|pending|declined), joinedAt, invitedBy.
+
+7+ seeded creators incl.:
+  Lassy Chester      silver    32 done    existing
+  Maya R.            silver               existing
+  Quick Bites        platinum  48 done    invited by Sasha    earned $5,210
+  React Queen        bronze
+  Cat Dad            gold      flagged
+  Sound Wave         bronze    invited
+  Nora Velvet        bronze    pending invite
+
+Row: avatar, handle, platform icon + followers, rank gradient swatch,
+trust score bar, earned, status pill, ⋯ menu (View / Message / Suspend /
+Send invite reminder).
+
+----------------------------------------
+5.6 /admin/outreach — Email recruitment
+File: app/admin/outreach/page.tsx (~1233 lines)
+----------------------------------------
+Campaign shape: name, status (live|paused|draft|done), niche, platform,
+prospects, sent, opens, replies, booked, startedAt, accent, audience filters,
+multi-step email sequence (each step: subject + preview + delay).
+
+4 seeded campaigns:
+  Pet creators · Spring batch     live    480 prospects   18 booked
+                                  3-step sequence Day 0 / Day 3 / Day 7
+  Skincare · Instagram micro      live    612 prospects   41 booked
+  Fitness · TikTok mid-tier       paused
+  Food creators · recruitment     draft
+
+Detail view (right pane):
+  Funnel:  Sent -> Opened -> Replied -> Booked  (with conversion %).
+  Audience filters: niche, platform, follower range, country, language.
+  Sequence editor: stack of email step cards, each editable subject + body
+    + delay-after-previous.
+  Send preview, Pause / Resume, Duplicate, Archive.
+
+----------------------------------------
+5.7 /admin/payouts — Pay creators
+File: app/admin/payouts/page.tsx
+----------------------------------------
+Header: H1 "Pay creators" + "Send group now" green-gradient CTA.
+
+Stat cards (3):
+  Ready to send  $1,240.40
+  On hold (48h)  $642.10
+  Paid this month $8,420
+
+Group schedule:
+  B-2026-W18  ready    "Send Mon Apr 29"
+  B-2026-W17  released
+  B-2026-W16  released
+
+Tabs: queued / released / hold.
+
+Queue rows (id / creator / brief / gross / fees / net / method / status):
+  P-9412   @thedoglife       Funny pet voiceover    $304 net   Wise
+  P-9411   @morningritual    Plant get-ready        $194.75    PayPal
+  P-9410   @quickrecipes     60-sec cooking         hold "ID check"
+  P-9409   @reactqueen       Reaction               released
+
+Per-row actions: Approve, Hold, Add note, View invoice.
+
+----------------------------------------
+5.8 /admin/analytics — Stats
+File: app/admin/analytics/page.tsx
+----------------------------------------
+H1 "Stats" + range tabs 7d / 30d / 90d / ytd + Export CSV.
+
+KPI tiles:
+  Total spent       $24,180   +18.2%
+  Approved posts    1,284     +12%
+  Total views       12.4M     +9%
+  Cost per 1k views $1.94     -4%
+
+Weekly series (Mon–Sun) with overlaid spend / posts / reach lines.
+
+Platform breakdown donut: TikTok 58% / Instagram 28% / YouTube Shorts 14%.
+
+Top briefs leaderboard: Funny pet voiceover #1 etc.
+
+Creator cohorts: New 64% / Mid 28% / Big 8%.
+
+----------------------------------------
+5.9 /admin/settings — Workspace settings
+File: app/admin/settings/page.tsx
+----------------------------------------
+Tabs (left rail):
+  Workspace   org name, logo, default currency, time zone.
+  Billing     plan tier, invoices INV-2026-04 / -03 / -02, payment method.
+  Team        member rows:
+                Adam Dayan   Owner
+                Maya Reyes   Reviewer
+                Jin Park     Reviewer
+                Sara Kim     Finance
+              Invite member dialog.
+  Alerts      Slack/email triggers per event (new submission, flag, payout).
+  Security    SSO, 2FA enforcement, IP allowlist, session timeout.
+  Connected   API key  pk_live_8f2d93••••f4a1  with copy button +
+              webhook URL + integrations (Stripe, Wise, Slack).
+
+----------------------------------------
+5.10 /admin/support — Internal ticket inbox
+File: app/admin/support/page.tsx
+----------------------------------------
+Same two-pane layout as creator support, but admin-side.
+
+Ticket shape: status (open/in-progress/waiting/resolved),
+priority (low/normal/high/urgent), category meta with icon+gradient,
+creator (name/handle/avatar), assignee, thread.
+
+Seed:
+  TCK-1042  Payout missing            Lily Chen       Maya assigned     high
+  TCK-1041  Account locked            Diego Ramos     unassigned        urgent
+  TCK-1039  Auto-rejected post        Sasha Kim
+  TCK-1037  Android upload crash      Priya Shah                         bug
+  TCK-1031  Watermark mis-flag                                           resolved
+
+Detail pane: assignee dropdown, priority dropdown, internal-note tab,
+canned reply templates, creator profile peek.
+
+----------------------------------------
+5.11 /admin/trust — Trust & safety
+File: app/admin/trust/page.tsx
+----------------------------------------
+H1 "Trust & safety".
+
+Stats (4): Trust score 97.4 / Open flags 12 / Auto-blocked 184 / Banned 7.
+
+Flags table (severity colors high=red, med=amber, low=gray):
+  F-2841  AI-made           @neonpulse        voice fake 92%      high
+  F-2840  Fake likes        @quickrecipes     bot likes 78% (VN)  med
+  F-2839  Copyright music   @morningritual                         med
+  F-2838  Duplicate         @reactqueen                            low
+  F-2837  Off-task          @thedoglife                            low
+
+Policy toggles (6, with thresholds):
+  AI-made          85%
+  Fake likes       30%
+  Copyright music
+  Duplicate check  95%
+  Bad words
+  Allowlist only
+
+Audit log entries:
+  Maya approved appeal on F-2820
+  System auto-banned @fakeposter
+  Adam tightened AI rule (75% -> 85%)
+
+
+================================================================================
+6. DESIGN SYSTEM (app/globals.css)
+================================================================================
+
+----------------------------------------
+6.1 Colors (CSS custom properties; consumed via Tailwind v4 @theme)
+----------------------------------------
+Ink (foreground):
+  --color-ink         #0c0c0d   (deep black, primary text)
+  --color-ink-soft    #1a1a1c
+  --color-ink-mute    #5b5b62   (secondary text)
+  --color-ink-faint   #8a8a92   (tertiary / labels)
+
+Surface (background):
+  --color-cream       #fbf9f9   (page bg, marketing)
+  --color-cream-2     #f2eeec
+  --color-paper       #ffffff   (cards)
+
+Brand peach (warm action / earnings / highlights):
+  peach-50  #ffeede
+  peach-100 #ffd9b8
+  peach-200 #ffc18a
+  peach-300 #ffa260
+  peach-400 #ff7a2a   (primary peach)
+  peach-500 #ff5b00
+
+Brand pink (engagement / hearts):
+  pink-300  #ffb7c8
+  pink-400  #ff7a9c
+  pink-500  #ff4f7d
+  pink-600  #ec2f63
+
+Brand violet (admin theme + signup CTA):
+  violet-400 #b07bff
+  violet-500 #8a4dff
+  Hard codes used in JSX: #7B3FE4 (signature deep purple),
+  #7056fe (signup CTA), #832BFF→#607CE9 (Logo + admin avatar gradient).
+
+Accents:
+  mint-400  #6fe3b6
+  sky-400   #6cc6ff
+  amber-400 #ffc15c
+  Greens for paid: #1f9a4d / #9bdc63 / #9bf2bf.
+  Reds:    #ff4f7d (rejection), #ff5b00 (urgent).
+
+Lines:
+  --color-line          rgba(12,12,13,0.08)
+  --color-line-strong   rgba(12,12,13,0.14)
+
+----------------------------------------
+6.2 Radii
+----------------------------------------
+  pill      9999px  (chips, buttons, search)
+  card      22px    (default cards)
+  card-lg   28px    (hero cards)
+  Tailwind utilities still use rounded-2xl/3xl/full alongside.
+
+----------------------------------------
+6.3 Shadows
+----------------------------------------
+  --shadow-soft   0 8px 30px -12px rgba(20,12,8,0.18)   subtle outer shadow
+  --shadow-card   0 28px 60px -28px rgba(20,12,8,0.22)  default card lift
+  --shadow-glow   0 22px 60px -16px rgba(255,122,42,0.45) peach-tinted glow
+
+----------------------------------------
+6.4 Easing & motion
+----------------------------------------
+  --ease-out-soft  cubic-bezier(0.22, 1, 0.36, 1)   (use everywhere)
+
+Keyframe animations (used by classes / framer-motion):
+  pmp-rise        slide-up + fade (entrance)
+  pmp-float       6s gentle float (badges, chips)
+  pmp-marquee     28s linear infinite (testimonials, footer email row)
+  pmp-bar-grow    height grow (chart bars)
+  pmp-spin-slow   24s rotate (refresh icon, decorative dials)
+
+framer-motion patterns:
+  - ClipReveal: line-by-line clip-path mask reveal (in components/AnimatedText).
+  - fadeUpVariants exported for stagger entrances.
+  - Page sections: initial { opacity:0, y:12 } -> animate { opacity:1, y:0 }
+    with cascading delay i*0.04.
+
+----------------------------------------
+6.5 Utilities defined with @utility
+----------------------------------------
+  container-page    max-width 1240px, horizontal padding, mx-auto
+  text-display      Oswald, 700, tight tracking
+  chip              pill base (px py rounded-full bg + ring)
+  surface-card      bg paper + ring + radius card + shadow soft
+  bg-hero-bloom     pink + peach + lavender radial blurs (Hero/AuthForm)
+  bg-soft-bloom     reduced version (sub-sections)
+  noise             SVG fractalNoise (turbulence) overlay; subtle grain
+  btn-dark          black pill, white text, peach hover glow
+  btn-pink          pink gradient (#ff8fb1 → #ff5d8b)
+  btn-ghost         transparent w/ ring + ink-soft text
+
+Lenis classes:
+  html.lenis, .lenis.lenis-smooth, .lenis.lenis-stopped — overflow control.
+
+----------------------------------------
+6.6 Admin theme override
+----------------------------------------
+Triggered by [data-admin-light="true"] on AdminShell root.
+Provides additional classes used inside /admin:
+  admin-sidebar         translucent white panel + ring
+  admin-topbar          frosted top bar
+  admin-dropdown-surface
+  admin-preview-card    inner card on white bg
+  admin-hero-card       white card with violet+blue radial blooms
+  admin-preview-overlay scoped white-text overrides for dark inner sections
+
+
+================================================================================
+7. SHARED COMPONENTS
+================================================================================
+
+app/components/ (marketing + global)
+  AnimatedText.tsx       ClipReveal (line-clip mask reveal),
+                         fadeUpVariants helper.
+  AboutUs.tsx            section.
+  CtaBanner.tsx          purple gradient section.
+  DashboardMock.tsx      compressed dashboard preview used in Hero.
+  Hero.tsx               landing hero.
+  HowItWorks.tsx         3-step section.
+  Logo.tsx               wordmark + gradient mark; reused everywhere.
+  Nav.tsx                marketing pill nav (with mobile drawer).
+  SiteFooter.tsx         marquee + columns + giant wordmark.
+  SmoothScrollProvider.tsx  client wrapper:
+                         - Initializes Lenis once on mount.
+                         - DISABLED on /dashboard, /admin, /login, /signup.
+                         - DISABLED on touch devices / pointer:coarse.
+                         - Intercepts in-page anchor clicks for smooth scroll.
+                         - Stores instance on window.__lenis.
+  Testimonials.tsx       marquee row.
+  WhyChooseUs.tsx        collage + accordion.
+
+app/dashboard/components/
+  DashShell.tsx          creator app shell.
+  UserTypeContext.tsx    React context + useUser hook.
+
+app/admin/components/
+  AdminShell.tsx         admin app shell, applies light theme.
+
+app/lib/
+  ranks.ts               Single source of rank truth.
+
+app/dashboard/briefs/
+  data.ts                Single source of brief mock data + getBrief(id).
+
+
+================================================================================
+8. DATA FLOWS
+================================================================================
+
+----------------------------------------
+8.1 UserTypeContext (app/dashboard/components/UserTypeContext.tsx)
+----------------------------------------
+Type:
+  User = {
+    name, initials, userType: "existing" | "invited",
+    trustScore: number,
+    rank: "bronze" | "silver" | "gold" | "platinum",
+    category: Tech|Fitness|Finance|Beauty|Pets|Music|Food|Gaming|Travel|Comedy,
+    platform: "Instagram" | "TikTok" | "Both",
+  }
+Default seed: "Lassy Chester" (LC), existing, score 58, silver, Pets, Both.
+Persistence: localStorage key "pmp.user.v1" (JSON.stringify on change,
+parse on mount).
+Hook: useUser() returns { user, setUser, toggleUserType }.
+Graceful fallback: if used outside provider, returns the default user
+(no throw).
+Consumers: DashShell (gate browse + redirect), /dashboard page (greeting,
+rank chip), /dashboard/briefs (filter + lock), /dashboard/performance
+(RankMeter score input).
+
+----------------------------------------
+8.2 Ranks (app/lib/ranks.ts)
+----------------------------------------
+Type Rank = "bronze" | "silver" | "gold" | "platinum"
+RankInfo: { id, level (1..4), label, minScore, maxScore, gradient (Tailwind
+  from-X to-Y), solid (hex), ring, chip, swatch, textOn, perks[], blurb }.
+
+Score bands:
+  bronze   0–39
+  silver  40–69
+  gold    70–89
+  platinum 90–100
+
+Helpers:
+  getRank(rank)               -> RankInfo
+  rankFromScore(n)            -> Rank
+  progressToNext(n)           -> { current, next, pct, pointsToNext }
+  canAccess(userRank, minRank) -> boolean (gates briefs)
+  RANK_ORDER: ["bronze","silver","gold","platinum"]
+
+Perks scaling:
+  Gold     +25% pay-per-like, direct admin invites
+  Platinum +40% pay-per-like, dedicated account manager
+
+----------------------------------------
+8.3 Briefs mock data (app/dashboard/briefs/data.ts)
+----------------------------------------
+Type Brief is the most detailed shape in the project. Fields:
+  id, slug, title, type (e.g. "Post a video"),
+  platform: "TikTok" | "Instagram",
+  pay (display string e.g. "$0.04"), payNote ("per like"),
+  cap ("$650 max"), match (% number),
+  duration (e.g. "36h to film"), cover (Unsplash URL), accent (Tailwind
+  gradient classes), badge ({ label, color }),
+  minRank (Rank), brand, brandTagline, postedAt (relative),
+  niches[], followersMin, videosNeeded, videosClaimed, totalBudget,
+  payoutWindow,
+  summary, requirements[], doList[], dontList[],
+  examples[]: { id, src, likes, creator },
+  hashtags[], hooks[], audio,
+  faq[]: { q, a },
+  perLikeRate (number), perViewRate (number), capAmount (number),
+  bonus (BonusRule | null): { metric: "likes"|"views", threshold,
+                               withinHours, amount },
+  projection: { likes, views }.
+
+Sample briefs include:
+  funny-pet-voiceover    TikTok      $0.04/like   $650 cap   bronze
+                         bonus: +$50 if 50k likes within 10h
+  aesthetic-grwm         Instagram   $0.05/like   $1,200     silver
+                         brand: SoftGlow (skincare)
+  pov-reaction           TikTok      $0.03/like   $420       bronze
+  cooking-dupe-60s       Instagram   $0.06/like   $900       silver
+  +others (acoustic cover, music screen recording, etc.)
+
+Helpers exported:  briefs (array), getBrief(idOrSlug).
+
+----------------------------------------
+8.4 Submissions / payouts / tickets / flags / campaigns
+----------------------------------------
+Each respective page defines its own local mock array (no shared store)
+plus useState for filters / active selection. Nothing is wired to the
+network. Demo buttons (Approve / Send group / Save / Reply) update local
+arrays only.
+
+----------------------------------------
+8.5 Anonymous-to-app routing
+----------------------------------------
+All "Sign Up" / "Log in" / "Get started" CTAs go through /login or /signup,
+which then push to /dashboard. The marketing footer also has a direct
+"admin console" link to /admin (no auth gate — demo).
+
+
+================================================================================
+9. DESIGN APPROACH / THEORY
+================================================================================
+
+----------------------------------------
+9.1 Voice & copy
+----------------------------------------
+- Plain English, short sentences, no marketing jargon. Examples:
+  "Money you can take out", "We send pay every Monday",
+  "Pick a task you like", "Approve creators' posts to send their pay".
+- Pay model is repeated everywhere in the same words: "pay-per-like",
+  "weekly", "approved creators".
+- Onboarding tone is reassuring: "Beta · we cover all fees", "If you don't
+  act in 48h, posts auto-approve".
+
+----------------------------------------
+9.2 Typography
+----------------------------------------
+- Display (Oswald 700) used only for: H1s, big numbers ($2,343.50, KPI
+  values), brand wordmark. Always set inline via
+  style={{ fontFamily: "var(--font-display)" }}.
+- Instrument Sans for body — friendly, readable, slight humanist warmth.
+- Tight numeric tracking + clamp(...) sizing on H1s for fluid scale.
+- Heavy use of bold/semibold for label vs value pairing.
+
+----------------------------------------
+9.3 Color strategy
+----------------------------------------
+- Cream paper with deep ink for marketing — soft, editorial, "magazine".
+- Brand peach (#ff7a2a) is the action / earnings color (CTAs, $$ values,
+  earning state).
+- Pink (#ff4f7d) signals engagement (hearts, rejection — both "feeling").
+- Deep purple #7B3FE4 / gradient #832BFF→#607CE9 is reserved for brand
+  identity (Logo, signup CTA, admin avatar, ClipReveal accents).
+- Status color system used consistently:
+    Earning      peach
+    Review       violet
+    Paid         green
+    Rejected     pink/red
+    Draft        gray
+    Flagged      amber/red
+- Dark gradient cards (#0e0a1f → #2c1d57) used for "premium" sections
+  (Hero, Earnings wallet, Brief detail hero, Featured task).
+
+----------------------------------------
+9.4 Layout
+----------------------------------------
+- container-page = 1240px max, generous gutters.
+- Heavy use of rounded-[18px..28px] cards on white over cream.
+- Soft borders (rgba(12,12,13,0.06)) instead of hard lines.
+- Tile + chip + pill grammar everywhere (no rectangular Bootstrap-esque rows).
+- Asymmetric, breakable grids — 2/3 + 1/3 splits common for hero+side card.
+- "Glass" rings (ring-1 ring-white/10 over translucent white/[0.06])
+  used inside dark gradient cards.
+
+----------------------------------------
+9.5 Motion
+----------------------------------------
+- Section entrances: fade + small Y rise (12–14px), stagger 0.04–0.08s.
+- ClipReveal headlines on key marketing surfaces only — never in app shell.
+- Hover lift on cards: hover:-translate-y-1 + hover:shadow-lg.
+- Marquees for testimonials and email row — slow, never paused on hover.
+- Charts/bars animate height from 0 with framer-motion (~0.7s).
+- Decorative elements: rotating refresh icon (hover:rotate-180), spin-slow
+  utility, floating badges (pmp-float).
+
+----------------------------------------
+9.6 Components-as-illustrations
+----------------------------------------
+The project leans heavily on bespoke "data illustrations" instead of
+off-the-shelf chart libraries:
+  - EarningsVelocity     ring gauge built with raw SVG
+  - SubmissionPulseLane  multi-track row visualizer
+  - BriefMatchHeatmap    color-graded grid
+  - heartbeat dial       SVG arcs + center pulse
+  - VelocityRing         in DashboardMock
+  - SVG area+line + dotted grid in performance reach chart
+This gives the prototype its distinctive "designed not templated" feel
+while staying fully Tailwind/SVG (no D3 / Recharts).
+
+----------------------------------------
+9.7 Two visual modes
+----------------------------------------
+- Marketing + Dashboard: warm cream + deep dark accents.
+- Admin: switches to a cooler glassy white + violet/blue blooms via
+  data-admin-light. Same color system, lower saturation, more whitespace,
+  signaling "operational" vs "creative".
+
+----------------------------------------
+9.8 Accessibility & polish notes
+----------------------------------------
+- aria-hidden on decorative SVGs and marquee duplicates.
+- Color contrast on cream/dark surfaces holds AA for body text.
+- Lenis disabled on touch + auth/app — keeps native scroll where it matters.
+- Robots: noindex on /admin layout.
+- Forms use native semantics (label + input), with custom focus rings
+  (ring-2 ring-[#7B3FE4]/10 + border focus color).
+- Persistence is namespaced (pmp.user.v1) to allow future schema bumps.
+
+
+================================================================================
+10. FILE TREE QUICK REFERENCE
+================================================================================
+
+app/
+  layout.tsx                    fonts + SmoothScrollProvider wrapper
+  page.tsx                      landing
+  globals.css                   design tokens + admin theme
+  components/                   marketing + global UI
+    AboutUs / AnimatedText / CtaBanner / DashboardMock / Hero / HowItWorks
+    Logo / Nav / SiteFooter / SmoothScrollProvider / Testimonials / WhyChooseUs
+  (auth)/
+    layout.tsx, AuthForm.tsx
+    login/page.tsx, signup/page.tsx
+  dashboard/
+    layout.tsx, page.tsx (Overview)
+    components/{DashShell.tsx, UserTypeContext.tsx}
+    briefs/{page.tsx, data.ts, [id]/page.tsx}
+    submissions/page.tsx
+    earnings/page.tsx
+    performance/page.tsx
+    settings/page.tsx
+    help/page.tsx
+    support/page.tsx
+  admin/
+    layout.tsx, page.tsx (Overview)
+    components/AdminShell.tsx
+    briefs/{page.tsx, new/page.tsx}
+    submissions/page.tsx
+    creators/page.tsx
+    outreach/page.tsx
+    payouts/page.tsx
+    analytics/page.tsx
+    settings/page.tsx
+    support/page.tsx
+    trust/page.tsx
+  lib/ranks.ts
+public/   (images: /influencer (1..4).jpg, /graph.jpg, etc.)
+
+================================================================================
+END OF DOCUMENTATION
+================================================================================

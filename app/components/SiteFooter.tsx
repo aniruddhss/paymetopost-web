@@ -24,16 +24,32 @@ const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 const columns = [
   {
-    title: "Quick Links",
-    links: ["Home", "How It Works", "About Us", "Testimonials", "Contact Us"],
+    title: "Explore",
+    links: [
+      { label: "Home", href: "#home" },
+      { label: "How it Works", href: "#how" },
+      { label: "About Us", href: "#about" },
+      { label: "Why Choose Us", href: "#why" },
+      { label: "Testimonials", href: "#testimonials" },
+    ],
   },
   {
-    title: "Services",
-    links: ["UI UX", "Development", "Branding", "Social Media"],
+    title: "For Creators",
+    links: [
+      { label: "Sign Up", href: "/signup" },
+      { label: "See Tasks", href: "/dashboard/briefs" },
+      { label: "See Earnings", href: "/dashboard/earnings" },
+      { label: "Help", href: "/dashboard/help" },
+    ],
   },
   {
-    title: "Company",
-    links: ["About us", "Blog"],
+    title: "For Admins",
+    links: [
+      { label: "Admin Dashboard", href: "/admin" },
+      { label: "Stats", href: "/admin/analytics" },
+      { label: "Posts to Review", href: "/admin/submissions" },
+      { label: "Safety", href: "/admin/trust" },
+    ],
   },
 ];
 
@@ -70,9 +86,9 @@ export function SiteFooter() {
               </p>
               <ul className="mt-4 space-y-2.5 text-[13px] text-[#5b5b62]">
                 {c.links.map((l) => (
-                  <li key={l}>
-                    <a href="#" className="transition hover:text-[#7B3FE4]">
-                      {l}
+                  <li key={l.label}>
+                    <a href={l.href} className="transition hover:text-[#7B3FE4]">
+                      {l.label}
                     </a>
                   </li>
                 ))}
@@ -82,16 +98,16 @@ export function SiteFooter() {
 
           <div>
             <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#0e0a1f]">
-              Contact us
+              Contact
             </p>
             <ul className="mt-4 space-y-2.5 text-[13px] text-[#5b5b62]">
               <li className="flex items-center gap-2">
                 <Mail className="h-3.5 w-3.5" />
                 <a
-                  href="mailto:info@paymetopost.com"
+                  href="mailto:hello@paymetopost.com"
                   className="transition hover:text-[#7B3FE4]"
                 >
-                  info@paymetopost@gmail.com
+                  hello@paymetopost.com
                 </a>
               </li>
             </ul>
@@ -180,7 +196,7 @@ export function SiteFooter() {
 
       <div className="border-t border-black/10 py-5">
         <div className="container-page flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-[12px] text-[#888]">
-          <p>Copyright Paymetopost. All Rights Reserved.</p>
+          <p>Copyright 2026 Paymetopost. All rights reserved.</p>
           <span className="hidden h-3 w-px bg-black/15 sm:inline-block" />
           <a
             href="/admin"

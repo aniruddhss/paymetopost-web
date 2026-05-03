@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { useState } from "react";
 import { ClipReveal } from "./AnimatedText";
+import { ChevronDown } from "lucide-react";
 
 const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
@@ -26,13 +27,35 @@ const fadeUp: Variants = {
 
 const features = [
   {
-    title: "Why Creators Choose Us",
-    body: "A smarter, faster, and more transparent earning platform designed to match creators with the right tasks, real opportunities, and clear earning potential.",
+    title: "Only approved creators",
+    body: "We approve every creator before they join. This keeps the quality high for every task.",
+    bgColor: "bg-[#f3e3ff]", // lavender/purple tint
+    ringColor: "ring-[#d8aaff]/40",
   },
-  { title: "Built For Real Creators" },
-  { title: "Smarter Tools. Better Earnings." },
-  { title: "Your Success, Simplified" },
-  { title: "A Platform That Works" },
+  { 
+    title: "Clear tasks, clear pay",
+    body: "Every task shows what to post, how much you earn, and what we expect before you start.",
+    bgColor: "bg-[#eaf5ff]", // soft blue
+    ringColor: "ring-[#41abff]/40",
+  },
+  {
+    title: "Weekly pay",
+    body: "See how much you can earn before you accept. Get paid every week after we check your post.",
+    bgColor: "bg-[#fff0f5]", // soft pink
+    ringColor: "ring-[#ff4f7d]/40",
+  },
+  { 
+    title: "Built-in safety checks",
+    body: "We catch low-quality and fake posts before payout. This keeps creators and the platform safe.",
+    bgColor: "bg-[#f0fdf4]", // soft cyan/green
+    ringColor: "ring-[#4ade80]/40",
+  },
+  { 
+    title: "Simple stats to grow",
+    body: "See your views, likes, and earnings in one place. Know what works for your audience.",
+    bgColor: "bg-[#fff7ec]", // cream/orange (original)
+    ringColor: "ring-[#ffd9a0]/40",
+  },
 ];
 
 export function WhyChooseUs() {
@@ -53,7 +76,7 @@ export function WhyChooseUs() {
             {/* Tall main image — creator filming a social video */}
             <div className="relative col-span-1 row-span-2 overflow-hidden rounded-[28px] aspect-[3/5] shadow-[0_30px_60px_-30px_rgba(20,12,8,0.35)]">
               <img
-                src="https://images.unsplash.com/photo-1556745757-8d76bdb6984b?w=900&q=70&auto=format&fit=crop"
+                src="/influencer (1).jpg"
                 alt="Creator filming a social video on phone"
                 className="h-full w-full object-cover"
                 loading="lazy"
@@ -61,14 +84,14 @@ export function WhyChooseUs() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
               <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#7B3FE4] backdrop-blur">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#ff4f7d]" />
-                Live shoot
+                Live task
               </span>
             </div>
 
             {/* Top right — ring light / setup */}
             <div className="relative overflow-hidden rounded-[24px] aspect-square shadow-[0_22px_40px_-26px_rgba(20,12,8,0.3)]">
               <img
-                src="https://images.unsplash.com/photo-1601933470928-c1d6f3a5c0d6?w=700&q=70&auto=format&fit=crop"
+                src="/influencer (2).jpg"
                 alt="Phone, ring light and creator gear"
                 className="h-full w-full object-cover"
                 loading="lazy"
@@ -79,7 +102,7 @@ export function WhyChooseUs() {
             {/* Bottom right — content review on laptop */}
             <div className="relative overflow-hidden rounded-[24px] aspect-square shadow-[0_22px_40px_-26px_rgba(20,12,8,0.3)]">
               <img
-                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=70&auto=format&fit=crop"
+                src="/influencer (3).jpg"
                 alt="Creators collaborating on content"
                 className="h-full w-full object-cover"
                 loading="lazy"
@@ -96,24 +119,24 @@ export function WhyChooseUs() {
                   </span>
                   <div className="flex-1">
                     <p className="text-[13px] font-semibold text-[#0e0a1f]">
-                      Cat Video Challenge
+                      Cat Video Task
                     </p>
                     <p className="text-[11px] text-[#888]">
-                      Engaging cat content · cute or funny moments
+                      Post a cute or funny cat video
                     </p>
                   </div>
                 </div>
                 <div className="mt-3 flex items-center justify-between border-t border-black/5 pt-2.5 text-[11px]">
                   <div>
                     <p className="text-[#888]">Pay rate</p>
-                    <p className="font-semibold text-[#0e0a1f]">$0.05 / like</p>
+                    <p className="font-semibold text-[#0e0a1f]">$0.05 per like</p>
                   </div>
                   <div>
-                    <p className="text-[#888]">Est. earnings</p>
+                    <p className="text-[#888]">You can earn</p>
                     <p className="font-semibold text-[#0e0a1f]">$50 – $100</p>
                   </div>
                   <div className="rounded-xl bg-[#f6f3ff] px-3 py-1.5">
-                    <p className="text-[#888]">Total</p>
+                    <p className="text-[#888]">Max pay</p>
                     <p className="font-bold text-[#7B3FE4]">$500</p>
                   </div>
                 </div>
@@ -136,38 +159,38 @@ export function WhyChooseUs() {
           <ClipReveal
             as="h2"
             inView
-            text={"What Makes Us Better"}
+            text={"Clear, performance-based\nearnings"}
             className="mt-6 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           />
 
-          <ul className="mt-8 flex flex-col">
-            {features.map((f, i) => {
-              const isActive = i === active;
-              return (
-                <li
-                  key={f.title}
-                  onClick={() => setActive(i)}
-                  className="cursor-pointer border-b border-black/10 py-4 transition"
-                >
-                  {isActive && f.body ? (
-                    <div className="rounded-2xl bg-[#fff7ec] p-5 ring-1 ring-[#ffd9a0]/40">
-                      <p className="text-[15px] font-bold text-[#0e0a1f]">
-                        {f.title}
-                      </p>
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-[#5b5b62]">
-                        {f.body}
-                      </p>
-                    </div>
-                  ) : (
-                    <p className="text-[17px] font-medium text-[#0e0a1f]">
-                      {f.title}
-                    </p>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+          <div className="mt-10 overflow-hidden rounded-[24px] border border-black/5 bg-white shadow-sm">
+            <div className="grid grid-cols-2 bg-[#fafafa] border-b border-black/5 p-5">
+              <p className="font-bold text-[#888] text-[13px] uppercase tracking-wider">Normal Posting</p>
+              <p className="font-bold text-[#7B3FE4] text-[13px] uppercase tracking-wider">Paymetopost</p>
+            </div>
+            
+            <div className="grid grid-cols-2 border-b border-black/5 p-5">
+              <p className="text-[15px] text-[#5b5b62] pr-4">Unpredictable income</p>
+              <p className="text-[15px] font-semibold text-[#0e0a1f] flex items-center gap-2">
+                <span className="text-[#2e7d32]">✓</span> Paid per like
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-2 border-b border-black/5 p-5">
+              <p className="text-[15px] text-[#5b5b62] pr-4">No clear payout</p>
+              <p className="text-[15px] font-semibold text-[#0e0a1f] flex items-center gap-2">
+                <span className="text-[#2e7d32]">✓</span> Fixed rates upfront
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 p-5 bg-[#fcfaff]">
+              <p className="text-[15px] text-[#5b5b62] pr-4">Hard to estimate earnings</p>
+              <p className="text-[15px] font-semibold text-[#0e0a1f] flex items-center gap-2">
+                <span className="text-[#2e7d32]">✓</span> Earnings scale with performance
+              </p>
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

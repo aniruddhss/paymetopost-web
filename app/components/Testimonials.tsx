@@ -4,13 +4,50 @@ import { motion, type Variants } from "framer-motion";
 import { Star } from "lucide-react";
 import { ClipReveal } from "./AnimatedText";
 
-const testimonials = Array.from({ length: 6 }).map((_, i) => ({
-  id: i,
-  name: "Niko V.",
-  role: "Marketing Manager",
-  body: "Lorem ipsum dolor sit amet, adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea incididunt ut labore commodo consequat.",
-  avatar: `https://randomuser.me/api/portraits/${i % 2 === 0 ? "men" : "women"}/${20 + i}.jpg`,
-}));
+const testimonials = [
+  {
+    id: 0,
+    name: "Maya Johnson",
+    role: "TikTok Creator",
+    body: "“I made $430 from my first 2 posts.”",
+    avatar: "https://randomuser.me/api/portraits/women/32.jpg",
+  },
+  {
+    id: 1,
+    name: "Jordan Lee",
+    role: "Video Creator",
+    body: "“I finally have consistent income from content.”",
+    avatar: "https://randomuser.me/api/portraits/men/44.jpg",
+  },
+  {
+    id: 2,
+    name: "Priya Shah",
+    role: "Short-form Creator",
+    body: "“I know exactly how much I’ll earn before I post.”",
+    avatar: "https://randomuser.me/api/portraits/women/55.jpg",
+  },
+  {
+    id: 3,
+    name: "Daniel Rivera",
+    role: "Fitness Creator",
+    body: "“I made $430 from my first 2 posts.”",
+    avatar: "https://randomuser.me/api/portraits/men/68.jpg",
+  },
+  {
+    id: 4,
+    name: "Emma Lewis",
+    role: "Lifestyle Creator",
+    body: "“I finally have consistent income from content.”",
+    avatar: "https://randomuser.me/api/portraits/women/62.jpg",
+  },
+  {
+    id: 5,
+    name: "Noah Kim",
+    role: "Vlogger",
+    body: "“I know exactly how much I’ll earn before I post.”",
+    avatar: "https://randomuser.me/api/portraits/men/75.jpg",
+  },
+];
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 30 },
@@ -26,7 +63,7 @@ const fadeUp: Variants = {
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="bg-[#f7f4ef] py-24 overflow-hidden">
+    <section id="testimonials" className="overflow-hidden bg-[#f7f4ef] py-24">
       <div className="container-page">
         <motion.div
           initial="hidden"
@@ -35,20 +72,19 @@ export function Testimonials() {
           variants={fadeUp}
           className="mx-auto flex max-w-2xl flex-col items-center text-center"
         >
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7B3FE4] ring-1 ring-[#7B3FE4]/20 shadow-sm">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7B3FE4] shadow-sm ring-1 ring-[#7B3FE4]/20">
             Testimonials
           </span>
           <ClipReveal
             as="h2"
             inView
-            text={"What our Customers think"}
+            text={"Real results from creators"}
             className="mt-6 text-[clamp(2rem,4.5vw,3.5rem)] font-extrabold leading-[1.1] tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           />
         </motion.div>
       </div>
 
-      {/* Marquee row */}
       <div className="relative mt-14">
         <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-24 bg-gradient-to-r from-[#f7f4ef] to-transparent" />
         <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-24 bg-gradient-to-l from-[#f7f4ef] to-transparent" />
@@ -56,7 +92,7 @@ export function Testimonials() {
         <div className="flex w-max gap-6 pmp-marquee">
           {[...testimonials, ...testimonials].map((t, i) => (
             <article
-              key={i}
+              key={`${t.id}-${i}`}
               className="w-[340px] shrink-0 rounded-3xl bg-white p-7 shadow-[0_18px_40px_-24px_rgba(20,12,8,0.18)] ring-1 ring-black/5"
             >
               <span className="grid h-9 w-9 place-items-center rounded-full bg-[#7B3FE4] text-white">
@@ -84,9 +120,7 @@ export function Testimonials() {
                   className="h-10 w-10 rounded-full object-cover"
                 />
                 <div>
-                  <p className="text-[13px] font-bold text-[#0e0a1f]">
-                    {t.name}
-                  </p>
+                  <p className="text-[13px] font-bold text-[#0e0a1f]">{t.name}</p>
                   <p className="text-[11px] text-[#888]">{t.role}</p>
                 </div>
               </div>

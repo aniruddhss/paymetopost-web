@@ -16,27 +16,27 @@ import {
 const batches = [
   {
     id: "B-2026-W18",
-    label: "Week 18 batch",
+    label: "Week 18 group",
     creators: 38,
     amount: 1240.4,
     status: "ready",
-    eta: "Releases Mon 9:00 AM",
+    eta: "Sends Mon 9:00 AM",
   },
   {
     id: "B-2026-W17",
-    label: "Week 17 batch",
+    label: "Week 17 group",
     creators: 42,
     amount: 1842.0,
     status: "released",
-    eta: "Released 4d ago",
+    eta: "Sent 4d ago",
   },
   {
     id: "B-2026-W16",
-    label: "Week 16 batch",
+    label: "Week 16 group",
     creators: 39,
     amount: 1602.5,
     status: "released",
-    eta: "Released 11d ago",
+    eta: "Sent 11d ago",
   },
 ];
 
@@ -45,7 +45,7 @@ const queue = [
     id: "P-9412",
     creator: "@thedoglife",
     avatar: "LC",
-    brief: "Funny pet voiceover trend",
+    brief: "Funny pet voiceover",
     likes: "12.4k",
     gross: 320,
     fee: 16,
@@ -58,7 +58,7 @@ const queue = [
     id: "P-9411",
     creator: "@morningritual",
     avatar: "MR",
-    brief: "Aesthetic GRWM short",
+    brief: "Get-ready short video",
     likes: "4.1k",
     gross: 205,
     fee: 10.25,
@@ -71,26 +71,26 @@ const queue = [
     id: "P-9410",
     creator: "@quickrecipes",
     avatar: "QR",
-    brief: "Cooking dupe in 60 seconds",
+    brief: "60-second cooking video",
     likes: "21.8k",
     gross: 540,
     fee: 27,
     net: 513,
     method: "ACH",
-    eta: "Hold · KYC pending",
+    eta: "On hold · ID check",
     status: "hold",
   },
   {
     id: "P-9409",
     creator: "@reactqueen",
     avatar: "RQ",
-    brief: "POV reaction to viral clip",
+    brief: "Reaction to a popular clip",
     likes: "8.9k",
     gross: 178,
     fee: 8.9,
     net: 169.1,
     method: "Wise · USD",
-    eta: "Released",
+    eta: "Sent",
     status: "released",
   },
 ];
@@ -114,14 +114,14 @@ export default function AdminPayouts() {
             className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-extrabold leading-[1.05]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Payouts
+            Pay creators
           </h1>
           <p className="mt-1 text-[13px] text-black/55">
-            Schedule, hold, or release creator payments. Auto-releases every Monday.
+            Plan, hold or send creator payments. Sends every Monday.
           </p>
         </div>
         <button className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#1f9a4d] to-[#9bdc63] px-5 py-2.5 text-[13px] font-extrabold text-[#0a0716] transition hover:opacity-95">
-          <PlayCircle className="h-4 w-4" /> Run batch now
+          <PlayCircle className="h-4 w-4" /> Send group now
         </button>
       </div>
 
@@ -133,11 +133,11 @@ export default function AdminPayouts() {
               <Wallet className="h-4 w-4" />
             </span>
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#7B3FE4]">
-              Ready to release
+              Ready to send
             </p>
           </div>
           <p className="mt-3 text-[32px] font-extrabold leading-none text-ink">$1,240.40</p>
-          <p className="mt-1 text-[12px] text-black/65">38 creators · 47 line-items</p>
+          <p className="mt-1 text-[12px] text-black/65">38 creators · 47 items</p>
         </div>
         <div className="rounded-2xl border border-black/[0.07] bg-white p-5">
           <div className="flex items-center gap-2">
@@ -145,12 +145,12 @@ export default function AdminPayouts() {
               <Clock className="h-4 w-4" />
             </span>
             <p className="text-[11px] font-bold uppercase tracking-wider text-black/45">
-              In holding (48h)
+              On hold (48h)
             </p>
           </div>
           <p className="mt-3 text-[32px] font-extrabold leading-none text-ink">$642.10</p>
           <p className="mt-1 text-[12px] text-black/55">
-            Released automatically once like-window closes
+            Sent automatically once the like count is final
           </p>
         </div>
         <div className="rounded-2xl border border-black/[0.07] bg-white p-5">
@@ -175,7 +175,7 @@ export default function AdminPayouts() {
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#0070cc]/15 text-[#0070cc]">
             <Banknote className="h-4 w-4" />
           </span>
-          <h2 className="text-[16px] font-bold text-ink">Batch timeline</h2>
+          <h2 className="text-[16px] font-bold text-ink">Group schedule</h2>
         </div>
         <div className="grid gap-3 md:grid-cols-3">
           {batches.map((b) => (
@@ -200,7 +200,7 @@ export default function AdminPayouts() {
               <span
                 className={`mt-3 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${statusColor[b.status]}`}
               >
-                {b.status === "ready" ? "Ready" : "Released"}
+                {b.status === "ready" ? "Ready" : "Sent"}
               </span>
             </div>
           ))}
@@ -208,20 +208,22 @@ export default function AdminPayouts() {
       </div>
 
       {/* Queue tabs */}
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-1 rounded-full border border-black/10 bg-[#f8f6f4] p-1">
-          {(["queued", "released", "hold"] as const).map((t) => (
+          {(["queued", "released", "hold"] as const).map((t) => {
+            const label = t === "queued" ? "Waiting" : t === "released" ? "Sent" : "On hold";
+            return (
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold capitalize transition ${
+              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold transition ${
                 tab === t
                   ? "bg-[#0e0a1f] text-white"
                   : "text-black/55 hover:text-ink"
               }`}
             >
               {t === "hold" && <AlertTriangle className="h-3 w-3" />}
-              {t}
+              {label}
               <span
                 className={`rounded-full px-1.5 text-[10px] ${
                   tab === t
@@ -232,7 +234,8 @@ export default function AdminPayouts() {
                 {queue.filter((q) => q.status === t).length}
               </span>
             </button>
-          ))}
+            );
+          })}
         </div>
         <button className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-[#f8f6f4] px-3 py-1.5 text-[11.5px] font-semibold text-black/65 transition hover:bg-black/[0.06] hover:text-ink">
           <Filter className="h-3 w-3" /> Filter
@@ -244,16 +247,16 @@ export default function AdminPayouts() {
         <div className="overflow-x-auto">
           <div className="min-w-[820px]">
             <div className="grid grid-cols-[1.4fr_120px_140px_120px_140px_60px] border-b border-black/[0.07] px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-black/45">
-              <span>Creator / Brief</span>
-              <span>Gross</span>
+              <span>Creator / Task</span>
+              <span>Total</span>
               <span>Fee → Net</span>
               <span>Method</span>
-              <span>ETA</span>
+              <span>When</span>
               <span></span>
             </div>
             {filtered.length === 0 && (
               <p className="px-5 py-8 text-center text-[12px] text-black/45">
-                Nothing in this state.
+                Nothing here right now.
               </p>
             )}
             {filtered.map((p) => (

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DashShell } from "./components/DashShell";
+import { UserTypeProvider } from "./components/UserTypeContext";
 
 export const metadata: Metadata = {
   title: "Dashboard | Paymetopost",
@@ -12,5 +13,9 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <DashShell>{children}</DashShell>;
+  return (
+    <UserTypeProvider>
+      <DashShell>{children}</DashShell>
+    </UserTypeProvider>
+  );
 }

@@ -33,25 +33,38 @@ export function AboutUs() {
           <ClipReveal
             as="h2"
             inView
-            text={"Discover the Vision\nBehind Our Modern Social\nMedia Platform"}
+            text={"Turn content into\npredictable income"}
             className="mt-6 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-[#0e0a1f]"
             style={{ fontFamily: "var(--font-display)" }}
           />
-          <p className="mt-6 max-w-[520px] text-[15px] leading-relaxed text-[#5b5b62]">
-            We&rsquo;re building more than just another social network. Our platform is
-            designed to empower people to share their stories, build communities, and
-            discover content that truly matters to them.
-          </p>
-          <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-[#5b5b62]">
-            With cutting-edge technology, strong privacy practices, and a user-first
-            approach, we aim to create a welcoming digital environment where everyone
-            feels seen, heard, and valued.
-          </p>
+          <ul className="mt-8 flex flex-col gap-4">
+            {[
+              "Know your pay before posting",
+              "Earn directly from performance",
+              "Build consistent income from content",
+            ].map((item, i) => (
+              <motion.li
+                key={i}
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 + i * 0.1 }}
+                className="flex items-center gap-3 text-[16px] font-medium text-[#5b5b62]"
+              >
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-[#e8f5e9] text-[#2e7d32]">
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                {item}
+              </motion.li>
+            ))}
+          </ul>
           <a
-            href="#story"
+            href="#how"
             className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[#7B3FE4] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(123,63,228,0.6)] transition hover:bg-[#6a30d1]"
           >
-            Read Our Story
+            See How It Works
             <ArrowRight className="h-4 w-4" />
           </a>
         </motion.div>
@@ -68,8 +81,8 @@ export function AboutUs() {
         >
           <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] shadow-[0_30px_60px_-30px_rgba(20,12,8,0.35)]">
             <img
-              src="https://images.unsplash.com/photo-1493612276216-ee3925520721?w=900&q=70&auto=format&fit=crop"
-              alt="Creator filming social content with phone and ring light"
+              src="/influencer (4).jpg"
+              alt="Creator filming a paid task on a phone"
               className="h-full w-full object-cover"
               loading="lazy"
             />
@@ -77,7 +90,7 @@ export function AboutUs() {
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-[#0e0a1f] backdrop-blur">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#ff4f7d]" />
-                Filming a paid brief
+                Filming a paid task
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0e0a1f]/85 px-3 py-1.5 text-[11px] font-bold text-white backdrop-blur">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#ffb076]" />
