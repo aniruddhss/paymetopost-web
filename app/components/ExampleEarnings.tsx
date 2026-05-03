@@ -57,29 +57,7 @@ export function ExampleEarnings() {
           />
         </motion.div>
 
-        {/* Social Proof Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex flex-col items-center gap-4 mb-16 text-center"
-        >
-          <div className="text-[14px] font-semibold text-[#0e0a1f] tracking-wide">
-            Made by Creators. Loved by Millions.
-          </div>
-          <div className="flex items-center justify-center gap-6 flex-wrap">
-            <div className="text-[13px] font-bold text-[#7B3FE4]">+$12,580</div>
-            <div className="w-1 h-1 rounded-full bg-[#0e0a1f]/30" />
-            <div className="text-[13px] font-bold text-[#7B3FE4]">+$8,340</div>
-            <div className="w-1 h-1 rounded-full bg-[#0e0a1f]/30" />
-            <div className="text-[13px] font-bold text-[#7B3FE4]">+$15,240</div>
-          </div>
-        </motion.div>
-
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-
-
           {examples.map((ex, i) => (
             <motion.div
               key={i}
